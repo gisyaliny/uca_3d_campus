@@ -8,13 +8,16 @@
 //   p: plan metres (east, north); n: unit normal (east, north, up).
 // Derivatives are taken before any branch: they are undefined in divergent flow.
 const CampusRoofDetailGLSL = `
+float campusRoofPitched(vec3 n) {
+  return smoothstep(.15, .22, length(n.xy)) * step(.35, n.z);
+}
 float campusRoofDetail(sampler2D detail, vec2 tileM, vec2 p, vec3 n) {
   float s = length(n.xy);
   vec2 down = s > 1e-4 ? n.xy / s : vec2(0., 1.);
   vec2 q = vec2(dot(p, vec2(-down.y, down.x)), -dot(p, down) / max(n.z, .35));
   vec2 gx = dFdx(q), gy = dFdy(q);
   float pixel = max(length(gx), length(gy));
-  float pitched = smoothstep(.15, .22, s) * step(.35, n.z);
+  float pitched = campusRoofPitched(n);
   float close = (1. - smoothstep(.08, .35, pixel)) * pitched;   // mipmaps handle aliasing
   float d = textureGrad(detail, q / tileM, gx / tileM, gy / tileM).r;
   return 1. + (d - .5) * 1.8 * close;
@@ -77,6 +80,9 @@ async function loadPhotoRoofs(C, viewer, geoidSeparation, footprints, options={}
   }
   // Roof photograph x shingle courses. Plan metres come from the atlas UV: the
   // atlas is north-up at a fixed resolution (roofs.json source_pixel_m).
+  // Pitched faces take the building's single roof colour (roof-pitch-color.jpg,
+  // laid out like the atlas) instead of the photograph, whose own ridges and
+  // canopy do not line up with the generalized planes (scripts/build_roof_photos.py).
   function roofMaterial(image, spec, detail) {
     const flat = document.createElement("canvas");
     flat.width = flat.height = 1;
@@ -84,7 +90,7 @@ async function loadPhotoRoofs(C, viewer, geoidSeparation, footprints, options={}
     paint.fillStyle = "#808080"; paint.fillRect(0,0,1,1);     // 0.5: no detail until loaded
     const metres = spec.metres_per_uv;
     const material = new C.Material({fabric:{type:"UcaPhotoRoof",
-      uniforms:{image:C.Material.DefaultImageId,detail:C.Material.DefaultImageId,
+      uniforms:{image:C.Material.DefaultImageId,pitch:C.Material.DefaultImageId,detail:C.Material.DefaultImageId,
         tileM:new C.Cartesian2(...(detail?.tile_m || [1,1])),metres:new C.Cartesian2(...metres)},
       source:CampusRoofDetailGLSL+`
 czm_material czm_getMaterial(czm_materialInput materialInput) {
@@ -94,10 +100,12 @@ czm_material czm_getMaterial(czm_materialInput materialInput) {
   vec3 up = normalize(world), east = normalize(vec3(-up.y, up.x, 0.)), north = cross(up, east);
   vec3 nw = czm_inverseViewRotation * materialInput.normalEC;
   vec3 n = vec3(dot(nw, east), dot(nw, north), dot(nw, up));
+  photo = mix(photo, texture(pitch, materialInput.st).rgb * 0.82, campusRoofPitched(n));
   material.diffuse = photo * campusRoofDetail(detail, tileM, materialInput.st * metres, n);
   return material;
 }`},translucent:false});
     material.uniforms.image = imageTexture(image,false);
+    material.uniforms.pitch = imageTexture(image,false);
     material.uniforms.detail = imageTexture(flat,true);
     return material;
   }
@@ -123,6 +131,13 @@ czm_material czm_getMaterial(czm_materialInput materialInput) {
       placeholder.destroy();
       viewer.scene.requestRender();
     }).catch(err => console.warn("Roof shingle detail unavailable", err));
+    if (material.uniforms.pitch && photos.spec.pitch_color) readImage(campusRoot+photos.spec.pitch_color).then(image => {
+      if (viewer.isDestroyed()) return;
+      const placeholder = material.uniforms.pitch;
+      material.uniforms.pitch = imageTexture(image,false);
+      placeholder.destroy();
+      viewer.scene.requestRender();
+    }).catch(err => console.warn("Pitched roof colours unavailable", err));
     readImage(campusRoot+photos.spec.atlas).then(image => {
       if (viewer.isDestroyed()) return;
       const placeholder = material.uniforms.image;
