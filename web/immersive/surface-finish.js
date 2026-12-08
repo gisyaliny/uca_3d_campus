@@ -31,7 +31,8 @@ function CampusSurfaceFinish(C){
     })};
   }
   return new C.CustomShader({
-    uniforms:{u_grassBlade:field("surface-kernels.jpg",true),u_groundContact:field("surface-contact.png",false)},
+    uniforms:{u_grassBlade:field("surface-kernels.jpg",true),u_groundContact:field("surface-contact.png",false),
+      u_sunShadow:field("surface-shadow.jpg",false)},
     varyings:{v_finish:C.VaryingType.FLOAT,v_surveyXY:C.VaryingType.VEC2},
     vertexShaderText:`
       float surfaceClass(vec3 rgb){${classify} return 0.0;}
@@ -54,8 +55,14 @@ function CampusSurfaceFinish(C){
       void fragmentMain(FragmentInput fsInput,inout czm_modelMaterial material){
         if(v_finish<.5)return;
         vec2 p=v_surveyXY;
+        // Baked shadows of buildings and crowns for the fixed campus sun
+        // (scripts/bake_sun_shadows.py). Shaded ground keeps only the cool sky
+        // light. Applied last so the lawn tone mixing below cannot dilute it.
+        float sun=texture(u_sunShadow,(p+vec2(720.,1450.))/vec2(1536.,2304.)).r;
+        if(textureSize(u_sunShadow,0).x<2)sun=0.;  // 1 × 1 white fallback while decoding
+        vec3 shade=mix(vec3(1.),vec3(.50,.54,.62),sun);
         float pixel=max(length(dFdx(p)),length(dFdy(p)));
-        if(pixel>.65)return;
+        if(pixel>.65){material.diffuse*=shade;return;}
         float close=1.0-smoothstep(.035,.22,pixel);
         float tiny=1.0-smoothstep(.007,.045,pixel);
         float coarse=grain(p*.64)-.5;
@@ -103,6 +110,7 @@ function CampusSurfaceFinish(C){
           material.emissive+=vec3(.08,.13,.14)*crest;
           material.roughness=.30;
         }
+        material.diffuse*=shade;
       }`
   });
 }
