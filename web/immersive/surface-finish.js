@@ -30,9 +30,32 @@ function CampusSurfaceFinish(C){
       magnificationFilter:C.TextureMagnificationFilter.LINEAR,maximumAnisotropy:repeat?4:1
     })};
   }
-  return new C.CustomShader({
+  // The 2048 x 3072 shadow map has one channel. Loaded by URL, Cesium would
+  // upload it as RGBA (25 MB of GPU memory). Single channel halves that: R16F,
+  // because Cesium 1.127 gives RED + UNSIGNED_BYTE no sized (R8) format in WebGL2.
+  const halfOf=Uint16Array.from({length:256},(_,i)=>{   // byte/255 as IEEE half bits
+    if(!i)return 0;const v=i/255,e=Math.floor(Math.log2(v));return ((e+15)<<10)+Math.round((v/2**e-1)*1024);
+  });
+  function singleChannel(file,name){
+    fetch(new URL(file,campusFinishAssets)).then(r=>{if(!r.ok)throw Error(file+" could not be opened.");return r.blob();})
+      .then(createImageBitmap).then(bitmap=>{
+        const {width:w,height:h}=bitmap,canvas=document.createElement("canvas");
+        canvas.width=w;canvas.height=h;
+        const g=canvas.getContext("2d",{willReadFrequently:true});g.drawImage(bitmap,0,0);bitmap.close();
+        const rgba=g.getImageData(0,0,w,h).data,red=new Uint16Array(w*h);
+        // Bottom row first: typed-array textures are not flipped the way image textures are.
+        for(let y=0;y<h;y++){const from=(h-1-y)*w*4,to=y*w;for(let x=0;x<w;x++)red[to+x]=halfOf[rgba[from+4*x]];}
+        if(!shader.isDestroyed())shader.setUniform(name,new C.TextureUniform({typedArray:red,width:w,height:h,
+          pixelFormat:C.PixelFormat.RED,pixelDatatype:C.PixelDatatype.HALF_FLOAT,minificationFilter:C.TextureMinificationFilter.LINEAR,
+          magnificationFilter:C.TextureMagnificationFilter.LINEAR}));
+      }).catch(error=>console.warn("Baked ground shadows unavailable",error));
+    // 1 x 1 until decoded; the shader treats that as "no shadow".
+    return {type:C.UniformType.SAMPLER_2D,value:new C.TextureUniform({typedArray:new Uint16Array(1),width:1,height:1,
+      pixelFormat:C.PixelFormat.RED,pixelDatatype:C.PixelDatatype.HALF_FLOAT})};
+  }
+  const shader=new C.CustomShader({
     uniforms:{u_grassBlade:field("surface-kernels.jpg",true),u_groundContact:field("surface-contact.png",false),
-      u_sunShadow:field("surface-shadow.jpg",false)},
+      u_sunShadow:singleChannel("surface-shadow.jpg","u_sunShadow")},
     varyings:{v_finish:C.VaryingType.FLOAT,v_surveyXY:C.VaryingType.VEC2},
     vertexShaderText:`
       float surfaceClass(vec3 rgb){${classify} return 0.0;}
@@ -59,7 +82,7 @@ function CampusSurfaceFinish(C){
         // (scripts/bake_sun_shadows.py). Shaded ground keeps only the cool sky
         // light. Applied last so the lawn tone mixing below cannot dilute it.
         float sun=texture(u_sunShadow,(p+vec2(720.,1450.))/vec2(1536.,2304.)).r;
-        if(textureSize(u_sunShadow,0).x<2)sun=0.;  // 1 × 1 white fallback while decoding
+        if(textureSize(u_sunShadow,0).x<2)sun=0.;  // 1 × 1 placeholder while decoding
         vec3 shade=mix(vec3(1.),vec3(.50,.54,.62),sun);
         float pixel=max(length(dFdx(p)),length(dFdy(p)));
         if(pixel>.65){material.diffuse*=shade;return;}
@@ -113,4 +136,5 @@ function CampusSurfaceFinish(C){
         material.diffuse*=shade;
       }`
   });
+  return shader;
 }

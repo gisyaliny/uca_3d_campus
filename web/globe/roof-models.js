@@ -22,15 +22,15 @@ async function loadPhotoRoofs(C, viewer, geoidSeparation, footprints, options={}
   }
   const styleList = json(campusRoot+"facades/styles.json");
   // Registered 2023 ADOP roof photographs (scripts/build_roof_photos.py). Optional:
-  // without them every roof keeps its solid architectural finish.
+  // without them every roof keeps its solid architectural finish. Only the small
+  // per-building UV maps gate the shells; the 2.4 MB atlas image follows.
   const roofPhotos = json(campusRoot+"roof-photo.json")
-    .then(async spec => ({spec, image: await readImage(campusRoot+spec.atlas)}))
+    .then(spec => ({spec}))
     .catch(err => { console.warn("Roof photographs unavailable", err); return null; });
   const [campus, styles, facadeImages, photos] = await Promise.all([
     json(campusRoot+"architectural-roofs.json"), styleList, styleList.then(readFacades), roofPhotos
   ]);
-  function imageMaterial(image, repeat=false, gain=1) {
-    if (!viewer.scene.context.webgl2) return C.Material.fromType("Image",{image});
+  function imageTexture(image, repeat) {
     // Pre-filter brick, glazing and rooftop detail as the camera pulls back.
     // Sampling a repeating wall directly keeps mip derivatives continuous
     // across adjacent window bays, including on a grazing-angle facade.
@@ -39,6 +39,11 @@ async function loadPhotoRoofs(C, viewer, geoidSeparation, footprints, options={}
       sampler:new C.Sampler({wrapS:wrap,wrapT:wrap,minificationFilter:C.TextureMinificationFilter.LINEAR_MIPMAP_LINEAR,
         maximumAnisotropy:Math.min(4,C.ContextLimits?.maximumTextureFilterAnisotropy || 1)})});
     texture.generateMipmap();
+    return texture;
+  }
+  function imageMaterial(image, repeat=false, gain=1) {
+    if (!viewer.scene.context.webgl2) return C.Material.fromType("Image",{image});
+    const texture = imageTexture(image, repeat);
     const skyFill=repeat && options.skyFill;
     const diffuse="texture(image, materialInput.st).rgb"+(gain!==1?" * "+gain.toFixed(3):"")+
       (skyFill?" * mix(0.78, 1.0, smoothstep(0.0, 0.18, materialInput.st.t))":"");
@@ -55,7 +60,22 @@ async function loadPhotoRoofs(C, viewer, geoidSeparation, footprints, options={}
   for (const [style, image] of facadeImages) materials.set("wall-"+style,imageMaterial(image,true));
   // An aerial photograph already contains sunlight; scale it toward an albedo
   // before the scene lights it again (same factor as scripts/meshopt/roof_photo.mjs).
-  if (photos) materials.set("roof-photo",imageMaterial(photos.image,false,.82));
+  if (photos) {
+    // Mid roof tone until the atlas has decoded, then the photograph.
+    const tone = document.createElement("canvas");
+    tone.width = tone.height = 1;
+    const paint = tone.getContext("2d");
+    paint.fillStyle = "#8e877c"; paint.fillRect(0,0,1,1);
+    const material = imageMaterial(tone,false,.82);
+    materials.set("roof-photo",material);
+    readImage(campusRoot+photos.spec.atlas).then(image => {
+      if (viewer.isDestroyed()) return;
+      const placeholder = material.uniforms.image;
+      material.uniforms.image = viewer.scene.context.webgl2 ? imageTexture(image,false) : image;
+      if (placeholder?.destroy) placeholder.destroy();
+      viewer.scene.requestRender();
+    }).catch(err => console.warn("Roof photographs unavailable", err));
+  }
 
   const models = new Map();
   const batches = new Map();
