@@ -39,6 +39,7 @@
   };
   const colors=['#e0d7e7','#c3adcf','#a287b3','#75518b'];
   const missing='#b8b8b4';
+  const guideColors={public:'#9170ac',housing:'#ed885e',support:'#aecddc',unknown:'#d6d2cf'};
   const bands={
     height:{title:'Estimated height',keys:[10,20,30],labels:['Under 10 m','10–<20 m','20–<30 m','30 m and up']},
     area:{title:'Footprint area',keys:[500,2000,5000],labels:['Under 500 m²','500–<2k m²','2k–<5k m²','5k m² and up']},
@@ -53,12 +54,18 @@
   function dot(color) {const d=element('i',null,'dot');d.style.background=color;d.setAttribute('aria-hidden','true');return d;}
   function dataLink(text,href) {const a=element('a',text);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;}
   function themeColor(r) {
+    if(scene.basemap==='guide' && state.theme==='materials'){
+      if(r.use==='Residential')return guideColors.housing;
+      if(['Administration','Operations','Other'].includes(r.use))return guideColors.support;
+      return r.use==='Unknown'?guideColors.unknown:guideColors.public;
+    }
     if(state.theme==='use' || state.theme==='materials') return cats[r.use] || cats.Other;
     const value=state.theme==='height' ? r.height_m : state.theme==='area' ? r.footprint_area_m2 : r.rank;
     if(value===null) return missing;
     const idx=bands[state.theme].keys.filter(c=>value>=c).length;
     return colors[state.theme==='rank' ? 3-idx : idx];
   }
+  let navWheel, navNorth=0;  // bottom-right wheel; created once the scene exists
   const scene = new CampusScene($('scene'),{
     color:themeColor,
     select:id=>selectBuilding(id,false),
@@ -69,6 +76,7 @@
     camera(cam,length,pixels) {
       const north=Math.atan2(Math.sin(cam.angle),Math.cos(cam.angle)*Math.cos(cam.tilt));
       $('north-arrow').style.transform='rotate('+(north*180/Math.PI)+'deg)';
+      navNorth=north;navWheel?.north(north);
       $('scale-label').textContent=length>=1000 ? length/1000+' km' : length+' m';
       $('scale-line').style.width=pixels+'px';
       $('view-plan').setAttribute('aria-pressed',String(cam.tilt===0));
@@ -134,10 +142,12 @@
       searchText:normalized([name,id,...aliases].join(' '))};
   }
   function renderLegend() {
-    const title=state.theme==='materials'?'Campus materials':state.theme==='use'?'Building use':bands[state.theme].title;
+    const guide=scene.basemap==='guide' && state.theme==='materials';
+    const title=guide?'Illustrated campus':state.theme==='materials'?'Campus materials':state.theme==='use'?'Building use':bands[state.theme].title;
     $('legend-title').textContent=title;$('legend-items').replaceChildren();
     let items;
-    if(state.theme==='materials') items=[['Architectural roofs','#c5c4bc'],['Façade materials','#996f58'],['Tree crowns','#7a955d']];
+    if(guide)items=[['Academic, student life & athletics',guideColors.public],['Housing',guideColors.housing],['Administration & other',guideColors.support],['Unclassified',guideColors.unknown],['Playing fields','#79b96e'],['Campus landmark','#f6c349']];
+    else if(state.theme==='materials') items=[['Architectural roofs','#c5c4bc'],['Façade materials','#996f58'],['Tree crowns','#7a955d']];
     else if(state.theme==='use') items=state.useNames.map(c=>[c,cats[c] || cats.Other]);
     else {
       items=bands[state.theme].labels.map((label,i)=>[label,colors[state.theme==='rank'?3-i:i]]);
@@ -279,7 +289,7 @@
   }
   let aerialLoading;
   function useBasemap(value) {
-    value=value==='aerial'||value==='hybrid'?'aerial':'map';
+    value=value==='guide'?'guide':value==='aerial'||value==='hybrid'?'aerial':'map';
     scene.basemap=value;$('basemap').value=value;
     const notice=$('basemap-notice');
     notice.textContent='';
@@ -295,7 +305,14 @@
         }
       }).finally(()=>{aerialLoading=null;});
     }
-    $('aerial-credit').hidden=value==='map';
+    $('aerial-credit').hidden=value!=='aerial';
+    const materials=$('theme').querySelector('[value="materials"]');
+    if(materials)materials.textContent=value==='guide'?'Guide colors':'Architectural materials';
+    for(const box of $('layer-options').querySelectorAll('input[value="trees"], input[value="facades"]')){
+      box.disabled=value==='guide';
+      box.checked=!box.disabled && scene.layers.has(box.value);
+    }
+    renderLegend();
     scene.drawSoon();
   }
   function rememberMap(link) {
@@ -358,7 +375,7 @@
       CampusWalkSetup.attach({button:$('walk-map-open'),records:state.records,
         initial:[-92.4568682,35.0794625],activeBuilding:()=>state.selected});
       const params=new URLSearchParams(location.search);
-      if(params.get('view')==='streets'){
+      if(params.get('view')==='streets' || params.get('view')==='guide' || params.get('basemap')==='guide'){
         $('basemap').value='map';
         scene.rotate(-scene.camera.angle);
         scene.setTilt(0);
@@ -457,10 +474,20 @@
     if(e.key==='/' && !document.querySelector('dialog[open]') && !['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)) {e.preventDefault();$('search').focus();}
   });
   $('theme').onchange=()=>{state.theme=$('theme').value;scene.materialView=state.theme==='materials';renderLegend();scene.drawSoon();};
-  $('basemap').onchange=()=>useBasemap($('basemap').value);
+  $('basemap').onchange=()=>{
+    useBasemap($('basemap').value);
+    if(scene.basemap==='guide'){scene.rotate(-scene.camera.angle);scene.setTilt(0);}
+  };
   $('zoom-in').onclick=()=>scene.zoom(1.32);$('zoom-out').onclick=()=>scene.zoom(1/1.32);
   $('north').onclick=()=>scene.rotate(-scene.camera.angle);$('orbit').onclick=()=>scene.rotate(Math.PI/8);
   $('tilt').onclick=()=>scene.stepTilt();$('home').onclick=$('zoom-reset').onclick=()=>scene.home();
+  // Wheel: arrows pan while held (~520 px/s), ring drag rotates, centre faces north.
+  navWheel=createNavWheel($('nav-wheel'),{
+    step(dir,dt){const v=520*dt;({up:()=>scene.pan(0,v),down:()=>scene.pan(0,-v),left:()=>scene.pan(v,0),right:()=>scene.pan(-v,0)})[dir]();},
+    rotate:r=>scene.rotate(r),center:()=>scene.rotate(-scene.camera.angle),
+    keys:{ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}
+  });
+  navWheel.north(navNorth);
   $('view-plan').onclick=()=>scene.setTilt(0);$('view-3d').onclick=()=>scene.setTilt(.72);
   $('about-open').onclick=()=>showDialog('about');$('help-open').onclick=()=>showDialog('help');
   $('dialog-close').onclick=()=>$('info-dialog').close();

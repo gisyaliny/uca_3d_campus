@@ -166,3 +166,21 @@ kbd { border:1px solid var(--walk-line); background:#f3f0f5; border-radius:3px; 
 body[data-camera-mode=orbit] :is(.pad,#nearby-view,#walk-guidance){display:none!important}
 body[data-camera-mode=orbit] .location{max-width:min(380px,80%)}
 @media(max-width:800px){#orbit-tools{right:9px;top:58px;max-width:65px}#orbit-tools button{padding:5px}}
+
+/* Navigation wheel replaces the heading chip and the phone D-pad */
+.bearing,.pad{display:none!important}
+.nav-dock{right:24px;bottom:76px}
+body:has(#keys:not([hidden])) .nav-dock{visibility:hidden}
+.walk-pace{display:none;align-items:center;gap:6px;padding:6px 10px;border-radius:6px;background:#2d2135f0;color:#fff;font:600 12px var(--campus-sans);box-shadow:0 3px 12px #23182a38}
+body[data-camera-mode=walk] .walk-pace{display:flex}
+.walk-pace input{width:96px;accent-color:#c9aef0}
+.walk-pace output{min-width:3.2ch;text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+.walk-pace small{color:#e3dbe9}
+#walk-speed{right:164px;bottom:118px}
+@media(max-width:700px),(pointer:coarse){
+  .nav-dock{right:10px;bottom:29px}
+  .card:not([hidden])~.nav-dock{visibility:hidden}
+  .walk-pace span{display:none}
+  .walk-pace input{width:76px}
+  #walk-speed{right:148px;bottom:120px}
+}

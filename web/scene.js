@@ -15,6 +15,7 @@ class CampusScene {
     this.groundRevision = 0;
     this.visible = null;
     this.basemap = 'map';
+    this.guideLandmarks=new Set(['UCA-064A2FAB','UCA-5719F8C2','UCA-01AB91D8','UCA-F169D2CF','UCA-ABCA284A','UCA-764BF050']);
     this.detailAerial = new AtlasAerial(this);
     this.camera = {x: 0, y: 0, angle: -.26, tilt: .72, zoom: 1};
     this.pointers = new Map();
@@ -89,7 +90,7 @@ class CampusScene {
     }).filter(f=>f.rings.length);
     this.contextGroups=new Map();
     for(const item of this.context){
-      const style=item.kind==='road' && item.isLine ? (item.subtype==='service' ? 'service' : ['primary','secondary','tertiary'].includes(item.subtype) ? 'major' : 'street') : item.kind;
+      const style=item.kind==='road' && item.isLine ? (item.subtype==='service' ? 'service' : ['primary','secondary','tertiary'].includes(item.subtype) ? 'major' : 'street') : item.subtype==='pitch'?'field':item.kind;
       const key=item.kind+'-'+style+'-'+item.isLine;
       if(!this.contextGroups.has(key))this.contextGroups.set(key,{kind:item.kind,style,isLine:item.isLine,rings:[]});
       this.contextGroups.get(key).rings.push(...item.rings);
@@ -151,6 +152,7 @@ class CampusScene {
     if (!this.bounds) return;
     this.animation++;
     Object.assign(this.camera,{x:0,y:0,angle:-.26,tilt:.72,zoom:1});
+    if(this.basemap==='guide')Object.assign(this.camera,{angle:0,tilt:0});
     this.drawSoon();
   }
   baseScale() {
@@ -231,7 +233,9 @@ class CampusScene {
   }
   drawGround() {
     const g=this.ctx;
-    if(this.layers.has('terrain')) for(const [color,rings] of this.terrainBands) {
+    const guide=this.basemap==='guide';
+    if(guide){g.fillStyle='#fffefa';g.fillRect(0,0,this.w,this.h);}
+    if(!guide && this.layers.has('terrain')) for(const [color,rings] of this.terrainBands) {
       const path=this.groundPath(rings); g.fillStyle=color;g.strokeStyle=color;
       g.lineWidth=.8;g.fill(path);g.stroke(path);
     }
@@ -239,7 +243,14 @@ class CampusScene {
       const path=this.groundPath(poly);g.fillStyle='rgba(255,252,238,.17)';g.fill(path,'evenodd');
       g.strokeStyle='#95899b';g.setLineDash([4,5]);g.lineWidth=1;g.stroke(path);g.setLineDash([]);
     }
-    const fill={green:'#bfd0ac',water:'#a7cad0',parking:'#dbd7d5',road:'#fffdfa',path:'#f8f5e9'};
+    const fill=guide?{green:'#e0ebd7',water:'#acd4e2',parking:'#f6f6f1',road:'#adb6bd',path:'#e4dfd5'}:
+      {green:'#bfd0ac',water:'#a7cad0',parking:'#dbd7d5',road:'#fffdfa',path:'#f8f5e9'};
+    if(guide && !this.parkingHatch){
+      const tile=document.createElement('canvas');tile.width=tile.height=7;
+      const ink=tile.getContext('2d');ink.strokeStyle='#c7cbca';ink.lineWidth=.8;
+      ink.beginPath();ink.moveTo(0,7);ink.lineTo(7,0);ink.stroke();
+      this.parkingHatch=g.createPattern(tile,'repeat');
+    }
     for(const kind of ['green','water','parking','road','path']) {
       if(!this.layers.has(kind)) continue;
       for(const item of this.contextGroups.values()) {
@@ -250,8 +261,12 @@ class CampusScene {
           const meters=kind==='path' ? 1.8 : service ? 3.3 : item.style==='major' ? 9 : 6;
           const w=Math.max(.65,Math.min(30,meters*this.scale));
           g.lineWidth=w+(service || kind==='path' ? .65 : 1.3);g.strokeStyle=kind==='path'?'#c7bea9':service?'#c4c0b6':'#b5b2a8';g.stroke(path);
-          g.lineWidth=w;g.strokeStyle=service?'#f1eee6':fill[kind];g.stroke(path);
-        } else {g.fillStyle=fill[kind];g.fill(path);g.strokeStyle='#918f803d';g.lineWidth=.7;g.stroke(path);}
+          g.lineWidth=w;g.strokeStyle=service?(guide?'#d2d6d6':'#f1eee6'):fill[kind];g.stroke(path);
+        } else {
+          g.fillStyle=guide && item.style==='field'?'#79b96e':fill[kind];g.fill(path);
+          if(guide && kind==='parking'){g.fillStyle=this.parkingHatch;g.fill(path);}
+          g.strokeStyle='#918f803d';g.lineWidth=.7;g.stroke(path);
+        }
       }
     }
     // Draw only within the survey footprint. The model stays visible outside it.
@@ -337,7 +352,7 @@ class CampusScene {
       }
     }
     if(this.st>.1){g.fillStyle='#514b420e';g.fill(shadows);}
-    if(this.appearance && this.layers.has('trees'))this.appearance.drawTrees(this,visible);
+    if(this.basemap!=='guide' && this.appearance && this.layers.has('trees'))this.appearance.drawTrees(this,visible);
     else for(const f of visible) this.drawBuilding(f);
     this.drawSelection();
     this.callbacks.drawWalk?.();
@@ -359,7 +374,7 @@ class CampusScene {
     g.stroke();
   }
   drawBuilding(f) {
-    if(this.materialView && f.model) {this.appearance.building(this,f);return;}
+    if(this.basemap!=='guide' && this.materialView && f.model) {this.appearance.building(this,f);return;}
     const g=this.ctx,r=f.record,selected=this.selected===r.id,hovered=this.hovered===r.id;
     const ground=this.layers.has('terrain') ? f.ground : 0,top=ground+(r.height_m ?? 6);
     const color=this.callbacks.color(r);
@@ -394,7 +409,7 @@ class CampusScene {
     const f=this.selected && this.features.find(item=>item.record.id===this.selected);
     if(!f) return;
     const g=this.ctx,ground=this.layers.has('terrain') ? f.ground : 0;
-    const top=ground+(this.materialView && f.model ? f.model.displayHeight : (f.record.height_m ?? 6));
+    const top=ground+(this.basemap!=='guide' && this.materialView && f.model ? f.model.displayHeight : (f.record.height_m ?? 6));
     const edges=new Path2D();
     for(const [idx,poly] of f.polygons.entries()) {
       edges.addPath(this.pathAt(poly,top));
@@ -422,7 +437,8 @@ class CampusScene {
     const g=this.ctx;
     const priority=/torreyson library|burdick hall|lewis science|old main|main hall|reynolds performance|farris center|est(e|es)s stadium|windgate|college of business|student center|bear stadium|bear village bldg 1$|conway corp.*science/i;
     const occupied=[];
-    const score=f=>f.record.id===this.selected ? 1e10 : (priority.test(f.record.name)?1e8:0)+(f.record.footprint_area_m2 || 0);
+    const guidePin=f=>this.basemap==='guide' && this.guideLandmarks.has(f.record.id);
+    const score=f=>f.record.id===this.selected ? 1e10 : (guidePin(f)?1e9:priority.test(f.record.name)?1e8:0)+(f.record.footprint_area_m2 || 0);
     const named=visible.filter(f=>f.record.id===this.selected || (f.record.named && (this.camera.zoom>1.9 || priority.test(f.record.name)))).sort((a,b)=>score(b)-score(a));
     for(const f of named) {
       const selected=f.record.id===this.selected;
@@ -435,10 +451,20 @@ class CampusScene {
       }
       if(label.length>35) label=label.slice(0,33)+'…';
       g.font=(selected?'600 13px':'600 11px')+' "Segoe UI", Arial, sans-serif';
-      const w=g.measureText(label).width,h=15,box=[x-w/2-3,y-h/2-2,x+w/2+3,y+h/2+2];
+      const pin=guidePin(f),labelY=pin?y+9:y;
+      const w=g.measureText(label).width,h=15,box=[x-w/2-3,pin?y-23:y-h/2-2,x+w/2+3,labelY+h/2+2];
       if(box[0]<4 || box[2]>this.w-4 || box[1]<38 || box[3]>this.h-34) continue;
       if(occupied.some(b=>box[0]<b[2]+12 && box[2]>b[0]-12 && box[1]<b[3]+9 && box[3]>b[1]-9)) continue;
-      g.textAlign='center';g.textBaseline='middle';g.lineWidth=3.7;g.strokeStyle='rgba(255,254,248,.95)';g.strokeText(label,x,y);g.fillStyle='#42394a';g.fillText(label,x,y);
+      if(pin){
+        const marker=new Path2D();
+        marker.moveTo(x,y);marker.bezierCurveTo(x-3,y-5,x-9,y-10,x-9,y-14);
+        marker.arc(x,y-14,9,Math.PI,2*Math.PI);marker.bezierCurveTo(x+9,y-10,x+3,y-5,x,y);
+        marker.closePath();g.fillStyle='#f6c349';g.fill(marker);
+        g.strokeStyle='#765d30';g.lineWidth=.9;g.stroke(marker);
+        g.beginPath();g.arc(x,y-14,4,0,2*Math.PI);g.fillStyle='#56327b';g.fill();
+        this.hits.push({id:f.record.id,paths:[marker]});
+      }
+      g.textAlign='center';g.textBaseline='middle';g.lineWidth=3.7;g.strokeStyle='rgba(255,254,248,.95)';g.strokeText(label,x,labelY);g.fillStyle='#42394a';g.fillText(label,x,labelY);
       occupied.push(box);if(occupied.length>=15) break;
     }
     return occupied;

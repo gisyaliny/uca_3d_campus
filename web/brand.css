@@ -92,3 +92,26 @@ dialog.shell-dialog{width:min(620px,94vw);padding:0;border:0;border-radius:14px;
 .author-cards strong{font-size:16px}
 .author-cards span{color:var(--uca-purple);font-weight:600;font-size:14px}
 .shell-head .mast-close{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer}
+
+/* Navigation wheel (nav-wheel.js), shared by Map, Orbit and Walk.
+   Ring: north marker, drag to turn. Arrows: move while held. Centre: face north. */
+.nav-wheel{position:relative;width:128px;height:128px;user-select:none;-webkit-user-select:none;touch-action:none}
+.nav-ring{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#f4eff8 0 33%,#fffffff5 34%);border:1px solid #c9c2cf;box-shadow:0 4px 14px #23182a38;transform:rotate(var(--north,0rad));cursor:grab;touch-action:none}
+.nav-wheel.is-turning .nav-ring{cursor:grabbing;border-color:var(--uca-purple)}
+.nav-ring:focus-visible{outline:3px solid var(--uca-purple);outline-offset:2px}
+.nav-north{position:absolute;left:50%;top:2px;transform:translateX(-50%);width:19px;height:19px;display:grid;place-items:center;border-radius:50%;background:var(--uca-purple);color:#fff;font:800 10px/1 var(--campus-sans,sans-serif)}
+.nav-arrow,.nav-center{position:absolute;display:grid;place-items:center;padding:0;border:0;color:#4a3a57;background:transparent;cursor:pointer;touch-action:none}
+.nav-arrow{width:32px;height:24px;border-radius:7px}
+.nav-arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav-up{left:48px;top:22px}
+.nav-down{left:48px;bottom:22px}.nav-down svg{transform:rotate(180deg)}
+.nav-left,.nav-right{top:48px;width:24px;height:32px}
+.nav-left{left:22px}.nav-left svg{transform:rotate(-90deg)}
+.nav-right{right:22px}.nav-right svg{transform:rotate(90deg)}
+.nav-arrow:hover{background:#ece3f4}
+.nav-arrow.is-active{background:var(--uca-purple);color:#fff}
+.nav-center{left:48px;top:48px;width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #c9c2cf;color:var(--uca-purple);font:800 11px/1 var(--campus-sans,sans-serif)}
+.nav-center:hover{border-color:var(--uca-purple)}
+:is(.nav-arrow,.nav-center):focus-visible{outline:3px solid var(--uca-purple);outline-offset:1px}
+.nav-dock{position:absolute;z-index:3;display:grid;justify-items:end;gap:8px;pointer-events:none}
+.nav-dock>*{pointer-events:auto}

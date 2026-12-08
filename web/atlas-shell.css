@@ -39,8 +39,10 @@ body.panel-collapsed .sidebar{border-right:0}
 .nav-tools .north{width:46px;height:46px;border-radius:50%}
 .nav-tools .north span{color:var(--uca-purple);font-size:10px}
 .nav-tools .north b{width:13px;height:20px;background:var(--uca-purple)}
-.zoom-reset{position:absolute;left:50%;top:72px;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:22px;background:#1d1724e0;color:#fff;font:700 15px var(--campus-sans);box-shadow:0 4px 14px #00000059;cursor:pointer;white-space:nowrap}
+.zoom-reset{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:22px;background:#1d1724e0;color:#fff;font:700 15px var(--campus-sans);box-shadow:0 4px 14px #00000059;cursor:pointer;white-space:nowrap}
 .zoom-reset:hover{background:var(--uca-purple)}
+/* Wheel sits bottom-right, above the scale bar */
+.maparea .nav-dock{right:18px;bottom:48px}
 
 
 /* Guided tour: spotlight on the real control + a card with an example view */
@@ -93,7 +95,8 @@ body.panel-collapsed .sidebar{border-right:0}
   .results{max-height:none;overflow:visible}
   .sidebar>footer{flex:none;padding:12px 16px 16px;font-size:12px}
   footer .authors{margin-left:0}
-  .zoom-reset{top:60px}
+  .zoom-reset{top:60px;bottom:auto}
+  .maparea .nav-dock{display:none}
   .guide-tip::before{display:none}
 }
 @media(max-width:760px) and (prefers-reduced-motion:no-preference){.sidebar{transition:top .28s cubic-bezier(.2,.7,.2,1)}}

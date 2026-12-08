@@ -3,6 +3,7 @@
   const physicalPlant = "https://uca.edu/physicalplant/files/";
   const maps = [
     {name: "UCA campus map", description: "Find named buildings, recreation fields and Bear Village on the university’s full-color map.", url: physicalPlant + "2023/05/campus-map-color.pdf"},
+    {name: "Bear Partners illustrated map", description: "The printed visitor guide that inspired the illustrated Atlas. Gold pins mark Bear Partners benefits. Bear Village appears in a separate inset.", url: "https://static1.squarespace.com/static/6567be0c2d703d1708240a13/t/65dfb6eb58bc4b67d8774c5b/1709160172450/Campus%2BMap.pdf"},
     {name: "Student Center & amphitheater", description: "Find the Ronnie Williams Student Center, its amphitheater and nearby visitor parking. Includes directions from I-40.", url: physicalPlant + "2025/04/StudentCntr.pdf"},
     {name: "Parking lots", description: "Find numbered parking lots and their locations relative to campus buildings.", url: physicalPlant + "2023/05/campus-map-parking-lots.pdf"},
     {name: "Accessible entrances & parking", description: "Locate the accessible building entrances and parking areas marked by UCA Physical Plant.", url: physicalPlant + "2023/05/Campus-Map-ADA.pdf"},

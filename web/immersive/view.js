@@ -68,6 +68,7 @@ async function realityView(){
   }
   const [dw,ds,de,dn]=detail.info.bounds;
   const groundHeight=(x,y)=>detail.sample(x,y)+geoidSeparation;
+  let navWheel=null;  // bottom-right wheel, created with the walk controls below
   const orbit=createCampusOrbit(C,viewer,groundHeight,[dw,ds,de,dn],pose=>{
     bearing(pose.heading);
     const eye=viewer.camera.positionCartographic,x=C.Math.toDegrees(eye.longitude),y=C.Math.toDegrees(eye.latitude);
@@ -76,6 +77,7 @@ async function realityView(){
   function bearing(heading){
     byId("bearing").textContent=["N","NE","E","SE","S","SW","W","NW"][(Math.round(heading/(Math.PI/4))%8+8)%8];
     document.querySelector(".needle").style.setProperty("--north-turn",-heading+"rad");
+    navWheel?.north(-heading);
   }
   function passable(x,y){
     return x>Math.max(dw,-92.464)+.000004&&x<de-.000004&&y>ds+.000004&&y<dn-.000004&&
@@ -404,7 +406,16 @@ async function realityView(){
       document.querySelectorAll("#stops button").forEach(b=>b.setAttribute("aria-pressed","false"));apply();return true;
     }});
   const keys=new Set(),actions=["KeyW","KeyS","KeyA","KeyD","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","ShiftLeft","ShiftRight"];
-  const walkingSpeed=4, runningSpeed=10;
+  // Walking pace is user-set (1-15 m/s, remembered); Shift runs at 2.5x.
+  let walkingSpeed=4, runningSpeed=10;
+  function setPace(value){
+    walkingSpeed=Math.min(15,Math.max(1,Number(value)||4));runningSpeed=walkingSpeed*2.5;
+    byId("walk-pace-input").value=walkingSpeed;byId("walk-pace-value").textContent=walkingSpeed.toFixed(1);
+    for(const el of document.querySelectorAll(".pace-walk"))el.textContent=String(walkingSpeed);
+    for(const el of document.querySelectorAll(".pace-run"))el.textContent=String(runningSpeed);
+  }
+  try{setPace(localStorage.getItem("uca-walk-speed")??4);}catch{setPace(4);}
+  byId("walk-pace-input").oninput=e=>{setPace(e.target.value);try{localStorage.setItem("uca-walk-speed",String(walkingSpeed));}catch{}};
   const shiftHeld=()=>keys.has("ShiftLeft")||keys.has("ShiftRight");
   const hasMotionInput=()=>keys.size>Number(keys.has("ShiftLeft"))+Number(keys.has("ShiftRight"));
   function speedDisplay(metresPerSecond=0){
@@ -481,6 +492,20 @@ async function realityView(){
   });
   window.addEventListener("keyup",e=>{keys.delete(e.code);if(!shiftHeld())byId("walk-speed").hidden=true;});
   window.addEventListener("blur",releaseWalkKeys);document.addEventListener("visibilitychange",()=>{if(document.hidden)releaseWalkKeys();});
+  // Wheel: Walk arrows hold W/A/S/D; Orbit arrows pan in steps. Dragging the
+  // ring turns the view with the finger (north marker follows); centre faces north.
+  const walkKey={up:"KeyW",down:"KeyS",left:"KeyA",right:"KeyD"};
+  let orbitNudge=0;
+  navWheel=createNavWheel(byId("nav-wheel"),{
+    step(dir,dt){
+      if(mode!=="orbit"||(orbitNudge+=dt)<.05)return;
+      orbitNudge=0;orbit.key({up:"ArrowUp",down:"ArrowDown",left:"ArrowLeft",right:"ArrowRight"}[dir],true);
+    },
+    press(dir,down){if(mode==="orbit")return;if(down)hold(walkKey[dir]);else keys.delete(walkKey[dir]);},
+    rotate(d){if(mode==="orbit")orbit.set({...orbit.pose,heading:orbit.pose.heading-d});else{yaw-=d;apply();}},
+    center(){if(mode==="orbit")orbit.set({...orbit.pose,heading:0});else{yaw=0;apply();}},
+    keys:{KeyW:"up",ArrowUp:"up",KeyS:"down",ArrowDown:"down",KeyA:"left",ArrowLeft:"left",KeyD:"right",ArrowRight:"right"}
+  });
   for(const b of document.querySelectorAll("[data-move]")){
     b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);hold(b.dataset.move);};
     b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys.delete(b.dataset.move);
