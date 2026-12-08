@@ -1,0 +1,94 @@
+@font-face{font-family:"Campus Sans";src:url("assets/uca-brand/source-sans.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Campus Serif";src:url("assets/uca-brand/source-serif.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+:root{
+  --uca-purple:#582c83;--uca-gray:#7c878e;--uca-deep:#36204d;--uca-ink:#24252b;
+  --uca-paper:#fff;--uca-line:#d9dce0;--uca-tint:#f1edf6;
+  --campus-sans:"Campus Sans","Segoe UI",Arial,sans-serif;--campus-serif:"Campus Serif",Georgia,serif;
+  --mast-height:76px;
+}
+header.campus-mast{
+  display:flex;position:relative;align-items:center;justify-content:space-between;gap:20px;
+  box-sizing:border-box;height:var(--mast-height);min-height:var(--mast-height);width:100%;
+  padding:0 clamp(16px,2.6vw,48px);background:var(--uca-purple);color:white;
+  border:0;border-bottom:1px solid #ffffff30;z-index:5;font:600 16px/1.25 var(--campus-sans);
+}
+.campus-mast .campus-brand{display:flex;align-items:center;gap:19px;min-width:0;text-decoration:none;color:white}
+.campus-mast .campus-brand::before{content:"";width:113px;height:48px;flex:none;background:url("assets/uca-brand/university.png") left center/contain no-repeat}
+.campus-mast .campus-identity{position:absolute;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap;overflow:hidden}
+.campus-mast .campus-title{margin:0;padding:2px 0 2px 19px;border-left:1px solid #ffffff55;white-space:nowrap;font:500 clamp(19px,2vw,26px)/1.2 var(--campus-serif);letter-spacing:-.04em;color:white;display:block}
+.campus-mast .campus-modes{display:flex;align-items:stretch;justify-content:center;gap:3px;padding:4px;border:1px solid #ffffff44;border-radius:6px}
+.campus-mast .campus-modes :is(a,span,button){position:relative;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 16px;border:0;border-radius:3px;color:white;background:transparent;font:600 15px/1.15 var(--campus-sans);white-space:nowrap;text-decoration:none;margin:0;min-height:34px;box-sizing:border-box}
+.campus-mast .campus-modes a:hover{background:#ffffff22}
+.campus-mast .campus-modes [aria-current=page]{background:white;color:var(--uca-purple)}
+.campus-mast :is(a,button):focus-visible{outline:3px solid white;outline-offset:3px}
+.campus-mast .campus-modes [hidden]{display:none}
+@media(max-width:720px){
+  :root{--mast-height:88px}
+  header.campus-mast{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:3px;padding:3px 12px 0}
+  .campus-mast .campus-brand{gap:12px;align-self:flex-start}
+  .campus-mast .campus-brand::before{width:78px;height:33px}
+  .campus-mast .campus-title{padding-left:12px;font-size:19px}
+  .campus-mast .campus-modes{align-self:stretch;border:0;padding:0;gap:4px}
+  .campus-mast .campus-modes :is(a,span,button){flex:1;min-height:38px;padding:6px 10px;font-size:14px}
+}
+@media(max-width:370px){
+  .campus-mast .campus-modes{gap:2px}
+  .campus-mast .campus-modes :is(a,span,button){padding-inline:4px;font-size:13px}
+}
+@media(max-height:480px) and (min-width:580px){
+  :root{--mast-height:48px}
+  header.campus-mast{flex-direction:row;align-items:center;padding:0 12px}
+  .campus-mast .campus-brand{align-self:center;gap:8px}
+  .campus-mast .campus-brand::before{width:72px;height:33px}
+  .campus-mast .campus-title{font-size:17px;padding-left:9px}
+  .campus-mast .campus-modes{align-self:center;padding:1px;border:0}
+  .campus-mast .campus-modes :is(a,span,button){padding:3px 8px;min-height:35px}
+}
+@media(prefers-reduced-motion:no-preference){.campus-modes a{transition:background-color .14s ease-out}}
+
+/* Shared by Map (atlas) and Orbit/Walk (immersive): identical header with the
+   view switch pinned to the centre, Guide/About actions and the About dialog. */
+@media(min-width:721px) and (min-height:481px){
+  .campus-mast .campus-modes{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+  .campus-mast .campus-actions{margin-left:auto}
+}
+/* Header actions */
+.campus-mast .campus-actions{display:flex;align-items:center;gap:8px;flex:none}
+.campus-mast .campus-actions button{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:7px;font:700 15px/1 var(--campus-sans);cursor:pointer}
+.campus-mast .mast-guide{background:#fff;color:var(--uca-purple)}
+.campus-mast .mast-about,.campus-mast .mast-about:focus{border:1px solid #ffffff80;background:transparent;color:#fff}
+.campus-mast .mast-about:hover{background:#ffffff1f}
+.campus-mast .mast-guide.is-pointed{box-shadow:0 0 0 4px #c9aef0,0 0 0 9px #c9aef055}
+@media(max-width:720px){
+  .campus-mast .campus-actions{position:absolute;top:4px;right:8px;gap:2px}
+  .campus-mast .campus-actions button{min-height:44px;width:44px;padding:0;justify-content:center;border:0;background:transparent;color:#fff}
+  .campus-mast .campus-actions button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .campus-mast .campus-actions svg{width:22px;height:22px}
+}
+
+/* Dialogs */
+dialog.shell-dialog{width:min(620px,94vw);padding:0;border:0;border-radius:14px;overflow:auto;box-shadow:0 18px 48px #0000005c}
+.shell-head{display:flex;align-items:center;gap:14px;padding:16px 22px;background:var(--uca-purple);color:#fff}
+.shell-head h2{flex:1;margin:0;font:600 23px/1.15 var(--campus-serif)}
+.shell-head .icon-button{color:#fff}
+.shell-logo{width:82px;height:34px;flex:none;background:url("assets/uca-brand/university.png") left center/contain no-repeat}
+.shell-body{padding:18px 22px 20px;display:grid;gap:11px;font-size:15px;line-height:1.5}
+.shell-body ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.shell-body h3{margin:4px 0 0;font:700 15px var(--campus-sans)}
+.shell-body a{color:var(--uca-purple);font-weight:600}
+.shell-small{font-size:13px;color:#4a4f54}
+.shell-rule{border-top:1px solid var(--uca-line);padding-top:10px}
+.shell-check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.shell-check input{width:20px;height:20px;margin:0;accent-color:var(--uca-purple)}
+.shell-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px}
+.shell-actions button{min-height:44px;padding:0 18px;border-radius:8px;font-weight:700;cursor:pointer}
+.shell-primary{background:var(--uca-purple);color:#fff}
+.shell-primary:hover{background:var(--uca-deep)}
+.shell-secondary{border:1px solid var(--uca-purple)!important;color:var(--uca-purple)}
+.shell-secondary:disabled{opacity:.4;cursor:default}
+.author-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.author-cards a{display:grid;padding:10px 12px;border:1px solid var(--uca-line);border-radius:10px;text-decoration:none;color:var(--uca-ink)}
+.author-cards a:hover{border-color:var(--uca-purple);background:var(--uca-tint)}
+.author-cards strong{font-size:16px}
+.author-cards span{color:var(--uca-purple);font-weight:600;font-size:14px}
+.shell-head .mast-close{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer}

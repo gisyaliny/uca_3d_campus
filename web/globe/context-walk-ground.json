@@ -1,0 +1,17 @@
+{
+  "image": "context-walk-ground.jpg",
+  "size": [
+    1158,
+    1329
+  ],
+  "bounds_wgs84": [
+    -92.45846271929824,
+    35.077811061040556,
+    -92.45592324561403,
+    35.08020663662433
+  ],
+  "source": "Arkansas GIS Office / The Sanborn Map Company, ADOP 2023",
+  "service": "https://gis.arkansas.gov/arcgis/rest/services/ImageServices/IMAGERY_9IN_2023/ImageServer",
+  "terms": "https://www.arcgis.com/home/item.html?id=d6f9216a30814a9f8075a96a9c11d9ff",
+  "bytes": 319939
+}

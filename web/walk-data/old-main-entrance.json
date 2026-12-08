@@ -1,0 +1,73 @@
+{
+  "id": "UCA-A253BAF3",
+  "image": "old-main-entrance.jpg",
+  "edge": [
+    [
+      -92.45705223259726,
+      35.079255914972734
+    ],
+    [
+      -92.45704893855472,
+      35.079341347323016
+    ]
+  ],
+  "ground_m": 96.7,
+  "bottom_m": 2.8,
+  "top_m": 14.7,
+  "width_m": 9.48,
+  "wingImage": "old-main-wing.jpg",
+  "wings": [
+    [
+      [
+        -92.45707163643985,
+        35.07900477547774
+      ],
+      [
+        -92.45706199415521,
+        35.079256152651844
+      ]
+    ],
+    [
+      [
+        -92.45706127314615,
+        35.07934168425383
+      ],
+      [
+        -92.45705227096839,
+        35.07957632621428
+      ]
+    ]
+  ],
+  "wingTop_m": 13.78,
+  "landingDepth_m": 1.7,
+  "wingMethod": "Rule-based east wings: two stories over a raised basement, four tripartite window bays and a projecting bookend, based on the National Register description. Window materials and spacing are approximate.",
+  "face": "Center of Old Main's east elevation, facing Alumni Circle",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:OldMain.jpg",
+  "photographer": "Ronny Willhite",
+  "date": "2016-10-09",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": "Cropped and perspective-rectified from one photograph. Displayed once on this bay.",
+  "architectureSource": "https://www.arkansasheritage.com/docs/default-source/national-registry/FA1044-pdf#page=6",
+  "registration": "Matched to the projecting east entry in the Conway footprint. Parapet returns fall about 2 m inside the mapped front edge. Door recess, round columns, shadows and the foreground lamp are flattened in this single-plane image.",
+  "heightSource": "USGS 3DEP AR_Eastern_1_D23. Nearby parapet returns about 14.6-14.8 m and entry platform returns about 2.8 m above the building ground reference of 96.7 m NAVD88.",
+  "sourceWidth": 960,
+  "sourcePixelCorners": [
+    [
+      310,
+      101
+    ],
+    [
+      589,
+      193
+    ],
+    [
+      598,
+      504
+    ],
+    [
+      299,
+      504
+    ]
+  ]
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#582c83">
+  <link rel="icon" href="data:,">
+  <title>Building models · UCA Campus Atlas</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../brand.css">
+  <script src="renderer.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="campus-mast">
+    <div class="campus-brand"><span class="campus-identity">University of Central Arkansas</span><strong class="campus-title">Campus Atlas</strong></div>
+    <a id="atlas-link" href="../">← Campus atlas</a>
+  </header>
+  <main>
+    <div class="titlebar">
+      <div><h1>Roof studies</h1></div>
+      <nav aria-label="Choose a building">
+        <button id="site-burdick" data-site="burdick" aria-pressed="true">Burdick Hall</button>
+        <button id="site-torreyson" data-site="torreyson" aria-pressed="false">Torreyson Library</button>
+      </nav>
+    </div>
+    <div class="work">
+      <section class="stage" aria-label="Interactive building model">
+        <canvas id="model" tabindex="0" aria-label="Interactive 3D building. Use arrow keys to orbit, plus or minus to zoom, and Home to fit. Click a surface or press Enter to inspect the center."></canvas>
+        <div class="display-mode" role="group" aria-label="Display mode">
+          <button id="mode-photo" aria-pressed="true">Aerial photo</button>
+          <button id="mode-height" aria-pressed="false">Roof height</button>
+          <button id="mode-points" aria-pressed="false">LiDAR points</button>
+        </div>
+        <div class="tools" role="group" aria-label="Camera">
+          <button id="orbit-left" aria-label="Orbit left" title="Orbit left">↶</button>
+          <button id="orbit-right" aria-label="Orbit right" title="Orbit right">↷</button>
+          <button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+          <button id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+          <button id="plan" aria-label="North-up plan view" title="North-up plan view">Plan</button>
+          <button id="fit" aria-label="Fit model in oblique view" title="Fit model in oblique view">Fit</button>
+        </div>
+        <div class="orientation" aria-hidden="true"><b>N</b><i id="north"></i></div>
+        <div id="picked-marker" hidden aria-hidden="true"></div>
+        <div id="stage-message" role="status">Loading building model…</div>
+        <div class="map-bottom"><div id="map-legend" class="map-legend" aria-label="Map legend"></div>
+          <div class="scale" aria-hidden="true"><span id="scale-label"></span><i id="scale-line"></i></div>
+        </div>
+      </section>
+      <aside aria-label="Building and source information">
+        <div class="record"><p class="kicker" id="site-use">Building record</p><h2 id="site-name">A. E. Burdick Hall</h2>
+          <p id="site-id" class="id"></p>
+        </div>
+        <dl class="metrics"><div><dt>Footprint</dt><dd id="area">—</dd></div><div><dt>Typical roof height</dt><dd id="typical-height">—</dd></div></dl>
+        <section class="inspector">
+          <h3>Surface inspection</h3><p id="sample" aria-live="polite">Click the roof or a wall to inspect a surface.</p>
+        </section>
+        <section class="source-block"><h3>Sources</h3>
+          <dl class="source-list"><dt>Roof geometry</dt><dd id="geometry-source">USGS 3DEP LiDAR</dd>
+            <dt>Roof color</dt><dd><a id="image-source" target="_blank" rel="noopener noreferrer">Aerial imagery</a><span id="image-date"></span></dd>
+            <dt>Walls</dt><dd id="wall-source">Inferred from the footprint and roof edges. Exterior materials are unobserved.</dd></dl>
+        </section>
+        <details id="exterior" hidden><summary>Entrance photograph</summary>
+          <figure><img id="entrance-image" alt="Torreyson Library entrance and brick exterior partially visible through trees.">
+            <figcaption>A ground-level view of part of the entrance. Trees obscure the wall, and the camera position is uncalibrated.</figcaption></figure>
+          <p><a href="https://commons.wikimedia.org/wiki/File:TorrLib.jpg" target="_blank" rel="noopener noreferrer">Ronny Willhite, August 21, 2016</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · Resized.</p>
+        </details>
+        <details id="method"><summary>Model details &amp; controls</summary>
+          <p id="coverage"></p><p id="points-method"></p><p id="limitations">The aerial photograph is projected onto the reconstructed roof. Nearby trees and paths appear on a flat reference image.</p>
+          <p>Drag to orbit. Shift-drag or right-drag to pan. Scroll or pinch to zoom. With the map focused, use the arrow keys to orbit or add Shift to pan. Press Enter to inspect the center, P for a north-up plan, or Home to reset.</p>
+        </details>
+      </aside>
+    </div>
+  </main>
+  <footer><span id="credit">UCA Campus Atlas</span><span class="gestures">Drag to orbit · Shift-drag to pan · Scroll to zoom</span></footer>
+</body>
+</html>

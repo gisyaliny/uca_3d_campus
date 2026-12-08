@@ -1,0 +1,99 @@
+/* Atlas shell: header actions, purple footer, collapsible panel, selection-era
+   map controls, first-visit/Guide/About dialogs and the phone bottom sheet.
+   Loaded last so it can refine style.css / atlas-layout.css without editing them. */
+
+
+/* Purple footer: copyright, non-official notice, credits, authors */
+body>footer,.sidebar>footer{background:var(--uca-purple);color:#ede5f5;border-top:0;gap:4px 14px;padding:7px 18px;min-height:36px;font-size:12px}
+/* One fixed-height line on desktop: a wrapping footer would resize the map
+   whenever the credits change (e.g. switching basemaps). */
+body>footer{flex-wrap:nowrap;white-space:nowrap;height:36px;overflow:hidden}
+body>footer>*{flex:none}
+body>footer .source-credits{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;flex-wrap:nowrap}
+@media(max-width:1500px){body>footer #coverage{display:none}}
+@media(max-width:1180px){body>footer .unofficial{display:none}}
+footer :is(a,button,.attribution),footer .source-credits a{color:#fff}
+footer button{text-decoration:underline}
+footer b{color:#c9aef0}
+footer .legal{font-weight:600}
+footer .unofficial{color:#e2d6ef}
+footer .authors{display:flex;gap:14px;margin-left:auto}
+footer .authors a{font-weight:700;text-decoration:none}
+footer .authors a::after{content:" ↗"}
+footer .authors a:hover{text-decoration:underline}
+footer .map-help{margin-left:0}
+body>footer .map-help{display:none}
+
+/* Desktop: collapsible directory panel */
+.workspace{position:relative}
+.sidebar{min-width:0;overflow:hidden}
+.sidebar>*{min-width:clamp(320px,28vw,415px)}
+.panel-toggle{position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:4;width:28px;height:64px;display:grid;place-items:center;border-radius:0 10px 10px 0;background:var(--uca-purple);color:#fff;font:700 22px/1 var(--campus-sans);box-shadow:2px 0 6px #0000003d;cursor:pointer}
+.panel-toggle:hover{background:var(--uca-deep)}
+body.panel-collapsed .workspace{grid-template-columns:0 minmax(0,1fr)}
+body.panel-collapsed .sidebar{border-right:0}
+.sheet-handle{display:none}
+@media(prefers-reduced-motion:no-preference){.workspace{transition:grid-template-columns .28s cubic-bezier(.2,.7,.2,1)}}
+
+/* Map controls: larger north arrow, zoom-out shortcut */
+.nav-tools .north{width:46px;height:46px;border-radius:50%}
+.nav-tools .north span{color:var(--uca-purple);font-size:10px}
+.nav-tools .north b{width:13px;height:20px;background:var(--uca-purple)}
+.zoom-reset{position:absolute;left:50%;top:72px;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:22px;background:#1d1724e0;color:#fff;font:700 15px var(--campus-sans);box-shadow:0 4px 14px #00000059;cursor:pointer;white-space:nowrap}
+.zoom-reset:hover{background:var(--uca-purple)}
+
+
+/* Guided tour: spotlight on the real control + a card with an example view */
+.tour{position:fixed;inset:0;z-index:40}
+.tour-spot{position:fixed;border-radius:10px;box-shadow:0 0 0 3px #c9aef0,0 0 0 6px var(--uca-purple),0 0 0 9999px #1d1724a6;pointer-events:none}
+.tour-card{position:fixed;width:min(380px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:auto;display:grid;gap:8px;padding:16px 18px;border-radius:14px;background:#fff;color:var(--uca-ink);box-shadow:0 14px 40px #0000004d}
+.tour-count{font:700 13px var(--campus-sans);color:var(--uca-purple)}
+.tour-card h2{margin:0;font:600 23px/1.15 var(--campus-serif)}
+.tour-card p{margin:0;font-size:15px;line-height:1.5}
+.tour-shot{aspect-ratio:16/10;border:1px solid var(--uca-line);border-radius:8px;background:var(--uca-tint) center top/cover no-repeat}
+.tour-foot{display:flex;align-items:center;gap:8px;margin-top:4px}
+.tour-foot span{flex:1}
+.tour-foot button{min-height:44px;padding:0 16px;border-radius:8px;font-weight:700;cursor:pointer}
+.tour-skip{color:#4a4f54}
+.tour-skip:hover{text-decoration:underline}
+.shot-search{background-image:url("assets/guide/search.jpg")}
+.shot-filter{background-image:url("assets/guide/filter.jpg")}
+.shot-details{background-image:url("assets/guide/details.jpg")}
+.shot-orbit{background-image:url("assets/guide/orbit.jpg")}
+.shot-walk{background-image:url("assets/guide/walk.jpg")}
+.shot-plan{background-image:url("assets/guide/plan.jpg")}
+.shot-aerial{background-image:url("assets/guide/aerial.jpg")}
+.shot-layers{background-image:url("assets/guide/layers.jpg")}
+.shot-zoom{background-image:url("assets/guide/zoom.jpg")}
+.shot-collapsed{background-image:url("assets/guide/collapsed.jpg")}
+@media(max-height:700px){.tour-shot{aspect-ratio:16/7}}
+
+/* Tip that points at the Guide button after the disclaimer */
+.guide-tip{position:fixed;z-index:30;width:min(300px,calc(100vw - 16px));display:grid;gap:4px;padding:14px 16px;border-radius:12px;background:#1d1724;color:#fff;box-shadow:0 10px 30px #00000059;font-size:14px}
+.guide-tip::before{content:"";position:absolute;top:-7px;left:var(--arrow-x,240px);width:16px;height:16px;background:#1d1724;transform:rotate(45deg)}
+.guide-tip strong{font-size:16px}
+.guide-tip>span{color:#e2d9ec}
+.guide-tip .shell-actions button{min-height:40px;padding:0 14px;color:#fff}
+.guide-tip .shell-light{background:#fff;color:var(--uca-purple)!important}
+
+/* Phone: map fills the screen; the directory is a draggable bottom sheet */
+@media(max-width:760px){
+  body{height:100dvh;min-height:0;display:grid;grid-template-rows:var(--mast-height) minmax(0,1fr);overflow:hidden}
+  .workspace{display:block;min-height:0;overflow:hidden}
+  .workspace .maparea,.workspace:has(.details:not([hidden])) .maparea,.sidebar.is-filtered~.maparea,.maparea:has(#map-layers:not([hidden])){position:absolute;inset:0;height:auto;max-height:none;min-height:0}
+  .panel-toggle{display:none}
+  .sidebar{display:flex;flex-direction:column;position:absolute;left:0;right:0;bottom:0;top:var(--sheet-y,48%);z-index:6;overflow-y:auto;overscroll-behavior:contain;background:#fff;border:0;border-radius:16px 16px 0 0;box-shadow:0 -4px 18px #0000002e}
+  .sidebar>*{min-width:0}
+  .sidebar.is-dragging{transition:none}
+  .sheet-handle{display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:3;flex:none;width:100%;height:30px;background:#fff;touch-action:none;cursor:grab}
+  .sheet-handle span{width:44px;height:5px;border-radius:3px;background:#9aa1a6}
+  .sidebar-heading{display:none}
+  .query{position:sticky;top:30px;z-index:2;background:#fff;padding:0 16px 10px}
+  .directory,.details{flex:none;min-height:auto;overflow:visible}
+  .results{max-height:none;overflow:visible}
+  .sidebar>footer{flex:none;padding:12px 16px 16px;font-size:12px}
+  footer .authors{margin-left:0}
+  .zoom-reset{top:60px}
+  .guide-tip::before{display:none}
+}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){.sidebar{transition:top .28s cubic-bezier(.2,.7,.2,1)}}

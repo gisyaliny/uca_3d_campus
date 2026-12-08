@@ -1,0 +1,161 @@
+"use strict";
+
+(() => {
+  const root=new URL("buildings/",document.currentScript.src);
+
+  async function attach(C,viewer,shells,geoid) {
+    const {scene,camera}=viewer;
+    const response=await fetch(new URL("manifest.json",root));
+    if(!response.ok)throw Error("The campus building catalog could not be opened.");
+    const manifest=await response.json();
+    // The catalog exports each building in local metres, with Y=0 at its base.
+    const footing=new C.CustomShader({fragmentShaderText:`
+      void fragmentMain(FragmentInput fsInput,inout czm_modelMaterial material){
+        float h=fsInput.attributes.positionMC.y;
+        material.diffuse*=mix(.78,1.0,smoothstep(0.0,.7,h));
+      }`});
+    const entries=new Map();
+    for(const item of manifest.buildings){
+      const shell=shells.get(item.id);
+      if(!shell)continue;
+      const ground=C.Cartesian3.fromDegrees(...item.origin,item.groundNAVD88+geoid);
+      entries.set(item.id,{...item,placement:C.Transforms.eastNorthUpToFixedFrame(ground),sphere:shell.sphere});
+    }
+
+    const limit=matchMedia("(pointer:coarse), (max-width:700px)").matches?3:6;
+    const byteBudget=(limit===3?32:64)*1024*1024;
+    const slots=new Map(), retryAfter=new Map();
+    let wanted=new Set(),focus,disposed=false,timer=0,wakeAt=Infinity,evictions=0,peak=0;
+    let wantedSince=0,lastRank=-Infinity;
+    const lastEye=new C.Cartesian3(),lastDirection=new C.Cartesian3(),delta=new C.Cartesian3();
+    let lastHeight=0,lastWidth=0;
+
+    function close(slot) {
+      if(slot.active)shells.setDetailActive(slot.entry.id,false);
+      if(slot.model && !slot.model.isDestroyed())scene.primitives.remove(slot.model);
+      slots.delete(slot.entry.id);
+      if(slot.active)evictions++;
+    }
+
+    function failed(slot,error) {
+      if(slots.get(slot.entry.id)!==slot || disposed)return;
+      close(slot);
+      retryAfter.set(slot.entry.id,performance.now()+30000);
+      lastRank=-Infinity;
+      console.warn("Campus building detail remains on the inventory model:",slot.entry.id,error);
+      scene.requestRender();
+    }
+
+    function requestUpdate(delay) {
+      const at=performance.now()+delay;
+      if(at>=wakeAt)return;
+      clearTimeout(timer);wakeAt=at;
+      timer=setTimeout(()=>{wakeAt=Infinity;lastRank=-Infinity;scene.requestRender();},delay);
+    }
+
+    async function load(entry) {
+      const slot={entry,model:null,active:false};
+      slots.set(entry.id,slot);
+      peak=Math.max(peak,slots.size);
+      try{
+        const url=new URL(entry.href,root).href;
+        let source={url};
+        if(window.CAMPUS_FILE_ROOT){
+          const response=await fetch(url);
+          if(!response.ok)throw Error("Could not open "+entry.href);
+          source={gltf:new Uint8Array(await response.arrayBuffer()),basePath:url};
+        }
+        const model=await C.Model.fromGltfAsync({...CampusEvening.modelOptions,
+          ...source,modelMatrix:entry.placement,id:entry.id,customShader:footing,
+          upAxis:C.Axis.Y,forwardAxis:C.Axis.X,shadows:C.ShadowMode.DISABLED,
+          incrementallyLoadTextures:false,enableVerticalExaggeration:false
+        });
+        if(disposed || !wanted.has(entry.id)){
+          model.destroy();slots.delete(entry.id);
+        }else{
+          slot.model=model;
+          model.show=false;
+          model.readyEvent.addEventListener(()=>scene.requestRender());
+          model.errorEvent.addEventListener(error=>failed(slot,error));
+          scene.primitives.add(model);
+        }
+        scene.requestRender();
+      }catch(error){failed(slot,error);}
+    }
+
+    function rank(now) {
+      const eye=camera.positionWC,dir=camera.directionWC;
+      const {clientWidth:w,clientHeight:h}=scene.canvas;
+      if(lastRank!==-Infinity && w===lastWidth && h===lastHeight &&
+        C.Cartesian3.distanceSquared(eye,lastEye)<.20 && C.Cartesian3.dot(dir,lastDirection)>.99995)return;
+      if(now-lastRank<150){requestUpdate(150);return;}
+      lastRank=now;lastWidth=w;lastHeight=h;
+      C.Cartesian3.clone(eye,lastEye);C.Cartesian3.clone(dir,lastDirection);
+      const candidates=[],volume=camera.frustum.computeCullingVolume(eye,dir,camera.upWC);
+      const focal=h/(2*Math.tan((camera.frustum.fovy||Math.PI/3)/2));
+      for(const entry of entries.values()){
+        if(now<(retryAfter.get(entry.id)||0))continue;
+        const sphere=entry.sphere,radius=sphere.radius;
+        const dist=C.Cartesian3.distance(eye,sphere.center),edge=Math.max(0,dist-radius);
+        const retained=wanted.has(entry.id);
+        if(edge>(retained?340:270) || volume.computeVisibility(sphere)===C.Intersect.OUTSIDE)continue;
+        const pixels=2*focal*radius/Math.max(1,dist);
+        if(pixels<(retained?43:60))continue;
+        C.Cartesian3.subtract(sphere.center,eye,delta);
+        const align=C.Cartesian3.dot(delta,dir)/Math.max(1,dist);
+        const score=pixels*(1+Math.max(0,align))*(retained?1.2:1)*(entry.id===focus?2:1);
+        candidates.push({id:entry.id,score});
+      }
+      candidates.sort((a,b)=>Number(b.id===focus)-Number(a.id===focus)||b.score-a.score);
+      const next=new Set();
+      let reserved=0;
+      for(const {id} of candidates){
+        const entry=entries.get(id),cost=entry.gpuBytes||entry.bytes*4;
+        if(next.size && reserved+cost>byteBudget)continue;
+        next.add(id);reserved+=cost;
+        if(next.size===limit)break;
+      }
+      if([...next].some(id=>!wanted.has(id)))wantedSince=now;
+      wanted=next;
+    }
+
+    function update() {
+      if(disposed)return;
+      const now=performance.now();
+      for(const [id,until] of retryAfter){
+        if(now<until)requestUpdate(until-now);
+        else {retryAfter.delete(id);lastRank=-Infinity;}
+      }
+      rank(now);
+      let loading=0;
+      for(const [id,slot] of slots){
+        if(!wanted.has(id) && slot.model){close(slot);continue;}
+        if(!slot.active && slot.model?.ready && shells.setDetailActive(id,true)){
+          slot.model.show=true;slot.active=true;
+          const stats=slot.model.statistics;
+          slot.entry.gpuBytes=stats.geometryByteLength+stats.texturesByteLength;
+          lastRank=-Infinity;
+        }
+        if(!slot.active)loading++;
+      }
+      // A camera passing over a block need not allocate its facade textures.
+      if(now-wantedSince<110){requestUpdate(120);return;}
+      for(const id of wanted){
+        if(loading>=2 || slots.size>=limit)break;
+        if(!slots.has(id)){loading++;load(entries.get(id));}
+      }
+      if(loading)requestUpdate(150);
+    }
+    const unsubscribe=scene.preRender.addEventListener(update);
+    scene.requestRender();
+    return {
+      setFocus(id){if(focus!==id){focus=id;lastRank=-Infinity;scene.requestRender();}},
+      describe(id){return entries.get(id)?.wallSource;},
+      stats(){return {inventory:entries.size,limit,peak,evictions,resident:slots.size,byteBudget,
+        loadedGpuBytes:[...slots.values()].reduce((sum,slot)=>sum+(slot.active?slot.entry.gpuBytes||0:0),0),
+        active:[...slots].filter(([,slot])=>slot.active).map(([id])=>id)};},
+      destroy(){disposed=true;unsubscribe();clearTimeout(timer);for(const slot of [...slots.values()])close(slot);footing.destroy();}
+    };
+  }
+  window.CampusBuildingStream={attach};
+})();

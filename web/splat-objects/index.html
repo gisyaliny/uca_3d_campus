@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gaussian Objects · UCA Campus Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#2d2832;background:#f5f3ed;font:15px/1.5 "Segoe UI",Arial,sans-serif}header{background:#4e286b;color:white;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(18px,5vw,80px);gap:15px}header strong{font:22px Georgia,serif}header a{color:white;text-decoration:none;border-bottom:1px solid #c1a8d0}main{max-width:1430px;margin:auto;padding:28px clamp(16px,4vw,60px)}h1,h2{font-family:Georgia,serif;font-weight:normal}h1{font-size:clamp(38px,5.6vw,70px);letter-spacing:-.055em;margin:0;line-height:1.12}h2{margin:0;font-size:25px}p{margin:5px 0 16px}main>p{color:#58515d;font-size:16px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(225px,295px);border:1px solid #cfc7c8;border-radius:13px;overflow:hidden;background:#fff}.stage{min-height:405px;height:min(63vh,650px);position:relative;border-right:1px solid #d4ccca;background:radial-gradient(ellipse at 49% 64%,#e1dbcc,#f0ece2 65%,#f7f4ed)}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.tools{position:absolute;right:12px;top:12px;display:flex;gap:5px}button{border:1px solid #bdb5be;background:#fff;color:#42284e;padding:8px 12px;min-height:37px;border-radius:5px;font-weight:600;cursor:pointer}button[aria-pressed=true]{background:#542e70;border-color:#542e70;color:white}button:hover{border-color:#5b346e}button:focus-visible,canvas:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #8755a4;outline-offset:2px}.tools button{min-width:37px;padding:4px 8px}.legend{position:absolute;left:13px;bottom:11px;pointer-events:none;font-size:12px;color:#5c545e;background:#f9f6eee0;padding:3px 7px;border-radius:3px}#status{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fffffff2;padding:10px 14px;border-radius:5px}.control{padding:23px 20px}fieldset{border:0;margin:0 0 18px;padding:0}legend,dt,summary{font-weight:650}.options{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}dl{margin:18px 0 0;border-top:1px solid #dad4d7}dl div{display:flex;justify-content:space-between;gap:5px;padding:7px 0;border-bottom:1px solid #e4dee2}dt,dd{font-size:13px}dd{margin:0;font-variant-numeric:tabular-nums}#description{color:#58515b;font-size:14px;margin-bottom:0}details{margin-top:14px;background:#fff;border:1px solid #d3cbce;border-radius:7px;padding:11px 15px}details p{font-size:14px;margin:10px 0}a{color:#59347a}summary{cursor:pointer}[hidden]{display:none!important}@media(max-width:740px){main{padding-top:17px}.layout{grid-template-columns:1fr}.stage{border:0;border-bottom:1px solid #d4ccca;min-height:305px;height:46vh}.control{padding:15px}fieldset{display:inline-block;vertical-align:top;margin:0 17px 13px 0}.legend{font-size:10px}dl{margin-top:9px}header strong{font-size:18px}}
+</style></head><body>
+<header><strong>UCA Campus Studio</strong><a id="back" href="../">Campus Atlas ↗</a></header>
+<main><h1>Gaussian objects</h1><p>Compare a captured houseplant with a tree converted from a mesh. Both are external reference objects.</p>
+<div class="layout"><div class="stage"><canvas id="view" tabindex="0" aria-label="3D Gaussian object viewer. Use arrow keys to orbit and plus or minus to zoom."></canvas>
+<div class="tools"><button id="closer" aria-label="Zoom in">+</button><button id="farther" aria-label="Zoom out">−</button><button id="reset">Fit view</button></div><div id="status" role="status">Opening object…</div><span class="legend">Drag to orbit · Scroll or pinch to zoom</span></div>
+<aside class="control"><fieldset><legend>Object</legend><div class="options"><button data-model="plant" aria-pressed="true">Houseplant</button><button data-model="tree" aria-pressed="false">Tree</button></div></fieldset>
+<fieldset><legend>Instances</legend><div class="options"><button data-copies="1" aria-pressed="true">One</button><button data-copies="4" aria-pressed="false">Four</button></div></fieldset>
+<h2 id="method">Video capture</h2><p id="description">Marcel Padilla’s scan preserves the foliage and color observed in the source capture.</p>
+<dl><div><dt>Splats per object</dt><dd id="single">—</dd></div><div><dt>Splats in scene</dt><dd id="total">—</dd></div><div><dt>Unique model data</dt><dd id="size">—</dd></div></dl></aside></div>
+<details><summary>Sources and rendering</summary><p><b>Houseplant</b> by Marcel Padilla is a video capture distributed through the splats collection under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. All 113,648 Gaussians retain their supplied positions, sizes, rotations, opacity and color. <a href="https://github.com/marcelpadilla/splats/tree/main/data/plant">Capture and metadata</a>.</p>
+<p><b>Tree</b> by warmarine759 is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Marcel Padilla’s collection converted the source mesh into Gaussians. The 10,000-splat edition has the source’s red level-of-detail tint. <a href="https://www.thingiverse.com/thing:3839198">Original model</a> · <a href="https://github.com/odedstein/meshes/tree/master/objects/tree">odedstein-meshes</a> · <a href="https://github.com/marcelpadilla/splats/tree/main/data/tree">Gaussian conversion</a>.</p>
+<p>Both source files are supplied unchanged. The viewer displays their normalized authoring scale, copies each object by translation and sorts translucent splats across all copies for each viewing direction. Colors are view-independent. These objects do not represent surveyed UCA vegetation.</p></details>
+</main>
+<!-- PORTABLE_DATA -->
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const specs={
+ plant:{file:"plant.splat",count:113648,title:"Video capture",description:"Marcel Padilla’s scan preserves the foliage and color observed in the source capture."},
+ tree:{file:"tree_10k.splat",count:10000,title:"Mesh conversion",description:"A branching tree by warmarine759. The red tint identifies the source collection’s 10,000-splat edition."}
+};
+if(location.protocol==="file:"&&!window.objectBytes)location.replace(new URL("../../UCA-Splat-Objects.html",location.href));
+if(window.objectBytes)$("back").href="UCA-Campus-Atlas.html";
+const vertex=`#version 300 es
+precision highp float;precision highp int;
+in vec2 corner;in uint atom;uniform sampler2D cloud;uniform uint atomCount;uniform vec3 offsets[4],rightAxis,upAxis;
+uniform vec2 size;uniform float scale;out vec2 kernel;out vec4 color;
+vec4 readTex(int i){return texelFetch(cloud,ivec2(i%1024,i/1024),0);}
+void main(){
+ int i=int(atom%atomCount)*3;vec4 p=readTex(i),a=readTex(i+1),b=readTex(i+2);
+ vec3 xyz=p.xyz+offsets[int(atom/atomCount)];
+ mat3 cov=mat3(a.x,a.y,a.z,a.y,b.x,b.y,a.z,b.y,b.z);
+ float xx=dot(rightAxis,cov*rightAxis)*scale*scale+.22,yy=dot(upAxis,cov*upAxis)*scale*scale+.22;
+ float xy=dot(rightAxis,cov*upAxis)*scale*scale,sx=sqrt(xx),c=xy/sx;
+ kernel=3.*corner;
+ vec2 pixel=scale*vec2(dot(rightAxis,xyz),dot(upAxis,xyz))+vec2(sx*kernel.x,c*kernel.x+sqrt(max(.005,yy-c*c))*kernel.y);
+ gl_Position=vec4(pixel*2./size,0.,1.);uint rgb=uint(a.w+.01);
+ color=vec4(vec3(float(rgb&255u),float((rgb>>8)&255u),float((rgb>>16)&255u))/255.,p.w);
+}`;
+const fragment=`#version 300 es
+precision highp float;in vec2 kernel;in vec4 color;out vec4 outColor;
+void main(){float r=dot(kernel,kernel);if(r>9.)discard;float alpha=color.a*exp(-.5*r);if(alpha<.003)discard;outColor=vec4(color.rgb,alpha);}`;
+async function start(){
+ const canvas=$("view"),gl=canvas.getContext("webgl2",{alpha:true,antialias:false,premultipliedAlpha:true,depth:false});
+ if(!gl)throw Error("WebGL 2 is needed to display these objects.");
+ const program=gl.createProgram();
+ for(const [type,source] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){
+   const shader=gl.createShader(type);gl.shaderSource(shader,source);gl.compileShader(shader);
+   if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader));gl.attachShader(program,shader);
+ }
+ gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
+ const u=Object.fromEntries(["cloud","atomCount","offsets","rightAxis","upAxis","size","scale"].map(k=>[k,gl.getUniformLocation(program,k)]));
+ const quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const corner=gl.getAttribLocation(program,"corner");gl.vertexAttribPointer(corner,2,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(corner);
+ const orderBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,orderBuffer);
+ const atom=gl.getAttribLocation(program,"atom");gl.vertexAttribIPointer(atom,1,gl.UNSIGNED_INT,0,0);gl.enableVertexAttribArray(atom);gl.vertexAttribDivisor(atom,1);
+ gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
+ const cache=new Map(),offsets=new Float32Array(12),bins=new Uint32Array(8192);
+ let asset,current,copies=1,yaw=.35,pitch=.10,zoom=1,revision=0,frame=0,dirty=true,order,depthBins;
+ async function load(key){
+   const spec=specs[key];let bytes;
+   if(window.objectBytes){const data=atob(window.objectBytes[key]);bytes=Uint8Array.from(data,c=>c.charCodeAt(0));}
+   else{const r=await fetch(spec.file);if(!r.ok)throw Error("Could not open "+spec.file);bytes=new Uint8Array(await r.arrayBuffer());}
+   if(bytes.length!==spec.count*32)throw Error("Incomplete model data.");
+   const source=new DataView(bytes.buffer),positions=new Float32Array(spec.count*3),height=Math.ceil(spec.count*3/1024),packed=new Float32Array(1024*height*4);
+   for(let i=0;i<spec.count;i++){
+     const p=i*32,k=i*12;
+     for(let j=0;j<3;j++)positions[i*3+j]=packed[k+j]=source.getFloat32(p+j*4,true);
+     packed[k+3]=bytes[p+27]/255;packed[k+7]=bytes[p+24]+256*bytes[p+25]+65536*bytes[p+26];
+     let w=bytes[p+28]-128,x=bytes[p+29]-128,y=bytes[p+30]-128,z=bytes[p+31]-128;
+     const q=Math.hypot(w,x,y,z)||1;w/=q;x/=q;y/=q;z/=q;
+     const sx=source.getFloat32(p+12,true)**2,sy=source.getFloat32(p+16,true)**2,sz=source.getFloat32(p+20,true)**2;
+     const a=1-2*(y*y+z*z),b=2*(x*y-w*z),c=2*(x*z+w*y),d=2*(x*y+w*z),e=1-2*(x*x+z*z),f=2*(y*z-w*x),g=2*(x*z-w*y),h=2*(y*z+w*x),j=1-2*(x*x+y*y);
+     packed[k+4]=a*a*sx+b*b*sy+c*c*sz;packed[k+5]=a*d*sx+b*e*sy+c*f*sz;packed[k+6]=a*g*sx+b*h*sy+c*j*sz;
+     packed[k+8]=d*d*sx+e*e*sy+f*f*sz;packed[k+9]=d*g*sx+e*h*sy+f*j*sz;packed[k+10]=g*g*sx+h*h*sy+j*j*sz;
+   }
+   const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,1024,height,0,gl.RGBA,gl.FLOAT,packed);
+   return {texture,positions,count:spec.count};
+ }
+ function layout(){
+   offsets.fill(0);
+   if(copies===4)offsets.set([-.47,0,-.42,.47,0,-.42,-.47,0,.42,.47,0,.42]);
+   if(!asset)return;
+   const n=asset.count*copies;order=new Uint32Array(n);depthBins=new Uint16Array(n);
+   $("single").textContent=asset.count.toLocaleString("en-US");$("total").textContent=n.toLocaleString("en-US");
+   $("size").textContent=(asset.count*32/1e6).toFixed(2)+" MB";
+   redraw(true);
+ }
+ function redraw(sort=false){dirty=dirty||sort;if(!frame&&asset)frame=requestAnimationFrame(draw);}
+ function draw(){
+   frame=0;const box=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.5),w=Math.max(1,Math.round(box.width*dpr)),h=Math.max(1,Math.round(box.height*dpr));
+   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+   gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT);
+   const sy=Math.sin(yaw),cy=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch),vx=sy*cp,vy=-sp,vz=cy*cp;
+   if(dirty){
+     const n=asset.count,pos=asset.positions;bins.fill(0);
+     for(let j=0;j<copies;j++){
+       const o=j*3,depth=offsets[o]*vx+offsets[o+1]*vy+offsets[o+2]*vz;
+       for(let i=0;i<n;i++){const p=i*3,t=Math.min(8191,Math.max(0,Math.floor((pos[p]*vx+pos[p+1]*vy+pos[p+2]*vz+depth+2)*2048)));depthBins[j*n+i]=t;bins[t]++;}
+     }
+     let sum=0;for(let i=0;i<bins.length;i++){const n=bins[i];bins[i]=sum;sum+=n;}
+     for(let i=0;i<order.length;i++)order[bins[depthBins[i]]++]=i;
+     gl.bindBuffer(gl.ARRAY_BUFFER,orderBuffer);gl.bufferData(gl.ARRAY_BUFFER,order,gl.DYNAMIC_DRAW);dirty=false;
+   }
+   gl.bindTexture(gl.TEXTURE_2D,asset.texture);gl.uniform1i(u.cloud,0);gl.uniform1ui(u.atomCount,asset.count);gl.uniform3fv(u.offsets,offsets);
+   gl.uniform3f(u.rightAxis,-cy,0,sy);gl.uniform3f(u.upAxis,-sy*sp,-cp,-cy*sp);
+   gl.uniform2f(u.size,w,h);gl.uniform1f(u.scale,zoom*Math.min(w/(copies===1?1.1:2.25),h/(copies===1?1.24:1.83)));
+   gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,order.length);
+   canvas.dataset.ready=current;canvas.dataset.splats=order.length;canvas.dataset.yaw=yaw.toFixed(3);canvas.dataset.zoom=zoom.toFixed(3);
+ }
+ async function select(key){
+   const token=++revision;
+   document.querySelectorAll("[data-model]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.model===key)));
+   $("status").textContent="Opening object…";$("status").hidden=false;
+   if(!cache.has(key))cache.set(key,load(key).catch(e=>{cache.delete(key);throw e;}));
+   try{const next=await cache.get(key);if(token!==revision)return;asset=next;current=key;$("method").textContent=specs[key].title;$("description").textContent=specs[key].description;
+       $("status").hidden=true;layout();}
+   catch(e){if(token===revision)$("status").textContent=e.message;}
+ }
+ function rotate(dx,dy){yaw+=dx;pitch=Math.max(-1.28,Math.min(1.4,pitch+dy));redraw(true);}
+ function scale(f){zoom=Math.max(.5,Math.min(4,zoom*f));redraw();}
+ function fit(){yaw=copies===1?.35:.52;pitch=copies===1?.10:.49;zoom=1;redraw(true);}
+ document.querySelectorAll("[data-model]").forEach(b=>b.onclick=()=>select(b.dataset.model));
+ document.querySelectorAll("[data-copies]").forEach(b=>b.onclick=()=>{copies=Number(b.dataset.copies);document.querySelectorAll("[data-copies]").forEach(a=>a.setAttribute("aria-pressed",String(a===b)));fit();layout();});
+ $("reset").onclick=fit;$("closer").onclick=()=>scale(1.2);$("farther").onclick=()=>scale(1/1.2);
+ const touches=new Map();
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);touches.set(e.pointerId,[e.clientX,e.clientY]);};
+ canvas.onpointermove=e=>{const prev=touches.get(e.pointerId);if(!prev)return;
+   const next=[e.clientX,e.clientY],other=[...touches].find(([id])=>id!==e.pointerId)?.[1];touches.set(e.pointerId,next);
+   if(other){const old=Math.hypot(prev[0]-other[0],prev[1]-other[1]);if(old>2)scale(Math.hypot(next[0]-other[0],next[1]-other[1])/old);}
+   else rotate((next[0]-prev[0])*.008,(next[1]-prev[1])*.007);};
+ canvas.onpointercancel=canvas.onlostpointercapture=canvas.onpointerup=e=>touches.delete(e.pointerId);
+ canvas.addEventListener("wheel",e=>{e.preventDefault();scale(Math.exp(-e.deltaY*.001));},{passive:false});
+ canvas.onkeydown=e=>{const fn={ArrowLeft:()=>rotate(-.12,0),ArrowRight:()=>rotate(.12,0),ArrowUp:()=>rotate(0,.1),ArrowDown:()=>rotate(0,-.1),"+":()=>scale(1.2),"-":()=>scale(1/1.2),Home:fit}[e.key];if(fn){e.preventDefault();fn();}};
+ new ResizeObserver(()=>redraw()).observe(canvas);await select("plant");
+}
+start().catch(e=>{$("status").textContent=e.message;});
+</script></body></html>

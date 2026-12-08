@@ -1,0 +1,20 @@
+{
+  "file": "generated-views.jpg",
+  "building_id": "UCA-ABCA284A",
+  "kind": "AI-generated novel-view hypotheses",
+  "generator": "OpenAI ImageGen",
+  "inputs": [
+    {
+      "file": "../building-images/UCA-ABCA284A-ground.jpg",
+      "author": "Ronny Willhite",
+      "date": "2016-08-21",
+      "source": "https://commons.wikimedia.org/wiki/File:StudentCen.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "instructions": "Two equal-width panels of the same entrance, facing the central glass doors. Move the camera left for the first panel and right for the second. Target about 2–3 metres of displacement either side at eye level, keep lens and lighting consistent, and preserve window lettering, brickwork, tree and lamp positions.",
+  "camera_parameters": "Requested in the prompt only. Neither pose nor focal length is calibrated.",
+  "layout": "2048 by 768 pixels. Left and right halves each contain one synthetic view.",
+  "changes": "Synthesized two viewpoints from the 2016 photograph and encoded the result as JPEG. The generated image represents an experiment with the historical appearance.",
+  "adaptation_license": "https://creativecommons.org/licenses/by-sa/4.0/"
+}

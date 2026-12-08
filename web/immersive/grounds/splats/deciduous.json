@@ -1,0 +1,32 @@
+{
+  "file": "deciduous.splat",
+  "count": 43454,
+  "bytes": 1390528,
+  "sourceName": "lawn-tree",
+  "credit": "Charin Rungchaowarat (promc)",
+  "license": "CC0 1.0 Universal",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "sourceUrl": "https://huggingface.co/datasets/promc/reconstruction-scenes/tree/main/lawn-tree",
+  "sourceSha256": "56f8a6a9cf0a82f0d087cb3c0e1fb241856857aa75c17f160399eec6a5f8fd05",
+  "sha256": "182b51bd283f10541171b4e4c85b46c3f2e641bd248a6b92aa1ddc302a0b6665",
+  "method": "Exterior tree reconstructed from 205 real photos. Crop of the published 7,019,080 trained 3D Gaussians. One representative reference tree for campus placement.",
+  "limitations": "The source tree has timber support stakes. Trunk and lower branching have denser photographic coverage than its upper foliage. Species and capture dimensions are undocumented.",
+  "modifications": "Removed lawn, most surrounding scenery, isolated floaters and pale upper-canopy sky contamination. Merged neighboring Gaussians by weighted covariance, retained view-independent source colors and estimated merged opacity from projected area.",
+  "rejectedBrightSkyGaussians": 31343,
+  "cropGaussians": 310806,
+  "voxelWidthInSource": 0.08013,
+  "axes": "+X and +Y horizontal, +Z up. Origin at the observed trunk base. Normalized height 1.0.",
+  "bounds": [
+    [
+      -0.530624,
+      -0.572143,
+      0.005341
+    ],
+    [
+      0.50946,
+      0.401579,
+      1.0
+    ]
+  ],
+  "crownRadius": 0.50108
+}

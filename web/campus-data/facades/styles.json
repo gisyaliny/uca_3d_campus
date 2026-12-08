@@ -1,0 +1,57 @@
+{
+  "uses": {
+    "Academic": "academic",
+    "Residential": "residential",
+    "Student services": "civic",
+    "Arts & culture": "civic",
+    "Administration": "civic",
+    "Athletics": "metal",
+    "Operations": "service",
+    "Unknown": "unknown",
+    "Other": "unknown"
+  },
+  "styles": {
+    "academic": {
+      "label": "Brick and cast-stone campus bay",
+      "file": "academic.jpg",
+      "width_m": 3.35,
+      "height_m": 3.75,
+      "color": "#905d4c"
+    },
+    "residential": {
+      "label": "Residence masonry bay",
+      "file": "residential.jpg",
+      "width_m": 3.0,
+      "height_m": 3.25,
+      "color": "#9f6c58"
+    },
+    "civic": {
+      "label": "Brick and limestone civic bay",
+      "file": "civic.jpg",
+      "width_m": 4.2,
+      "height_m": 4.0,
+      "color": "#9d7663"
+    },
+    "metal": {
+      "label": "Athletic hall panel and clerestory",
+      "file": "metal.jpg",
+      "width_m": 5.8,
+      "height_m": 5.0,
+      "color": "#a9ada5"
+    },
+    "service": {
+      "label": "Utility ribbed panel",
+      "file": "service.jpg",
+      "width_m": 4.5,
+      "height_m": 4.3,
+      "color": "#a3a295"
+    },
+    "unknown": {
+      "label": "Plain masonry",
+      "file": "unknown.jpg",
+      "width_m": 3.6,
+      "height_m": 3.6,
+      "color": "#a39283"
+    }
+  }
+}

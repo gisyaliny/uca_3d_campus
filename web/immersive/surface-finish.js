@@ -1,0 +1,108 @@
+"use strict";
+
+const campusFinishAssets=new URL("grounds/",document.currentScript.src);
+
+// Campus-space metres keep the grass and mapped contact continuous across batches.
+function CampusSurfaceFinish(C){
+  const surfaces=[
+    ["#9fae80","#94a777","#acb58a","#839572","#829e78","#79845e"],
+    ["#74767b","#85868a","#878789"],
+    ["#d5cdbc","#b7b19e","#b0aba3","#c1bba9","#afa89a","#a29f94"],
+    ["#ac7969","#bc907d","#b38e7c","#a17c6c"],
+    ["#83b4ae","#80a9a6"],
+    ["#d8cab3","#ece3d0"],
+    ["#806c56"]
+  ];
+  function linear(hex){
+    return Array.from({length:3},(_,i)=>{
+      const s=parseInt(hex.slice(1+2*i,3+2*i),16)/255;
+      return (s<.04045?s/12.92:((s+.055)/1.055)**2.4).toFixed(6);
+    }).join(",");
+  }
+  const classify=surfaces.map((group,i)=>{
+    const matches=group.map(hex=>"distance(rgb,vec3("+linear(hex)+")) < .005").join(" || ");
+    return "if("+matches+") return "+(i+1)+".0;";
+  }).join("\n");
+  function field(file,repeat){
+    return {type:C.UniformType.SAMPLER_2D,value:new C.TextureUniform({
+      url:new URL(file,campusFinishAssets).href,repeat,
+      minificationFilter:repeat?C.TextureMinificationFilter.LINEAR_MIPMAP_LINEAR:C.TextureMinificationFilter.LINEAR,
+      magnificationFilter:C.TextureMagnificationFilter.LINEAR,maximumAnisotropy:repeat?4:1
+    })};
+  }
+  return new C.CustomShader({
+    uniforms:{u_grassBlade:field("surface-kernels.jpg",true),u_groundContact:field("surface-contact.png",false)},
+    varyings:{v_finish:C.VaryingType.FLOAT,v_surveyXY:C.VaryingType.VEC2},
+    vertexShaderText:`
+      float surfaceClass(vec3 rgb){${classify} return 0.0;}
+      void vertexMain(VertexInput vsInput,inout czm_modelVertexOutput vsOutput){
+        v_finish=surfaceClass(vsInput.attributes.color_0.rgb);
+        v_surveyXY=vsInput.attributes.positionMC.xz*vec2(1.0,-1.0);
+      }`,
+    fragmentShaderText:`
+      float grainSeed(vec2 cell){
+        vec3 q=fract(vec3(cell.xyx)*.1031);
+        q+=dot(q,q.yzx+33.33);
+        return fract((q.x+q.y)*q.z);
+      }
+      float grain(vec2 p){
+        vec2 i=floor(p),f=fract(p);
+        f=f*f*(3.0-2.0*f);
+        return mix(mix(grainSeed(i),grainSeed(i+vec2(1,0)),f.x),
+                   mix(grainSeed(i+vec2(0,1)),grainSeed(i+1.0),f.x),f.y);
+      }
+      void fragmentMain(FragmentInput fsInput,inout czm_modelMaterial material){
+        if(v_finish<.5)return;
+        vec2 p=v_surveyXY;
+        float pixel=max(length(dFdx(p)),length(dFdy(p)));
+        if(pixel>.65)return;
+        float close=1.0-smoothstep(.035,.22,pixel);
+        float tiny=1.0-smoothstep(.007,.045,pixel);
+        float coarse=grain(p*.64)-.5;
+        float coverage=1.0-smoothstep(.20,.65,pixel);
+        vec3 contact=vec3(0.);
+        if(v_finish<4.5){
+          vec2 atlasUV=(p+vec2(720.,1450.))/vec2(1536.,2304.);
+          contact=texture(u_groundContact,atlasUV).rgb;
+          // Cesium binds a 1 × 1 white fallback during the initial decode.
+          if(textureSize(u_groundContact,0).x<2)contact=vec3(0.);
+          float shelter=clamp(contact.r*1.30+contact.b*.27,0.,1.);
+          material.diffuse*=mix(vec3(1.),vec3(.67,.64,.61),shelter*coverage);
+        }
+        if(v_finish<1.5){
+          float blade=texture(u_grassBlade,p/2.56).r-.5;
+          if(textureSize(u_grassBlade,0).x<2)blade=0.;
+          float grassVariation=grain(p*.24+coarse*.18)-.5;
+          float worn=clamp(contact.g*(1.38+.35*coarse),0.,1.);
+          // Unify overlapping lawn polygons while retaining the mapped woodland
+          // and meadow tones at a distance.
+          vec3 green=mix(material.diffuse,vec3(.279,.357,.174),.70);
+          vec3 turf=green*mix(vec3(.80,.96,.67),vec3(1.13,.94,.74),worn);
+          turf*=1.+.70*grassVariation+.25*coarse+.93*blade*close;
+          material.diffuse=mix(material.diffuse,turf,coverage);
+        }else if(v_finish<2.5){
+          material.diffuse*=vec3(.86,.87,.88)*(1.0+.10*coarse+.22*(grain(p*65.)-.5)*tiny);
+          float shoulder=(1.-smoothstep(.43,.98,contact.g))*coverage;
+          material.diffuse*=mix(vec3(1.),vec3(1.18,1.10,.99),shoulder);
+        }else if(v_finish<3.5 || v_finish>5.5){
+          float flecks=(grain(p*48.)-.5)*tiny;
+          material.diffuse*=1.0+.11*coarse+.15*flecks;
+        }else if(v_finish<4.5){
+          vec2 brick=p*mat2(.924,-.383,.383,.924)/vec2(.212,.103);
+          brick.x+=.5*mod(floor(brick.y),2.0);
+          vec2 edge=(.5-abs(fract(brick)-.5))*vec2(.212,.103);
+          float joint=1.0-smoothstep(.001,.004+min(pixel,.02),min(edge.x,edge.y));
+          float tint=grainSeed(floor(brick))-.5;
+          material.diffuse*=1.0+.11*coarse+close*(tint*.30+joint*.32)+tiny*.10*(grain(p*60.)-.5);
+        }else{
+          float wobble=grain(p*.95);
+          float waves=sin(p.x*11.+p.y*7.+wobble*4.)*.5+sin(p.y*17.-p.x*3.+wobble*5.)*.5;
+          float crest=smoothstep(.4,.96,waves)*close;
+          float fresnel=pow(1.0-clamp(abs(dot(normalize(material.normalEC),normalize(-fsInput.attributes.positionEC))),0.,1.),3.);
+          material.diffuse=mix(vec3(.072,.23,.214),vec3(.29,.48,.49),fresnel*.7+wobble*.25);
+          material.emissive+=vec3(.08,.13,.14)*crest;
+          material.roughness=.30;
+        }
+      }`
+  });
+}

@@ -1,0 +1,142 @@
+{
+  "UCA-16F653B3": {
+    "type": "ground",
+    "href": "UCA-16F653B3.jpg",
+    "title": "Thompson Hall",
+    "credit": "U458625",
+    "date": "2016-05-30",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Uca_thompson_20160530_125938.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Perspective-corrected sample of a photographed bay; repeated spacing and relief are inferred.",
+    "corners": [
+      [
+        690,
+        240
+      ],
+      [
+        771,
+        239
+      ],
+      [
+        772,
+        299
+      ],
+      [
+        691,
+        300
+      ]
+    ],
+    "window": [
+      0.27,
+      0.31,
+      0.75,
+      0.92
+    ]
+  },
+  "UCA-1CF63585": {
+    "type": "ground",
+    "href": "UCA-1CF63585.jpg",
+    "title": "College of Business",
+    "credit": "U458625",
+    "date": "2016-05-30",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Uca_college_business_20160530_130907.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Perspective-corrected sample of a photographed bay; repeated spacing and relief are inferred.",
+    "corners": [
+      [
+        701,
+        207
+      ],
+      [
+        742,
+        206
+      ],
+      [
+        742,
+        249
+      ],
+      [
+        701,
+        250
+      ]
+    ],
+    "window": [
+      0.29,
+      0.22,
+      0.69,
+      0.78
+    ]
+  },
+  "UCA-CD84CE5E": {
+    "type": "ground",
+    "href": "UCA-CD84CE5E.jpg",
+    "title": "Courtyard behind Irby Hall",
+    "credit": "Ronny Willhite",
+    "date": "2016-09-03",
+    "source_url": "https://commons.wikimedia.org/wiki/File:IrbyCoutyard.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Perspective-corrected sample of a photographed bay; repeated spacing and relief are inferred.",
+    "corners": [
+      [
+        512,
+        151
+      ],
+      [
+        588,
+        148
+      ],
+      [
+        588,
+        232
+      ],
+      [
+        512,
+        233
+      ]
+    ],
+    "window": [
+      0.18,
+      0.46,
+      0.77,
+      0.98
+    ]
+  },
+  "UCA-9F74DEB7": {
+    "type": "ground",
+    "href": "UCA-9F74DEB7.jpg",
+    "title": "Donaghey Hall",
+    "credit": "Ronny Willhite",
+    "date": "2016-09-03",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Donaghey_Hall.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "Perspective-corrected sample of a photographed bay; repeated spacing and relief are inferred.",
+    "corners": [
+      [
+        543,
+        251
+      ],
+      [
+        569,
+        256
+      ],
+      [
+        569,
+        302
+      ],
+      [
+        543,
+        298
+      ]
+    ],
+    "window": [
+      0.32,
+      0.24,
+      0.9,
+      0.72
+    ]
+  }
+}

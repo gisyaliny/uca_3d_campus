@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script data-folder-entry>if(location.protocol==="file:")location.replace(new URL("../UCA-Campus-Atlas.html"+location.search+location.hash,location.href));</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#582c83">
+  <link rel="icon" href="data:,">
+  <title>Campus Atlas · University of Central Arkansas</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="walk.css">
+  <link rel="stylesheet" href="building-photos.css">
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="atlas-layout.css">
+  <link rel="stylesheet" href="walk-explore.css">
+  <link rel="stylesheet" href="map-references.css">
+  <link rel="stylesheet" href="atlas-shell.css">
+  <script src="building-photos.js" defer></script>
+  <script src="atlas-aerial.js" defer></script>
+  <script src="walk.js" defer></script>
+  <script src="campus-appearance.js" defer></script><script src="scene.js" defer></script>
+  <script src="walk-network.js" defer></script><script src="walk-explore.js" defer></script><script src="walk-navigation.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="map-references.js" defer></script>
+  <script src="atlas-shell.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zm6-3v15m6-12v15"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.4"/><path d="m15 15 5.5 5.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 9 10-6 10 6-10 6zm1 4 9 5 9-5m-18 4 9 5 9-5"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="i-turn" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 0 5m0-10v5h5"/></symbol>
+    <symbol id="i-tilt" viewBox="0 0 24 24"><path d="m3 18 11-11 7 11H3zm0 3h18"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17v.5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h7m4 0h7M3 17h12m4 0h2"/><circle cx="12" cy="7" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
+  </svg>
+  <header class="campus-mast">
+    <div class="campus-brand"><span class="campus-identity">University of Central Arkansas</span><strong class="campus-title">Campus Atlas</strong></div>
+    <nav class="campus-modes" aria-label="Campus views"><span aria-current="page">Map</span><a id="globe-open" data-campus-mode="orbit" href="immersive/?mode=orbit">Orbit</a><a id="reality-open" data-campus-mode="walk" href="immersive/">Walk</a></nav>
+    <div class="campus-actions"><button type="button" id="guide-open" class="mast-guide"><svg><use href="#i-help"/></svg><span>Guide</span></button><button type="button" id="atlas-about-open" class="mast-about" aria-haspopup="dialog"><svg><use href="#i-info"/></svg><span>About</span></button></div>
+  </header>
+  <main class="workspace">
+    <aside class="sidebar" id="sidebar" aria-label="Building directory">
+      <button type="button" id="sheet-handle" class="sheet-handle" aria-label="Drag or tap to resize the building directory"><span></span></button>
+      <div class="sidebar-heading"><div class="eyebrow">Conway, Arkansas</div><h1>Find a building</h1></div>
+      <div class="query"><label class="searchbox"><svg><use href="#i-search"/></svg><input type="search" id="search" placeholder="Search buildings" aria-label="Search buildings by name, alias, or ID" autocomplete="off" disabled><kbd>/</kbd></label>
+        <div class="filter-line"><label class="control-label" for="use-filter">Building use<select id="use-filter"><option value="">All uses</option></select></label>
+          <button id="more-filters" class="icon-button" aria-label="Height filter" title="Height filter" aria-expanded="false" aria-controls="height-filters"><svg><use href="#i-sliders"/></svg></button></div>
+        <label id="height-filters" hidden class="control-label">Minimum estimated height (m)<input id="min-height" type="number" min="0" step="1" placeholder="Any height"></label>
+        <button id="walk-map-open" type="button" class="walk-map-launch" disabled>Walking map &amp; real views <span aria-hidden="true">↗</span></button>
+      </div>
+      <div id="directory" class="directory">
+        <button id="walk-open" class="walk-feature" aria-label="Campus walk — follow the guided route from Old Main to the Student Center" disabled><span class="walk-caption"><span>Old Main to Student Center</span><strong>Guided campus walk</strong></span><span class="walk-forward" aria-hidden="true">→</span></button>
+        <div class="section-heading"><h2>Building directory</h2><button id="export-features" title="Download the matching footprints and model attributes as GeoJSON" disabled>Export GIS</button><span id="result-count" aria-live="polite">—</span></div>
+        <div id="results" class="results" aria-label="Matching buildings"></div>
+      </div>
+      <section id="details" class="details" aria-label="Selected building" hidden></section>
+      <div class="atlas-resources"><a id="studio-open" href="studio/" data-campus-mode="studio">4K views</a><button type="button" id="map-references-open" aria-haspopup="dialog">Campus maps</button><button id="photo-open">Roof studies</button><button id="about-open">Data notes</button></div>
+    </aside>
+    <section class="maparea" aria-label="Interactive campus map">
+      <button type="button" id="panel-toggle" class="panel-toggle" aria-controls="sidebar" aria-expanded="true" aria-label="Collapse building panel" title="Collapse building panel"><span aria-hidden="true">‹</span></button>
+      <button type="button" id="zoom-reset" class="zoom-reset" hidden><svg><use href="#i-home"/></svg>Zoom out to campus</button>
+      <canvas id="scene" tabindex="0" aria-label="3D campus map. Drag to pan, shift-drag to orbit and tilt, and scroll to zoom. Arrow keys pan, Q and E rotate, and T changes tilt. Buildings can also be selected in the directory."></canvas>
+      <div class="map-top">
+        <div class="view-switch" role="group" aria-label="Map view"><button id="view-3d" aria-pressed="true">3D view</button><button id="view-plan" aria-pressed="false">Plan</button></div>
+        <select id="basemap" class="basemap-select" aria-label="Basemap"><option value="map" selected>Campus Model</option><option value="aerial">Aerial · 20 cm</option></select>
+        <div class="layers-wrap"><button id="layers-open" class="map-button" aria-expanded="false" aria-controls="map-layers"><svg><use href="#i-layers"/></svg>Layers</button>
+          <section id="map-layers" class="floating-panel" hidden><h2>Map layers</h2><label class="control-label">Color buildings by<select id="theme"><option value="use">Building use</option><option value="height">Estimated height</option><option value="area">Footprint area</option><option value="rank">Footprint rank</option></select></label><div id="layer-options"></div></section></div>
+      </div>
+      <div class="nav-tools" aria-label="Camera controls">
+        <button id="north" class="north" title="Face north" aria-label="Face north"><span>N</span><b id="north-arrow"></b></button>
+        <div class="tool-group"><button id="zoom-in" title="Zoom in" aria-label="Zoom in"><svg><use href="#i-plus"/></svg></button><button id="zoom-out" title="Zoom out" aria-label="Zoom out"><svg><use href="#i-minus"/></svg></button></div>
+        <div class="tool-group"><button id="orbit" title="Rotate map" aria-label="Rotate map"><svg><use href="#i-turn"/></svg></button><button id="tilt" title="Change map tilt" aria-label="Change map tilt"><svg><use href="#i-tilt"/></svg></button><button id="home" title="Fit campus" aria-label="Fit campus"><svg><use href="#i-home"/></svg></button></div>
+      </div>
+      <div id="map-status" class="map-status" role="status">Loading campus data…</div>
+      <div class="map-bottom"><div class="legend"><button id="legend-toggle" aria-expanded="true" aria-controls="legend-items"><span id="legend-title">Building use</span><span class="legend-caret">⌃</span></button><div id="legend-items"></div></div><div class="scale" aria-hidden="true"><span id="scale-label"></span><i id="scale-line"></i></div></div>
+      <div class="hover-label" id="hover-label" hidden></div>
+    </section>
+  </main>
+  <footer><span class="legal">© 2026 Yalin Yang &amp; Yanan Wu. All rights reserved.</span><span class="unofficial">Not an official University of Central Arkansas website</span><span id="coverage" aria-live="polite">Campus study area</span><span class="source-credits"><span id="basemap-notice" role="status"></span> <a id="aerial-credit" hidden href="https://www.arcgis.com/home/item.html?id=d6f9216a30814a9f8075a96a9c11d9ff" target="_blank" rel="noopener noreferrer">2023 aerial · Arkansas GIS Office / Sanborn</a> <a class="attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></span><span class="map-help">Drag to pan <b>·</b> Shift-drag to orbit <b>·</b> Scroll to zoom</span><button id="help-open">Map controls</button><span class="authors"><a href="https://github.com/gisyaliny" target="_blank" rel="noopener noreferrer">Yalin Yang</a><a href="https://gisynw.github.io/" target="_blank" rel="noopener noreferrer">Yanan Wu</a></span></footer>
+  <dialog id="info-dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><button class="icon-button" id="dialog-close" aria-label="Close dialog"><svg><use href="#i-close"/></svg></button></div><div id="dialog-body"></div></dialog>
+  <dialog id="photo-dialog" aria-label="Building photo models"><button id="photo-close" autofocus>← Return to campus atlas</button><iframe id="photo-frame" title="Interactive building photo model"></iframe></dialog>
+
+  <dialog id="welcome-dialog" class="shell-dialog" aria-labelledby="welcome-title">
+    <div class="shell-head"><span class="shell-logo" aria-hidden="true"></span><h2 id="welcome-title">Before you explore</h2></div>
+    <div class="shell-body">
+      <p>Campus Atlas is a research and teaching project by <a href="https://github.com/gisyaliny" target="_blank" rel="noopener noreferrer">Yalin Yang</a> and <a href="https://gisynw.github.io/" target="_blank" rel="noopener noreferrer">Yanan Wu</a>. <strong>It is not an official University of Central Arkansas website</strong> and does not speak for the university.</p>
+      <ul>
+        <li>Building names, uses, footprints and heights come from public GIS records and LiDAR estimates. They may be incomplete or out of date.</li>
+        <li>3D exteriors are interpretations; some dimensions are estimated from photographs.</li>
+        <li>Do not rely on it for navigation, emergencies, accessibility routes, construction or legal decisions.</li>
+        <li>Imagery, photographs and data remain the property of their owners and are used under their licences.</li>
+      </ul>
+      <p class="shell-small">© 2026 Yalin Yang &amp; Yanan Wu. All rights reserved. The models, code and design may not be copied, redistributed or used commercially without written permission.</p>
+      <label class="shell-check"><input type="checkbox" id="welcome-hide"> Don't show this again on this device</label>
+      <div class="shell-actions"><button type="button" id="welcome-tour" class="shell-secondary">Take the tour</button><button type="button" id="welcome-accept" class="shell-primary" autofocus>I understand</button></div>
+    </div>
+  </dialog>
+  <div id="guide-tip" class="guide-tip" role="status" hidden><strong>Need help later?</strong><span>The Guide button walks through search, selection and map controls. The disclaimer stays under About.</span><div class="shell-actions"><button type="button" id="guide-tip-close">Got it</button><button type="button" id="guide-tip-open" class="shell-light">Open Guide</button></div></div>
+  <div id="tour" class="tour" hidden>
+    <div id="tour-spot" class="tour-spot"></div>
+    <section id="tour-card" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title" aria-describedby="tour-text">
+      <span id="tour-count" class="tour-count">Step 1</span>
+      <h2 id="tour-title">Guide</h2>
+      <p id="tour-text"></p>
+      <div id="tour-shot" class="tour-shot" role="img" hidden></div>
+      <div class="tour-foot"><button type="button" id="tour-skip" class="tour-skip">Skip</button><span></span><button type="button" id="tour-back" class="shell-secondary">Back</button><button type="button" id="tour-next" class="shell-primary">Next</button></div>
+    </section>
+  </div>
+  <dialog id="about-dialog" class="shell-dialog" aria-labelledby="about-title">
+    <div class="shell-head"><span class="shell-logo" aria-hidden="true"></span><h2 id="about-title">About Campus Atlas</h2><button type="button" class="icon-button" id="about-close" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+    <div class="shell-body">
+      <p>A building-level 3D atlas of the UCA main campus in Conway, Arkansas, made for GIS teaching and faculty demonstrations.</p>
+      <div class="author-cards"><a href="https://github.com/gisyaliny" target="_blank" rel="noopener noreferrer"><strong>Yalin Yang</strong><span>Personal homepage ↗</span></a><a href="https://gisynw.github.io/" target="_blank" rel="noopener noreferrer"><strong>Yanan Wu</strong><span>Personal homepage ↗</span></a></div>
+      <h3>Disclaimer</h3>
+      <ul>
+        <li>This is a research and teaching project. It is not an official University of Central Arkansas website and does not represent the university.</li>
+        <li>Names, uses, footprints and heights come from public GIS records and LiDAR estimates; they may be incomplete or out of date.</li>
+        <li>3D exteriors are interpretations. Do not use the atlas for navigation, emergencies, accessibility routing, construction or legal decisions.</li>
+      </ul>
+      <h3>Data and credits</h3>
+      <p class="shell-small">Footprints: City of Conway GIS. 2023 aerial: Arkansas GIS Office / The Sanborn Map Company. Old Main photograph: Ronny Willhite, CC BY-SA 4.0. Third-party data stay under their own licences. Full sources are under Data notes.</p>
+      <p class="shell-small shell-rule">© 2026 Yalin Yang &amp; Yanan Wu. All rights reserved. The models, code and design may not be copied, redistributed or used commercially without written permission.</p>
+      <div class="shell-actions"><button type="button" id="welcome-reset" class="shell-secondary">Show the first-visit notice again</button></div>
+    </div>
+  </dialog>
+</body>
+</html>

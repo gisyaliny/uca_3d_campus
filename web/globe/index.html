@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Campus globe · University of Central Arkansas</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/Widgets/widgets.css">
+
+  <link rel="stylesheet" href="../walk.css">
+  <link rel="stylesheet" href="../building-photos.css">
+  <link rel="stylesheet" href="../brand.css">
+  <link rel="stylesheet" href="globe.css">
+  <script defer src="../building-photos.js"></script>
+  <script>window.CESIUM_BASE_URL = "vendor/";</script>
+  <link rel="preload" as="image" href="../campus-data/campus-aerial-preview.jpg">
+  <script defer src="vendor/Cesium.js"></script><script defer src="roof-models.js"></script><script defer src="landscape.js"></script><script defer src="labels.js"></script>
+  <script defer src="campus-terrain.js"></script><script defer src="terrain-detail.js"></script><script defer src="context-aerial.js"></script><script defer src="../walk.js"></script><script defer src="field-walk.js"></script><script defer src="globe.js"></script>
+</head>
+<body class="globe-page">
+  <header class="campus-mast">
+    <a class="campus-brand" href="../"><span class="campus-identity">University of Central Arkansas</span><span class="campus-title">Campus Atlas</span></a>
+    <nav class="campus-modes" aria-label="Campus views"><a id="atlas-open" href="../">Atlas</a><a href="./" aria-current="page">Globe</a><a id="immersive-open" href="../immersive/">Reality View</a></nav>
+  </header>
+  <svg aria-hidden="true" class="globe-icons" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="g-search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="6.4"/><path d="m16 16 4.8 4.8"/></symbol>
+    <symbol id="g-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="g-layers" viewBox="0 0 24 24"><path d="m2.5 8 9.5-5 9.5 5-9.5 5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/></symbol>
+    <symbol id="g-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M10 4v16"/></symbol>
+    <symbol id="g-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="g-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="g-fit" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><circle cx="12" cy="12" r="2.4"/></symbol>
+    <symbol id="g-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="g-pin" viewBox="0 0 24 24"><path d="M19 10c0 4.5-7 11-7 11s-7-6.5-7-11a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></symbol>
+  </defs></svg>
+  <main class="globe-workspace">
+    <section class="panel" aria-label="Campus globe tools">
+      <div class="globe-intro"><div class="globe-location"><svg aria-hidden="true"><use href="#g-pin"/></svg> Conway, Arkansas</div><h1>Campus globe</h1></div>
+      <div class="mobile-search">
+        <form id="globe-search" role="search"><label for="building">Find a building</label><div class="search-box">
+          <input id="building" type="search" list="buildings" placeholder="Try Torreyson or Geography" autocomplete="off">
+          <button id="find" aria-label="Go to building"><svg aria-hidden="true"><use href="#g-search"/></svg></button></div>
+          <datalist id="buildings"></datalist>
+        </form><button type="button" class="mobile-tools" id="mobile-tools" aria-controls="globe-tools" aria-expanded="false" aria-label="Show campus tools"><svg aria-hidden="true"><use href="#g-panel"/></svg></button>
+      </div>
+      <div id="record" hidden>
+        <div class="record-head"><span>Building record</span><button id="clear-building" aria-label="Close building record"><svg aria-hidden="true"><use href="#g-close"/></svg></button></div>
+        <h2 id="name"></h2><p id="attributes"></p><small id="provenance"></small>
+        <a class="reality-action" id="record-reality" href="../immersive/">Open in Reality View <svg aria-hidden="true"><use href="#g-arrow"/></svg></a>
+        <figure id="record-photos" hidden></figure><dl id="sources"></dl><button id="record-walk" hidden>Explore this stop on the guided walk</button>
+        <a id="atlas-detail">Query in campus atlas →</a> <a id="photo-detail" hidden>Inspect measured roof →</a>
+      </div>
+      <div id="globe-tools">
+        <div class="landmarks"><h2>Jump to a landmark</h2><div class="landmark-links">
+          <button data-place="Old Main">Old Main</button><button data-place="Torreyson Library">Library</button><button data-place="Estes Stadium">Estes Stadium</button>
+        </div></div>
+        <div class="map-controls">
+          <label class="basemap-control" for="basemap"><span>Basemap</span><select id="basemap"><option value="hybrid" selected title="Aerial imagery with campus and street labels">Hybrid</option><option value="aerial">Aerial</option><option value="terrain">Terrain</option></select></label>
+          <details id="scene-layers"><summary><svg aria-hidden="true"><use href="#g-layers"/></svg> Campus layers</summary><div class="scene-layers">
+            <label class="check"><input type="checkbox" id="facades" checked> Façade materials</label>
+            <label class="check"><input type="checkbox" id="trees" checked> Tree crowns</label>
+            <label class="check"><input type="checkbox" id="roads" checked> Streets</label>
+            <label class="check"><input type="checkbox" id="paths" checked> Walkways</label>
+            <label class="check"><input type="checkbox" id="lawns" checked> Lawns &amp; fields</label>
+          </div></details>
+        </div>
+        <button id="walk-open" disabled aria-label="Guided campus walk, three stops, 236 metres"><span class="walk-art" aria-hidden="true"></span><span class="walk-caption"><span>3 stops · 236 m</span><strong>Guided campus walk</strong></span><span class="walk-arrow"><svg aria-hidden="true"><use href="#g-arrow"/></svg></span></button>
+      </div>
+      <p id="status" role="status">Opening campus globe…</p>
+    </section>
+    <div class="globe-map">
+      <div id="earth" aria-label="Interactive georeferenced three-dimensional campus"></div>
+      <div class="map-preview" id="map-preview"><span>2023 campus aerial</span><strong>Opening the 3D map…</strong></div>
+      <button id="panel-toggle" aria-label="Hide campus tools" aria-controls="globe-tools" aria-expanded="true" title="Hide campus tools"><svg aria-hidden="true"><use href="#g-panel"/></svg></button>
+      <div class="map-navigation" aria-label="Map navigation"><button id="north" title="Orient north" aria-label="Orient north"><b>N</b><i id="needle"></i></button><div class="navigation-stack"><button id="zoom-in" title="Zoom in" aria-label="Zoom in"><svg aria-hidden="true"><use href="#g-plus"/></svg></button><button id="zoom-out" title="Zoom out" aria-label="Zoom out"><svg aria-hidden="true"><use href="#g-minus"/></svg></button><button id="home" title="Fit campus" aria-label="Fit campus"><svg aria-hidden="true"><use href="#g-fit"/></svg></button></div></div>
+    </div>
+  </main>
+  <footer class="globe-footer"><span class="navigation-tip">Drag to pan · Scroll to zoom · Ctrl + drag to tilt</span><span class="credits">Arkansas GIS Office / Sanborn · USGS 3DEP · Conway GIS · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="../data/SOURCES.txt">Credits</a></span></footer>
+</body></html>

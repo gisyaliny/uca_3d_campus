@@ -1,0 +1,196 @@
+"use strict";
+
+// A geometry instance belongs to one inventory feature. Instances with the
+// same material share a Cesium primitive and retain their own picking IDs.
+async function loadPhotoRoofs(C, viewer, geoidSeparation, footprints, options={}) {
+  const campusRoot = "../campus-data/";
+  async function json(path) {
+    const response = await fetch(path);
+    if (!response.ok) throw Error("Could not read " + path);
+    return response.json();
+  }
+  async function readImage(path) {
+    const image = new Image();
+    image.src = path;
+    await image.decode();
+    return image;
+  }
+  async function readFacades(styles){
+    const entries = await Promise.all(Object.entries(styles.styles).map(async ([style,spec])=>
+      [style,await readImage(campusRoot+"facades/"+spec.file)]));
+    return new Map(entries);
+  }
+  const styleList = json(campusRoot+"facades/styles.json");
+  const [campus, styles, facadeImages] = await Promise.all([
+    json(campusRoot+"architectural-roofs.json"), styleList, styleList.then(readFacades)
+  ]);
+  function imageMaterial(image, repeat=false) {
+    if (!viewer.scene.context.webgl2) return C.Material.fromType("Image",{image});
+    // Pre-filter brick, glazing and rooftop detail as the camera pulls back.
+    // Sampling a repeating wall directly keeps mip derivatives continuous
+    // across adjacent window bays, including on a grazing-angle facade.
+    const wrap = repeat ? C.TextureWrap.REPEAT : C.TextureWrap.CLAMP_TO_EDGE;
+    const texture = new C.Texture({context:viewer.scene.context,source:image,
+      sampler:new C.Sampler({wrapS:wrap,wrapT:wrap,minificationFilter:C.TextureMinificationFilter.LINEAR_MIPMAP_LINEAR,
+        maximumAnisotropy:Math.min(4,C.ContextLimits?.maximumTextureFilterAnisotropy || 1)})});
+    texture.generateMipmap();
+    const skyFill=repeat && options.skyFill;
+    const diffuse="texture(image, materialInput.st).rgb"+
+      (skyFill?" * mix(0.78, 1.0, smoothstep(0.0, 0.18, materialInput.st.t))":"");
+    const material = new C.Material({fabric:{type:skyFill?"UcaSkyFilledWall":"UcaPhotoSurface",
+      uniforms:{image:C.Material.DefaultImageId},
+      components:skyFill ? {diffuse,emission:diffuse+" * 0.32"} : {diffuse}},translucent:false});
+    material.uniforms.image = texture;
+    return material;
+  }
+  const colorMaterial = color => C.Material.fromType("Color",{color:C.Color.fromCssColorString(color)});
+  const neutralWall = colorMaterial("#c0b9a8");
+  const materials = new Map([["neutral-wall",neutralWall]]);
+  for (const [finish,color] of Object.entries(campus.palette))materials.set(finish,colorMaterial(color));
+  for (const [style, image] of facadeImages) materials.set("wall-"+style,imageMaterial(image,true));
+
+  const models = new Map();
+  const batches = new Map();
+  const batchesById = new Map();
+  const wallBatches = [];
+  const surfaces = new C.PrimitiveCollection();
+  function addSurface(key,id,points,uv,indices) {
+    if (!indices.length) return;
+    const geometry = new C.Geometry({
+      attributes:{
+        position:new C.GeometryAttribute({componentDatatype:C.ComponentDatatype.DOUBLE, componentsPerAttribute:3,
+          values:new Float64Array(C.Cartesian3.packArray(points))}),
+        st:new C.GeometryAttribute({componentDatatype:C.ComponentDatatype.FLOAT, componentsPerAttribute:2,
+          values:new Float32Array(uv)})
+      },
+      indices:C.IndexDatatype.createTypedArray(points.length, indices),
+      primitiveType:C.PrimitiveType.TRIANGLES, boundingSphere:C.BoundingSphere.fromPoints(points)
+    });
+    C.GeometryPipeline.computeNormal(geometry);
+    if (!batches.has(key)) batches.set(key,[]);
+    const attributes=options.streamDetails ? {show:new C.ShowGeometryInstanceAttribute(true)} : undefined;
+    batches.get(key).push(new C.GeometryInstance({geometry,id,attributes}));
+  }
+  const props = new Map(footprints.features.map(f => [f.properties.uca_bldg_id,f.properties]));
+  const libraryOutline=footprints.features.find(f=>f.properties.uca_bldg_id==="UCA-764BF050")?.geometry.coordinates[0];
+  materials.set("library-masonry",colorMaterial("#915f4d"));
+  materials.set("library-pediment",materials.get("library-masonry"));
+  materials.set("library-stone",colorMaterial("#d8cfb9"));
+  materials.set("library-glass",colorMaterial("#344851"));
+  for (const [id, building] of Object.entries(campus.buildings)) {
+    const feature = props.get(id);
+    if (!feature) throw Error("Unmatched model "+id);
+    const base=building.ground_m+geoidSeparation;
+    const style = styles.uses[feature.use] || "unknown";
+    const library = building.slug === "torreyson";
+    const bay = library ? {width_m:3,height_m:7.8} : styles.styles[style];
+    const vertices=building.vertices;
+    const xyz = (p,z) => C.Cartesian3.fromDegrees(p[0],p[1],base+z);
+    const points = vertices.map(p => xyz(p,p[2]));
+    addSurface(building.finish,id,points,new Float32Array(vertices.length*2),building.roofTriangles.flat());
+
+    const origin = vertices[0];
+    const eastPerDegree = 111320*Math.cos(origin[1]*Math.PI/180);
+    const northPerDegree = 110950;
+    const typicalHeight = building.display_height_m;
+    const floorHeight = library ? bay.height_m : typicalHeight/Math.max(1,Math.round(typicalHeight/bay.height_m));
+    const wallPoints=[], wallUV=[], wallIndices=[], outlines=[];
+    // Each quad gets independent texture coordinates. Coordinates in metres
+    // preserve bay size and continuity across collinear split wall segments.
+    function wall(a,b,aBase,bBase) {
+      const dx = (b[0]-a[0])*eastPerDegree, dy = (b[1]-a[1])*northPerDegree;
+      const length = Math.hypot(dx,dy);
+      if (length<.005 || Math.max(a[2]-aBase,b[2]-bBase)<.005) return;
+      const offset = ((a[0]-origin[0])*eastPerDegree*dx+(a[1]-origin[1])*northPerDegree*dy)/length;
+      const u0 = offset/bay.width_m, u1 = (offset+length)/bay.width_m;
+      const n = wallPoints.length;
+      wallPoints.push(xyz(a,aBase),xyz(b,bBase),xyz(b,b[2]),xyz(a,a[2]));
+      wallUV.push(u0,aBase/floorHeight,u1,bBase/floorHeight,u1,b[2]/floorHeight,u0,a[2]/floorHeight);
+      wallIndices.push(n,n+1,n+2,n,n+2,n+3);
+      if (aBase<=.05 && bBase<=.05) {
+        const end = xyz(b,b[2]+.14), start = xyz(a,a[2]+.14);
+        const last = outlines[outlines.length-1];
+        if (last && C.Cartesian3.distance(last[last.length-1],start)<.12) last.push(end);
+        else outlines.push([start,end]);
+      }
+    }
+    for (let i=0;i<building.wallTriangles.length;i+=2) {
+      const [a0,b0,b1]=building.wallTriangles[i],a1=building.wallTriangles[i+1][2];
+      wall(vertices[a1],vertices[b1],vertices[a0][2],vertices[b0][2]);
+    }
+    if(library && libraryOutline){
+      // The survey tier shell has missing perimeter segments. Close the entire
+      // footprint even while the detailed Blender asset is loading.
+      wallPoints.length=0;wallUV.length=0;wallIndices.length=0;outlines.length=0;
+      for(let j=1;j<libraryOutline.length;j++){
+        wall([...libraryOutline[j-1],8.38],[...libraryOutline[j],8.38],-2.6,-2.6);
+      }
+      for(let i=0;i<building.wallTriangles.length;i+=2){
+        const [a,b,c]=building.wallTriangles[i],d=building.wallTriangles[i+1][2];
+        if(Math.min(vertices[c][2],vertices[d][2])>8.6)
+          wall(vertices[d],vertices[c],Math.max(8.38,vertices[a][2]),Math.max(8.38,vertices[b][2]));
+      }
+      const point=(x,d,z)=>xyz([-92.45690007+(32.13+.9995*x-.03176*d)/91150,
+        35.079929645+(-28.392-.03176*x-.9995*d)/110950],z);
+      const panels=new Map();
+      function panel(key,coords){
+        if(!panels.has(key)) panels.set(key,{points:[],indices:[]});
+        const batch=panels.get(key), offset=batch.points.length;
+        const ix=coords.length===3?[0,1,2]:[0,1,2,0,2,3];
+        batch.points.push(...coords.map(v=>point(...v)));
+        batch.indices.push(...ix.map(i=>offset+i));
+      }
+      for(const x of [-5.45,-3.52,3.52,5.45])
+        panel("library-stone",[[x-.32,2.8,0],[x+.32,2.8,0],[x+.32,2.8,7.5],[x-.32,2.8,7.5]]);
+      panel("library-stone",[[-6,3.3,7.36],[6,3.3,7.36],[6,3.3,8.08],[-6,3.3,8.08]]);
+      panel("library-pediment",[[-5.9,3.2,8.08],[5.9,3.2,8.08],[0,3.2,10.9]]);
+      panel("library-glass",[[-3,.16,.45],[3,.16,.45],[3,.16,3.3],[-3,.16,3.3]]);
+      for(const [key,batch] of panels) addSurface(key,id,batch.points,new Float32Array(batch.points.length*2),batch.indices);
+    }
+    addSurface(library ? "library-masonry" : "wall-"+style,id,wallPoints,wallUV,wallIndices);
+    models.set(id,{slug:building.slug,kind:building.form,
+      sphere:C.BoundingSphere.fromPoints(points.concat(wallPoints)),outlines,template:style,
+      geometryLabel:"Generalized architectural roof · "+building.form,
+      roofLabel:"Solid "+building.finish+" material",
+      wallLabel:library ? "South entrance and portico modeled from the 2016 entrance photograph" :
+        styles.styles[style].label+" · rule-based facade",
+      displayHeight:typicalHeight,photoRoof:false});
+  }
+  for (const [key,instances] of batches) {
+    const isWall = key.startsWith("wall-");
+    const appearance = new C.MaterialAppearance({material:materials.get(key),translucent:false,closed:false,
+      faceForward:true, flat:false});
+    // Cesium's compressed ST encoding assumes [0,1]; facade coordinates
+    // contain multiple storeys and bays. Preserve those repeats exactly.
+    const primitive=surfaces.add(new C.Primitive({geometryInstances:instances,shadows:options.shadows ?? C.ShadowMode.DISABLED,appearance,asynchronous:false,compressVertices:!isWall}));
+    if(options.streamDetails)for(const {id} of instances){
+      if(!batchesById.has(id))batchesById.set(id,[]);
+      batchesById.get(id).push(primitive);
+    }
+    if (isWall) wallBatches.push({appearance,material:appearance.material});
+  }
+  viewer.scene.primitives.add(surfaces);
+  const selection = viewer.scene.primitives.add(new C.PolylineCollection());
+  const selectionMaterial = colorMaterial("#ffc85e");
+  models.setDetailActive = (id,active) => {
+    const matched=batchesById.get(id);
+    if(!matched || matched.some(p=>!p.ready))return false;
+    for(const primitive of matched){
+      const attributes=primitive.getGeometryInstanceAttributes(id);
+      attributes.show=C.ShowGeometryInstanceAttribute.toValue(!active,attributes.show);
+    }
+    viewer.scene.requestRender();
+    return true;
+  };
+  models.setSelected = id => {
+    selection.removeAll();
+    for (const positions of models.get(id)?.outlines || [])
+      selection.add({positions,width:2.5,material:selectionMaterial,id});
+    viewer.scene.requestRender();
+  };
+  models.setFacadeMode = mode => {
+    for (const wall of wallBatches) wall.appearance.material = mode === "neutral" ? neutralWall : wall.material;
+    viewer.scene.requestRender();
+  };
+  return models;
+}

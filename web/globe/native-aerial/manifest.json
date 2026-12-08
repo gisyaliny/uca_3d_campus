@@ -1,0 +1,64 @@
+{
+  "bounds": [
+    -92.464,
+    35.064,
+    -92.45,
+    35.086
+  ],
+  "tiling_bounds": [
+    -92.464,
+    35.056467185579685,
+    -92.44603508771931,
+    35.086
+  ],
+  "root_cols": 1,
+  "root_rows": 2,
+  "tile_size": 512,
+  "max_level": 4,
+  "source_size": [
+    6384,
+    12205
+  ],
+  "source_pixels": 77916720,
+  "pixel_spacing_m_approx": [
+    0.2,
+    0.2
+  ],
+  "full_building_coverage": 175,
+  "inventory_size": 175,
+  "levels": {
+    "4": {
+      "cols": 13,
+      "rows": 24,
+      "tiles": 312,
+      "bytes": 18263004
+    },
+    "3": {
+      "cols": 7,
+      "rows": 12,
+      "tiles": 84,
+      "bytes": 6255419
+    },
+    "2": {
+      "cols": 4,
+      "rows": 6,
+      "tiles": 24,
+      "bytes": 1884285
+    },
+    "1": {
+      "cols": 2,
+      "rows": 3,
+      "tiles": 6,
+      "bytes": 521153
+    },
+    "0": {
+      "cols": 1,
+      "rows": 2,
+      "tiles": 2,
+      "bytes": 159635
+    }
+  },
+  "attribution": "Arkansas GIS Office / The Sanborn Map Company, ADOP 2023",
+  "service": "https://gis.arkansas.gov/arcgis/rest/services/ImageServices/IMAGERY_9IN_2023/ImageServer",
+  "terms": "https://www.arcgis.com/home/item.html?id=d6f9216a30814a9f8075a96a9c11d9ff"
+}

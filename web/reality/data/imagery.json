@@ -1,0 +1,96 @@
+{
+  "burdick": {
+    "west": -92.4564414881,
+    "south": 35.0800458107,
+    "east": -92.4554436101,
+    "north": 35.0809970347,
+    "href": "burdick-roof.jpg",
+    "title": "Arkansas Digital Ortho Program 2023",
+    "source_url": "https://www.arcgis.com/home/item.html?id=d6f9216a30814a9f8075a96a9c11d9ff",
+    "date": "2023",
+    "gsd_m": 0.2,
+    "license": "Arkansas GIS Office identifies its published imagery map as free of known copyright restrictions and permits copying, modification and distribution.",
+    "attribution": "Arkansas GIS Office / The Sanborn Map Company",
+    "width": 456,
+    "height": 528,
+    "crs": "EPSG:4326",
+    "bounds_reference": "outer pixel edges",
+    "export_png_color_key_pixels": 33,
+    "source_crs": "EPSG:26915",
+    "source_bands": [
+      "red",
+      "green",
+      "blue"
+    ],
+    "source_tiles": [
+      {
+        "name": "3882-0548",
+        "tiff": "https://arkansas-opendata-imagery.s3.amazonaws.com/State/ADOP/2023/NINE_INCH_GEOTIFF/3882-0548.tif"
+      }
+    ],
+    "export_url": "https://gis.arkansas.gov/arcgis/rest/services/ImageServices/IMAGERY_9IN_2023/ImageServer/exportImage?bbox=-92.4564414881%2C35.0800458107%2C-92.4554436101%2C35.0809970347&bboxSR=4326&imageSR=4326&size=456%2C528&format=png&bandIds=0%2C1%2C2&interpolation=RSP_BilinearInterpolation&adjustAspectRatio=false&f=json",
+    "sha256": "3c1a26df5eaf8163c70acf2f3c99456a74126efebe4dfea6c0a9629d9744903e",
+    "roof_uv_per_m": [
+      -0.00409732505,
+      0.00094116151
+    ],
+    "registration": {
+      "model": "Apply (du,dv) times local roof height in metres to photo UV; u east, v north. Ground samples keep geographic UV.",
+      "fit_points": 4,
+      "check_points": 4,
+      "fit_horizontal_rms_m": 0.44,
+      "check_horizontal_rms_before_m": 4.29,
+      "check_horizontal_rms_after_m": 0.32,
+      "check_type": "Independent visual corner picks on the same image, relative to modeled footprint; approximate local alignment."
+    }
+  },
+  "torreyson": {
+    "west": -92.4578364487,
+    "south": 35.0794335643,
+    "east": -92.4559625281,
+    "north": 35.0804261241,
+    "href": "torreyson-roof.jpg",
+    "title": "Arkansas Digital Ortho Program 2023",
+    "source_url": "https://www.arcgis.com/home/item.html?id=d6f9216a30814a9f8075a96a9c11d9ff",
+    "date": "2023",
+    "gsd_m": 0.2,
+    "license": "Arkansas GIS Office identifies its published imagery map as free of known copyright restrictions and permits copying, modification and distribution.",
+    "attribution": "Arkansas GIS Office / The Sanborn Map Company",
+    "width": 855,
+    "height": 551,
+    "crs": "EPSG:4326",
+    "bounds_reference": "outer pixel edges",
+    "export_png_color_key_pixels": 50,
+    "source_crs": "EPSG:26915",
+    "source_bands": [
+      "red",
+      "green",
+      "blue"
+    ],
+    "source_tiles": [
+      {
+        "name": "3882-0548",
+        "tiff": "https://arkansas-opendata-imagery.s3.amazonaws.com/State/ADOP/2023/NINE_INCH_GEOTIFF/3882-0548.tif"
+      },
+      {
+        "name": "3879-0548",
+        "tiff": "https://arkansas-opendata-imagery.s3.amazonaws.com/State/ADOP/2023/NINE_INCH_GEOTIFF/3879-0548.tif"
+      }
+    ],
+    "export_url": "https://gis.arkansas.gov/arcgis/rest/services/ImageServices/IMAGERY_9IN_2023/ImageServer/exportImage?bbox=-92.4578364487%2C35.0794335643%2C-92.4559625281%2C35.0804261241&bboxSR=4326&imageSR=4326&size=855%2C551&format=png&bandIds=0%2C1%2C2&interpolation=RSP_BilinearInterpolation&adjustAspectRatio=false&f=json",
+    "sha256": "0b237e226264d0329bc10f47e9837735d5442fd7e1777966a09d07a575d58c99",
+    "roof_uv_per_m": [
+      -0.00208190262,
+      0.00076837338
+    ],
+    "registration": {
+      "model": "Apply (du,dv) times local roof height in metres to photo UV; u east, v north. Ground samples keep geographic UV.",
+      "fit_points": 5,
+      "check_points": 5,
+      "fit_horizontal_rms_m": 0.43,
+      "check_horizontal_rms_before_m": 3.69,
+      "check_horizontal_rms_after_m": 0.39,
+      "check_type": "Independent visual corner picks on the same image, relative to modeled footprint; approximate local alignment."
+    }
+  }
+}

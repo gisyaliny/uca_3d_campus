@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <script data-folder-entry>if(location.protocol==="file:")location.replace(new URL("../../UCA-Campus-Walk.html"+location.search+location.hash,location.href));</script>
+  <base href="../globe/"><title>Reality View · University of Central Arkansas</title><link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/Widgets/widgets.css"><link rel="stylesheet" href="../building-photos.css">
+  <link rel="stylesheet" href="../brand.css"><link rel="stylesheet" href="../immersive/view.css">
+  <link rel="stylesheet" href="../walk-explore.css">
+  <link rel="stylesheet" href="../map-references.css"><script defer src="../map-references.js"></script>
+  <script>window.CESIUM_BASE_URL="vendor/";</script><script defer src="vendor/Cesium.js"></script>
+  <script defer src="campus-terrain.js"></script>
+  <script defer src="roof-models.js"></script><script defer src="../building-photos.js"></script>
+  <script defer src="../immersive/evening.js"></script><script defer src="../immersive/surface-finish.js"></script>
+  <script defer src="../immersive/tree-splat-renderer.js"></script><script defer src="../immersive/tree-pilot.js"></script>
+  <script defer src="../immersive/shrubs.js"></script>
+  <script defer src="../immersive/canopy-batch.js"></script><script defer src="../immersive/canopy.js"></script>
+  <script defer src="../immersive/ground.js"></script>
+  <script defer src="../immersive/entrance.js"></script>
+  <script defer src="../immersive/orbit-camera.js"></script><script defer src="../immersive/building-stream.js"></script>
+  <script defer src="../walk-network.js"></script><script defer src="../walk-explore.js"></script><script defer src="../walk-navigation.js"></script><script defer src="../immersive/view.js"></script><script defer src="../immersive/shell.js"></script>
+</head>
+<body class="walk-app">
+  <header class="campus-mast">
+    <div class="campus-brand"><div><span class="campus-identity">University of Central Arkansas</span><h1 class="campus-title">Campus Atlas</h1></div></div>
+    <nav class="campus-modes" aria-label="Campus views"><a id="atlas" href="../">Map</a><button id="orbit-mode" type="button" disabled>Orbit</button><button id="walk-mode" type="button" aria-current="page" disabled>Walk</button></nav>
+    <div class="campus-actions"><button type="button" id="guide-open" class="mast-guide" aria-controls="keys"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17v.5"/></svg><span>Guide</span></button><button type="button" id="atlas-about-open" class="mast-about" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg><span>About</span></button></div>
+  </header>
+  <div class="walk-stage">
+    <main id="earth" aria-label="Interactive campus at walking height" tabindex="0"></main>
+    <section class="tools" aria-label="Choose a destination">
+      <form id="search" role="search">
+        <span class="search-mark" aria-hidden="true"></span>
+        <input aria-label="Find a building or landmark" id="building" list="names" type="search" placeholder="Find a building or landmark" autocomplete="off" enterkeyhint="go">
+        <datalist id="names"></datalist>
+        <button type="submit">Visit <span aria-hidden="true">→</span></button>
+        <div class="finder-menu" id="finder-menu" hidden><ul id="matches" role="listbox" aria-label="Matching campus places"></ul><p id="empty-match" hidden>No matches. Try a building, landmark or ID.</p></div>
+      </form>
+      <div class="stops" aria-label="Campus viewpoints" id="stops"></div>
+      <div class="map-launches"><button id="walk-map-open" class="walk-map-launch" type="button" disabled>Directions</button>
+        <details id="more-views"><summary class="walk-map-launch">More views</summary><div><button id="student-crossing-open" type="button">Student Center crossing</button><button id="tree-pilot-open" type="button">Plaza tree comparison</button><button id="map-references-open" type="button" aria-haspopup="dialog">Campus maps</button><a id="studio-open" href="../studio/">Studio views</a><a href="../splat-objects/">Gaussian splat study</a></div></details>
+      </div>
+      <div id="walk-guidance" hidden><canvas id="walk-mini" width="160" height="112" aria-label="Local walking map, north up"></canvas><div><strong id="walk-instruction"></strong><small id="walk-remaining"></small><button id="walk-end" type="button">End route</button></div></div>
+      <button type="button" id="nearby-view" hidden></button>
+      <section id="tree-pilot" hidden aria-label="Plaza tree comparison">
+        <div class="tree-pilot-heading"><strong>Plaza trees</strong><button type="button" id="tree-focus">Face trees ↗</button></div>
+        <div class="tree-toggle" role="group" aria-label="Tree rendering"><button type="button" id="tree-mesh" aria-pressed="false">Blender</button><button type="button" id="tree-gaussian" aria-pressed="true">Gaussian</button></div>
+        <small id="tree-render-status" aria-live="polite"></small>
+        <details><summary>Tree source</summary><p>Reference tree at mapped UCA tree positions. <a id="tree-source" target="_blank" rel="noopener">Source</a> <span id="tree-license"></span></p></details>
+      </section>
+    </section>
+    <div class="bearing" aria-label="Camera heading"><span class="needle" aria-hidden="true"></span><span id="bearing">SW</span></div>
+    <div id="orbit-tools" hidden role="group" aria-label="Orbit controls"><button id="orbit-in" aria-label="Zoom in">+</button><button id="orbit-out" aria-label="Zoom out">−</button><button id="orbit-campus">Fit campus</button></div>
+    <section id="record" class="card" aria-labelledby="name" hidden>
+      <div class="record-top"><span class="overline" id="record-type">Building record</span><button id="dismiss" aria-label="Close place details">×</button></div>
+      <h2 id="name"></h2><p id="use"></p>
+      <button id="record-visit" type="button">Walk here</button>
+      <div class="record-body"><figure id="photos"></figure><dl id="facts"></dl></div>
+      <a id="query">Open in campus atlas <span aria-hidden="true">↗</span></a>
+    </section>
+    <div id="walk-speed" aria-label="Current walking speed" hidden><span>Speed</span><b id="walk-speed-value">0.0</b><small>m/s</small></div>
+    <footer class="walk-footer">
+      <div class="location">
+        <button id="inspect-place" class="location-card" type="button" aria-controls="record" aria-expanded="false" disabled>
+          <img id="site-photo" alt="" hidden>
+          <span class="location-text"><span class="overline">Current viewpoint</span><strong id="place">Old Main</strong><span class="details-action"><span id="place-kind">Building details</span> <span aria-hidden="true">↗</span></span></span>
+        </button>
+        <span id="notice" role="status">Opening campus grounds…</span>
+      </div>
+      <div class="help">
+        <button id="controls" aria-expanded="false" aria-controls="keys">Walk controls</button>
+        <div id="keys" hidden>
+          <h2 id="keys-title">Walk controls</h2><dl id="walk-keys">
+          <div><dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dt><dd>Walk or sidestep at 4 m/s</dd></div>
+          <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Turn</dd></div>
+          <div><dt><kbd>Shift</kbd></dt><dd>Run at 10 m/s and show speed</dd></div>
+          <div><dt><kbd>/</kbd></dt><dd>Find a building or landmark</dd></div>
+          <div><dt>Drag</dt><dd>Look around</dd></div>
+          <div><dt>Click or tap</dt><dd>Inspect a building</dd></div>
+          </dl>
+          <dl id="orbit-keys" hidden><div><dt>Drag · arrow keys</dt><dd>Orbit and tilt</dd></div><div><dt>Shift-drag · two fingers</dt><dd>Pan</dd></div><div><dt>Scroll · pinch · + / −</dt><dd>Zoom</dd></div><div><dt>Click a building</dt><dd>Focus and inspect</dd></div></dl>
+        </div>
+      </div>
+    </footer>
+    <div class="pad" aria-label="Walking controls"><button data-move="KeyW" aria-label="Move forward">↑</button><button data-move="KeyA" aria-label="Step left">←</button><button data-move="KeyS" aria-label="Move backward">↓</button><button data-move="KeyD" aria-label="Step right">→</button></div>
+    <details class="credit"><summary>Map sources</summary><div><a id="globe" href="../globe/">Regional globe</a> · Modeled grounds · City of Conway footprints · USGS survey references · Conway GIS · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a href="../data/SOURCES.txt">Material credits</a> · <a href="../walk-data/route.json">Site photos</a> · <a href="../immersive/assets/old-main-portico.json">Portico sources</a> · <a href="../immersive/grounds/manifest.json">Grounds and facilities</a></div></details>
+  </div>
+  <dialog id="about-dialog" class="shell-dialog" aria-labelledby="about-title">
+    <div class="shell-head"><span class="shell-logo" aria-hidden="true"></span><h2 id="about-title">About Campus Atlas</h2><button type="button" class="mast-close" id="about-close" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12m0-12L6 18"/></svg></button></div>
+    <div class="shell-body">
+      <p>A building-level 3D atlas of the UCA main campus in Conway, Arkansas, made for GIS teaching and faculty demonstrations.</p>
+      <div class="author-cards"><a href="https://github.com/gisyaliny" target="_blank" rel="noopener noreferrer"><strong>Yalin Yang</strong><span>Personal homepage ↗</span></a><a href="https://gisynw.github.io/" target="_blank" rel="noopener noreferrer"><strong>Yanan Wu</strong><span>Personal homepage ↗</span></a></div>
+      <h3>Disclaimer</h3>
+      <ul>
+        <li>This is a research and teaching project. It is not an official University of Central Arkansas website and does not represent the university.</li>
+        <li>Names, uses, footprints and heights come from public GIS records and LiDAR estimates; they may be incomplete or out of date.</li>
+        <li>3D exteriors are interpretations. Do not use the atlas for navigation, emergencies, accessibility routing, construction or legal decisions.</li>
+      </ul>
+      <h3>Data and credits</h3>
+      <p class="shell-small">Footprints: City of Conway GIS. 2023 aerial: Arkansas GIS Office / The Sanborn Map Company. Old Main photograph: Ronny Willhite, CC BY-SA 4.0. Third-party data stay under their own licences.</p>
+      <p class="shell-small shell-rule">© 2026 Yalin Yang &amp; Yanan Wu. All rights reserved. The models, code and design may not be copied, redistributed or used commercially without written permission.</p>
+    </div>
+  </dialog>
+</body></html>
+

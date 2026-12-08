@@ -1,0 +1,17 @@
+# This repository publishes only the hosted web app (static site):
+#   index.html  -> redirects to web/ when served over http(s)
+#   web/        -> Atlas (Map), immersive Orbit/Walk, globe, studio, reality
+# Everything else (Blender sources, raw data, scripts, QA, portable HTML
+# builds, release zip) stays local.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/web/
+
+# Early landing-page experiment, superseded by the Atlas shell.
+/web/assets/portal/
+
+__pycache__/
+*.pyc
+*.partial

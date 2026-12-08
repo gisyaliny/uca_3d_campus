@@ -1,0 +1,27 @@
+{
+  "survey": "USGS 3DEP AR_Eastern_1_D23",
+  "interpretation": "LiDAR fixes crown position, height and radius. Branching, individual leaves and tree species are illustrative.",
+  "foliage": {
+    "author": "para",
+    "source": "https://opengameart.org/content/paramecijs-vegetation-base-texture-pack",
+    "license": "CC0 1.0",
+    "files": [
+      "10",
+      "14",
+      "17",
+      "30"
+    ]
+  },
+  "bark": {
+    "author": "Rob Tuytel / Poly Haven",
+    "source": "https://polyhaven.com/a/bark_brown_02",
+    "license": "CC0 1.0"
+  },
+  "canonical_radius_m": 5.0,
+  "canonical_height_m": 14.0,
+  "triangles_per_close_model": [
+    2932,
+    2932,
+    2932
+  ]
+}

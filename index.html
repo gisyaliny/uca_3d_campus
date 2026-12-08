@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UCA Campus Atlas</title>
+  <script>
+    const atlas = new URL(location.protocol === 'file:' ? 'UCA-Campus-Atlas.html' : 'web/', location.href);
+    atlas.search = location.search;
+    atlas.hash = location.hash;
+    location.replace(atlas.href);
+  </script>
+</head>
+<body>
+  <a href="UCA-Campus-Atlas.html">Open the UCA Campus Atlas</a>
+</body>
+</html>

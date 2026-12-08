@@ -1,0 +1,229 @@
+{
+  "stops": [
+    {
+      "name": "Old Main",
+      "viewCoordinate": [-92.45658313,35.07933604],
+      "viewTarget": [-92.4570500,35.0793000],
+      "viewWay": "511301172",
+      "photoCoordinate": [
+        -92.456933,
+        35.079403
+      ],
+      "image": "walk-data/old-main.jpg",
+      "imageCredit": "Ronny Willhite",
+      "imageDate": "October 9, 2016",
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "cameraHeading": 301.1,
+      "sourceUrl": "https://www.youvisit.com/tour/uca",
+      "sourceLabel": "UCA 360° campus tour",
+      "viewNote": "Old Main’s columned entrance from Alumni Circle. The model looks back from the east walkway, farther from the entrance than the photograph.",
+      "id": "UCA-A253BAF3",
+      "coordinate": [
+        -92.4568926,
+        35.0794198
+      ],
+      "osmNode": "8922216258",
+      "photoUrl": "https://commons.wikimedia.org/wiki/File:OldMain.jpg",
+      "imageChanges": "Resized and JPEG-compressed for the atlas."
+    },
+    {
+      "name": "Torreyson Library",
+      "photoCoordinate": [
+        -92.4563611,
+        35.0796
+      ],
+      "image": "reality/data/torreyson-exterior.jpg",
+      "imageCredit": "Ronny Willhite",
+      "imageDate": "August 21, 2016",
+      "imageLicense": "CC BY-SA 4.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "cameraHeading": 323.4,
+      "sourceUrl": "https://uca.edu/library/accessibility/1000/",
+      "sourceLabel": "Library entrance information",
+      "viewNote": "From the south-side walk, look north toward the library. The photograph shows the front from farther east, looking northwest.",
+      "id": "UCA-764BF050",
+      "coordinate": [
+        -92.4572628,
+        35.0796657
+      ],
+      "osmNode": "8922216245",
+      "photoUrl": "https://commons.wikimedia.org/wiki/File:TorrLib.jpg",
+      "imageChanges": "Resized and JPEG-compressed for the atlas."
+    },
+    {
+      "name": "Ronnie Williams Student Center",
+      "image": "walk-data/student-center.jpg",
+      "imageCredit": "Arraz",
+      "imageDate": "October 2, 2008",
+      "imageLicense": "CC BY 3.0",
+      "imageLicenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "sourceUrl": "https://uca.edu/news/uca-unveils-ronnie-williams-student-center/",
+      "sourceLabel": "UCA Student Center dedication",
+      "viewNote": "The courtyard in 2008, before the building's 2021 renaming. This stop is on the north approach; the photographer's exact position is undocumented.",
+      "id": "UCA-ABCA284A",
+      "coordinate": [
+        -92.4576614,
+        35.0783535
+      ],
+      "osmNode": "8922031299",
+      "photoUrl": "https://commons.wikimedia.org/wiki/File:Studentcentercourtyard.JPG",
+      "imageChanges": "Resized and JPEG-compressed for the atlas."
+    }
+  ],
+  "legs": [
+    {
+      "from": "UCA-A253BAF3",
+      "to": "UCA-764BF050",
+      "length_m": 49.1,
+      "coordinates": [
+        [
+          -92.4568926,
+          35.0794198
+        ],
+        [
+          -92.4568682,
+          35.0794625
+        ],
+        [
+          -92.4570199,
+          35.0795674
+        ],
+        [
+          -92.4571202,
+          35.0796129
+        ],
+        [
+          -92.4572594,
+          35.0796465
+        ],
+        [
+          -92.4572628,
+          35.0796657
+        ]
+      ],
+      "osmWays": [
+        "964568311",
+        "964568314"
+      ]
+    },
+    {
+      "from": "UCA-764BF050",
+      "to": "UCA-ABCA284A",
+      "length_m": 187.1,
+      "coordinates": [
+        [
+          -92.4572628,
+          35.0796657
+        ],
+        [
+          -92.4572594,
+          35.0796465
+        ],
+        [
+          -92.4572739,
+          35.0796251
+        ],
+        [
+          -92.4572911,
+          35.0796151
+        ],
+        [
+          -92.4573251,
+          35.0796083
+        ],
+        [
+          -92.4573634,
+          35.0796024
+        ],
+        [
+          -92.4574035,
+          35.079586
+        ],
+        [
+          -92.457438,
+          35.0795669
+        ],
+        [
+          -92.4574599,
+          35.0795485
+        ],
+        [
+          -92.4574893,
+          35.0795506
+        ],
+        [
+          -92.4575774,
+          35.0795454
+        ],
+        [
+          -92.4576883,
+          35.0795506
+        ],
+        [
+          -92.4576899,
+          35.0794697
+        ],
+        [
+          -92.4576963,
+          35.0793003
+        ],
+        [
+          -92.4577014,
+          35.0790985
+        ],
+        [
+          -92.4577155,
+          35.0789876
+        ],
+        [
+          -92.4577293,
+          35.0789136
+        ],
+        [
+          -92.4577359,
+          35.0788779
+        ],
+        [
+          -92.45775,
+          35.0787022
+        ],
+        [
+          -92.4577678,
+          35.0785454
+        ],
+        [
+          -92.4577755,
+          35.0784826
+        ],
+        [
+          -92.4577896,
+          35.0784418
+        ],
+        [
+          -92.4578043,
+          35.0784081
+        ],
+        [
+          -92.4577863,
+          35.078402
+        ],
+        [
+          -92.4576614,
+          35.0783535
+        ]
+      ],
+      "osmWays": [
+        "964568314",
+        "964568313",
+        "609053104",
+        "964553317",
+        "964553316"
+      ]
+    }
+  ],
+  "length_m": 236.2,
+  "attribution": "© OpenStreetMap contributors",
+  "sourceUrl": "https://www.openstreetmap.org/copyright",
+  "routeNote": "Stops are mapped outdoor viewpoints. The line follows connected footways; path access and conditions have not been field-surveyed."
+}

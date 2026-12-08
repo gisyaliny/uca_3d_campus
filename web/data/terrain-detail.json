@@ -1,0 +1,46 @@
+{
+  "source": "USGS 3DEP AR_Eastern_1_D23",
+  "period": "2023-12-10/2024-01-07",
+  "horizontal": "WGS84 longitude/latitude; metric interpolation in NAD83 / UTM 15N",
+  "datum": "NAVD88",
+  "units": "m",
+  "bounds": [
+    -92.465,
+    35.0651,
+    -92.45,
+    35.0855
+  ],
+  "rows": 1133,
+  "cols": 686,
+  "spacing_m": [
+    1.997,
+    1.999
+  ],
+  "offset_m": 85,
+  "scale_m": 0.1,
+  "bytes_per_sample": 1,
+  "data": "terrain-detail.bin",
+  "byte_order": "little",
+  "row_order": "north to south",
+  "sha256": "f32dd36e7db4b674e056eef01150618302796232e741a50436da532e09a82f6b",
+  "ground_returns": 991227,
+  "occupied_2m_cells": 523668,
+  "mean_class2_returns_per_m2": 0.32,
+  "method": "Distance-squared weighted mean of eight nearest occupied 2 m ground-cell centroids",
+  "nearest_ground_centroid_m": {
+    "median": 1.02,
+    "p95": 4.85,
+    "max": 50.81
+  },
+  "nodes_with_ground_within_4m_percent": 93.51,
+  "range_m_NAVD88": [
+    85.1,
+    99.8
+  ],
+  "withheld_cell_check": {
+    "cells": 3000,
+    "median_abs_m": 0.018,
+    "p95_abs_m": 0.093
+  },
+  "limits": "Gaps beneath roofs and vegetation are interpolated. Cell spacing does not establish curb or ramp accuracy."
+}

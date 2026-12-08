@@ -1,0 +1,18 @@
+{
+  "geometry": "Campus streets, paths, gardens, lots, water, courts and amenity positions derive from the local OpenStreetMap extracts. Ground, markings, foliage, nets and furniture are editable, solid-colour meshes. Inferred details include bench orientations, court fittings, parking stripes, tree species and pavement widths.",
+  "ground": "Regularized NAVD88 campus surface, 95 by 147 nodes; filtered regional elevations with small corrections at building foundations. No orthophoto or raw point cloud becomes a rendered ground material.",
+  "ground_finish": "A repeatable 2.56 m grass patch uses oriented Gaussian blade kernels. Diffused contact fields follow the 175 published campus footprints and the modeled street, path, parking and forecourt paving. Grass wear and foundation tint are visual interpretations, not measured vegetation or lighting.",
+  "shrubs": "Forty interpreted evergreen plantings at Harding Centennial Plaza and the Student Center use rounded geometry and a shared, procedurally generated Gaussian leaf model. Their layout follows the campus reference photographs. No shrub was reconstructed from a scan.",
+  "canopy": "The campus crown inventory provides center, diameter and height. Mapped trunks and crowns are displayed using three interpreted broadleaf architectures informed by the public Student Center courtyard and Irby Courtyard photographs below. Trunk taper, limb structure, individual leaf sprays and color are illustrative. Species were not identified. The web library contains three geometric distances for each of the three forms. Leaves are two-sided meshes without image textures.",
+  "sources": [
+    {"name":"OpenStreetMap contributors","uses":"Mapped street and path centerlines, pavement surfaces, marked crossing locations and patterns, sports tags and furniture locations. Curb profiles, drainage gutters, sidewalk joints, paver borders and stripe dimensions are generalized design details.","url":"https://www.openstreetmap.org/copyright"},
+    {"name":"Arkansas GIS Office / Sanborn 2023 ADOP","uses":"Visual alignment of pitch direction, track, campus promenades and Student Center apron","url":"https://gis.arkansas.gov/arcgis/rest/services/ImageServices/IMAGERY_9IN_2023/ImageServer"},
+    {"name":"UCA Athletics, Estes Stadium","uses":"Five-yard purple and gray sections and black end zones, abstracted field markings","url":"https://ucasports.com/news/2011/4/1/FB_0401113911.aspx"},
+    {"name":"Estes Stadium, Ronny Willhite","uses":"Reference for field-side fixture palette and campus grounds; no image embedded","url":"https://commons.wikimedia.org/wiki/File:Estesstadium.jpg"},
+    {"name":"Student Center courtyard, Arraz","uses":"Bench silhouettes, timber seats on metal frames, lawn and path treatment","url":"https://commons.wikimedia.org/wiki/File:Studentcentercourtyard.JPG"},
+    {"name":"Student Center north approach, Ronny Willhite","uses":"Entrance apron, promenade and low foundation planting","url":"https://commons.wikimedia.org/wiki/File:StudentCen.jpg"},
+    {"name":"Irby Courtyard, Ronny Willhite","uses":"Brick walkways, garden edges, dark outdoor rail and metal finish","url":"https://commons.wikimedia.org/wiki/File:IrbyCoutyard.jpg"},
+    {"name":"Harding Centennial Plaza, UCA Magazine","uses":"Identification of the plaza and its fountain","url":"https://uca.edu/magazine/then-now/"},
+    {"name":"Harding Centennial Plaza photographs","uses":"Reference for arcaded wall, coping and fountain jets","url":"https://commons.wikimedia.org/wiki/File:CenPlaza.jpg","second":"https://commons.wikimedia.org/wiki/File:Uca_fountain_20160530_130527.jpg"}
+  ]
+}
