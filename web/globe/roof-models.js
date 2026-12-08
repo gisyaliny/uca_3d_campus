@@ -21,10 +21,15 @@ async function loadPhotoRoofs(C, viewer, geoidSeparation, footprints, options={}
     return new Map(entries);
   }
   const styleList = json(campusRoot+"facades/styles.json");
-  const [campus, styles, facadeImages] = await Promise.all([
-    json(campusRoot+"architectural-roofs.json"), styleList, styleList.then(readFacades)
+  // Registered 2023 ADOP roof photographs (scripts/build_roof_photos.py). Optional:
+  // without them every roof keeps its solid architectural finish.
+  const roofPhotos = json(campusRoot+"roof-photo.json")
+    .then(async spec => ({spec, image: await readImage(campusRoot+spec.atlas)}))
+    .catch(err => { console.warn("Roof photographs unavailable", err); return null; });
+  const [campus, styles, facadeImages, photos] = await Promise.all([
+    json(campusRoot+"architectural-roofs.json"), styleList, styleList.then(readFacades), roofPhotos
   ]);
-  function imageMaterial(image, repeat=false) {
+  function imageMaterial(image, repeat=false, gain=1) {
     if (!viewer.scene.context.webgl2) return C.Material.fromType("Image",{image});
     // Pre-filter brick, glazing and rooftop detail as the camera pulls back.
     // Sampling a repeating wall directly keeps mip derivatives continuous
@@ -35,7 +40,7 @@ async function loadPhotoRoofs(C, viewer, geoidSeparation, footprints, options={}
         maximumAnisotropy:Math.min(4,C.ContextLimits?.maximumTextureFilterAnisotropy || 1)})});
     texture.generateMipmap();
     const skyFill=repeat && options.skyFill;
-    const diffuse="texture(image, materialInput.st).rgb"+
+    const diffuse="texture(image, materialInput.st).rgb"+(gain!==1?" * "+gain.toFixed(3):"")+
       (skyFill?" * mix(0.78, 1.0, smoothstep(0.0, 0.18, materialInput.st.t))":"");
     const material = new C.Material({fabric:{type:skyFill?"UcaSkyFilledWall":"UcaPhotoSurface",
       uniforms:{image:C.Material.DefaultImageId},
@@ -48,6 +53,9 @@ async function loadPhotoRoofs(C, viewer, geoidSeparation, footprints, options={}
   const materials = new Map([["neutral-wall",neutralWall]]);
   for (const [finish,color] of Object.entries(campus.palette))materials.set(finish,colorMaterial(color));
   for (const [style, image] of facadeImages) materials.set("wall-"+style,imageMaterial(image,true));
+  // An aerial photograph already contains sunlight; scale it toward an albedo
+  // before the scene lights it again (same factor as scripts/meshopt/roof_photo.mjs).
+  if (photos) materials.set("roof-photo",imageMaterial(photos.image,false,.82));
 
   const models = new Map();
   const batches = new Map();
@@ -88,7 +96,13 @@ async function loadPhotoRoofs(C, viewer, geoidSeparation, footprints, options={}
     const vertices=building.vertices;
     const xyz = (p,z) => C.Cartesian3.fromDegrees(p[0],p[1],base+z);
     const points = vertices.map(p => xyz(p,p[2]));
-    addSurface(building.finish,id,points,new Float32Array(vertices.length*2),building.roofTriangles.flat());
+    const photo = photos?.spec.buildings[id];
+    const roofUV = new Float32Array(vertices.length*2);
+    if (photo) vertices.forEach(([lon,lat],i) => {
+      roofUV[2*i] = photo[0]*lon+photo[1]*lat+photo[2];
+      roofUV[2*i+1] = photo[3]*lon+photo[4]*lat+photo[5];
+    });
+    addSurface(photo ? "roof-photo" : building.finish,id,points,roofUV,building.roofTriangles.flat());
 
     const origin = vertices[0];
     const eastPerDegree = 111320*Math.cos(origin[1]*Math.PI/180);
@@ -166,10 +180,10 @@ async function loadPhotoRoofs(C, viewer, geoidSeparation, footprints, options={}
     models.set(id,{slug:building.slug,kind:building.form,
       sphere:C.BoundingSphere.fromPoints(points.concat(wallPoints)),outlines,template:style,
       geometryLabel:"Generalized architectural roof · "+building.form,
-      roofLabel:"Solid "+building.finish+" material",
+      roofLabel:photo ? "2023 ADOP aerial photograph" : "Solid "+building.finish+" material",
       wallLabel:library ? "South entrance and portico modeled from the 2016 entrance photograph" :
         styles.styles[style].label+" · rule-based facade",
-      displayHeight:typicalHeight,photoRoof:false});
+      displayHeight:typicalHeight,photoRoof:!!photo});
   }
   for (const [key,instances] of batches) {
     const isWall = key.startsWith("wall-");
