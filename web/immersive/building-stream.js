@@ -8,11 +8,39 @@
     const response=await fetch(new URL("manifest.json",root));
     if(!response.ok)throw Error("The campus building catalog could not be opened.");
     const manifest=await response.json();
-    // The catalog exports each building in local metres, with Y=0 at its base.
-    const footing=new C.CustomShader({fragmentShaderText:`
+    // Shingle courses on pitched roof planes (globe/roof-models.js); optional.
+    const roofDetail=await fetch(new URL("../../campus-data/roof-detail.json",root))
+      .then(r=>r.ok?r.json():null).catch(()=>null);
+    if(!roofDetail || typeof CampusRoofDetailGLSL!=="string")console.warn("Roof shingle detail unavailable on streamed models");
+    const detailGLSL=roofDetail && typeof CampusRoofDetailGLSL==="string";
+    // The catalog exports each building in local metres, with Y=0 at its base:
+    // glTF y-up, so (x, -z) is (east, north). Roof planes carry the emissive
+    // marker (0, 0, 1/256) from scripts/meshopt/roof_photo.mjs.
+    const footing=new C.CustomShader({
+      uniforms:detailGLSL?{u_roofDetail:{type:C.UniformType.SAMPLER_2D,value:new C.TextureUniform({
+          url:new URL("../../campus-data/"+roofDetail.image,root).href,repeat:true,
+          minificationFilter:C.TextureMinificationFilter.LINEAR_MIPMAP_LINEAR,
+          magnificationFilter:C.TextureMagnificationFilter.LINEAR,maximumAnisotropy:4})},
+        u_roofTile:{type:C.UniformType.VEC2,value:new C.Cartesian2(...roofDetail.tile_m)}}:{},
+      // normalMC exists only in the vertex stage.
+      varyings:detailGLSL?{v_normalMC:C.VaryingType.VEC3}:{},
+      vertexShaderText:detailGLSL?`
+      void vertexMain(VertexInput vsInput,inout czm_modelVertexOutput vsOutput){
+        v_normalMC=vsInput.attributes.normalMC;
+      }`:undefined,
+      fragmentShaderText:(detailGLSL?CampusRoofDetailGLSL:"")+`
       void fragmentMain(FragmentInput fsInput,inout czm_modelMaterial material){
-        float h=fsInput.attributes.positionMC.y;
-        material.diffuse*=mix(.78,1.0,smoothstep(0.0,.7,h));
+        vec3 p=fsInput.attributes.positionMC;
+        material.diffuse*=mix(.78,1.0,smoothstep(0.0,.7,p.y));
+        ${detailGLSL?`
+        vec3 m=normalize(v_normalMC);
+        float detail=campusRoofDetail(u_roofDetail,u_roofTile,vec2(p.x,-p.z),vec3(m.x,-m.z,m.y));
+        vec3 e=material.emissive;
+        if(e.b>.002 && e.b<.006 && e.r<.001 && e.g<.001){
+          material.emissive=vec3(0.);
+          // 1 x 1 placeholder while the pattern decodes
+          if(textureSize(u_roofDetail,0).x>1)material.diffuse*=detail;
+        }`:""}
       }`});
     const entries=new Map();
     for(const item of manifest.buildings){

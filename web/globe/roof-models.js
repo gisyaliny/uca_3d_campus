@@ -1,5 +1,25 @@
 "use strict";
 
+// Shingle courses for pitched roof faces, shared by the building shells (below)
+// and the streamed Blender models (immersive/building-stream.js). The roof
+// photograph supplies colour; this multiplies in a CC0 luminance pattern
+// (campus-data/roof-detail.json) aligned to the face's eave, and fades it out
+// before a course is smaller than a screen pixel.
+//   p: plan metres (east, north); n: unit normal (east, north, up).
+// Derivatives are taken before any branch: they are undefined in divergent flow.
+const CampusRoofDetailGLSL = `
+float campusRoofDetail(sampler2D detail, vec2 tileM, vec2 p, vec3 n) {
+  float s = length(n.xy);
+  vec2 down = s > 1e-4 ? n.xy / s : vec2(0., 1.);
+  vec2 q = vec2(dot(p, vec2(-down.y, down.x)), -dot(p, down) / max(n.z, .35));
+  vec2 gx = dFdx(q), gy = dFdy(q);
+  float pixel = max(length(gx), length(gy));
+  float pitched = smoothstep(.15, .22, s) * step(.35, n.z);
+  float close = (1. - smoothstep(.08, .35, pixel)) * pitched;   // mipmaps handle aliasing
+  float d = textureGrad(detail, q / tileM, gx / tileM, gy / tileM).r;
+  return 1. + (d - .5) * 1.8 * close;
+}`;
+
 // A geometry instance belongs to one inventory feature. Instances with the
 // same material share a Cesium primitive and retain their own picking IDs.
 async function loadPhotoRoofs(C, viewer, geoidSeparation, footprints, options={}) {
@@ -27,8 +47,10 @@ async function loadPhotoRoofs(C, viewer, geoidSeparation, footprints, options={}
   const roofPhotos = json(campusRoot+"roof-photo.json")
     .then(spec => ({spec}))
     .catch(err => { console.warn("Roof photographs unavailable", err); return null; });
-  const [campus, styles, facadeImages, photos] = await Promise.all([
-    json(campusRoot+"architectural-roofs.json"), styleList, styleList.then(readFacades), roofPhotos
+  const roofDetail = json(campusRoot+"roof-detail.json")
+    .catch(err => { console.warn("Roof shingle detail unavailable", err); return null; });
+  const [campus, styles, facadeImages, photos, detailSpec] = await Promise.all([
+    json(campusRoot+"architectural-roofs.json"), styleList, styleList.then(readFacades), roofPhotos, roofDetail
   ]);
   function imageTexture(image, repeat) {
     // Pre-filter brick, glazing and rooftop detail as the camera pulls back.
@@ -53,6 +75,32 @@ async function loadPhotoRoofs(C, viewer, geoidSeparation, footprints, options={}
     material.uniforms.image = texture;
     return material;
   }
+  // Roof photograph x shingle courses. Plan metres come from the atlas UV: the
+  // atlas is north-up at a fixed resolution (roofs.json source_pixel_m).
+  function roofMaterial(image, spec, detail) {
+    const flat = document.createElement("canvas");
+    flat.width = flat.height = 1;
+    const paint = flat.getContext("2d");
+    paint.fillStyle = "#808080"; paint.fillRect(0,0,1,1);     // 0.5: no detail until loaded
+    const metres = spec.metres_per_uv;
+    const material = new C.Material({fabric:{type:"UcaPhotoRoof",
+      uniforms:{image:C.Material.DefaultImageId,detail:C.Material.DefaultImageId,
+        tileM:new C.Cartesian2(...(detail?.tile_m || [1,1])),metres:new C.Cartesian2(...metres)},
+      source:CampusRoofDetailGLSL+`
+czm_material czm_getMaterial(czm_materialInput materialInput) {
+  czm_material material = czm_getDefaultMaterial(materialInput);
+  vec3 photo = texture(image, materialInput.st).rgb * 0.82;
+  vec3 world = (czm_inverseView * vec4(-materialInput.positionToEyeEC, 1.)).xyz;
+  vec3 up = normalize(world), east = normalize(vec3(-up.y, up.x, 0.)), north = cross(up, east);
+  vec3 nw = czm_inverseViewRotation * materialInput.normalEC;
+  vec3 n = vec3(dot(nw, east), dot(nw, north), dot(nw, up));
+  material.diffuse = photo * campusRoofDetail(detail, tileM, materialInput.st * metres, n);
+  return material;
+}`},translucent:false});
+    material.uniforms.image = imageTexture(image,false);
+    material.uniforms.detail = imageTexture(flat,true);
+    return material;
+  }
   const colorMaterial = color => C.Material.fromType("Color",{color:C.Color.fromCssColorString(color)});
   const neutralWall = colorMaterial("#c0b9a8");
   const materials = new Map([["neutral-wall",neutralWall]]);
@@ -66,8 +114,15 @@ async function loadPhotoRoofs(C, viewer, geoidSeparation, footprints, options={}
     tone.width = tone.height = 1;
     const paint = tone.getContext("2d");
     paint.fillStyle = "#8e877c"; paint.fillRect(0,0,1,1);
-    const material = imageMaterial(tone,false,.82);
+    const material = viewer.scene.context.webgl2 ? roofMaterial(tone, photos.spec, detailSpec) : imageMaterial(tone,false,.82);
     materials.set("roof-photo",material);
+    if (detailSpec && material.uniforms.detail) readImage(campusRoot+detailSpec.image).then(image => {
+      if (viewer.isDestroyed()) return;
+      const placeholder = material.uniforms.detail;
+      material.uniforms.detail = imageTexture(image,true);
+      placeholder.destroy();
+      viewer.scene.requestRender();
+    }).catch(err => console.warn("Roof shingle detail unavailable", err));
     readImage(campusRoot+photos.spec.atlas).then(image => {
       if (viewer.isDestroyed()) return;
       const placeholder = material.uniforms.image;
