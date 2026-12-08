@@ -102,7 +102,7 @@ async function realityView(){
     }
     return null;
   }
-  let recordTrigger;
+  let recordTrigger,photoRecord;
   function links(r){
     const params=new URLSearchParams();
     if(r?.id)params.set("building",r.id);
@@ -132,7 +132,7 @@ async function realityView(){
   }
   function card(r,trigger){
     if(trigger)recordTrigger=trigger;
-    selected=r;byId("record").hidden=!r;models?.setSelected(r?.id);
+    selected=r;byId("record").inert=!r;byId("record").hidden=!r;models?.setSelected(r?.id);
     byId("inspect-place").setAttribute("aria-expanded",String(Boolean(r && r===place)));
     const linked=r||place;links(linked);buildingStream?.setFocus(linked?.id);
     if(!r)return;
@@ -140,7 +140,7 @@ async function realityView(){
     byId("record-type").textContent=r.site?"Outdoor landmark":"Building record";
     byId("dismiss").setAttribute("aria-label",r.site?"Close landmark details":"Close building details");
     byId("name").textContent=p.name;byId("use").textContent=[p.function,p.use].filter(Boolean).join(" · ");
-    BuildingPhotos.render(byId("photos"),p,"../");
+    if(photoRecord!==r){BuildingPhotos.render(byId("photos"),p,"../");photoRecord=r;}
     byId("facts").replaceChildren();
     const facts=r.site?[["Setting",r.description],["Walk viewpoint",r.approach]]:[["Campus ID",r.id],["Estimated height",p.height_m==null?"Unmeasured":p.height_m+" m"],
       ["Footprint",Math.round(p.footprint_area_m2).toLocaleString()+" m²"],["Geometry",model?.geometryLabel],
@@ -545,7 +545,7 @@ async function realityView(){
   }
   canvas.onpointercancel=canvas.onlostpointercapture=finishLook;
   const groundReady=CampusGrounds.attach(C,viewer,detail).then(()=>{apply();});
-  const buildingsReady=loadPhotoRoofs(C,viewer,geoidSeparation,features,{shadows:C.ShadowMode.DISABLED,skyFill:true,streamDetails:true}).then(result=>{
+  const buildingsReady=loadPhotoRoofs(C,viewer,geoidSeparation,features,{shadows:C.ShadowMode.DISABLED,skyFill:true,streamDetails:true,sampleGround:detail.sample}).then(result=>{
     models=result;if(selected)card(selected);scene.requestRender();
     window.CampusBuildingStream.attach(C,viewer,result,geoidSeparation).then(manager=>{
       buildingStream=manager;buildingStream.setFocus((selected||place)?.id);if(selected)card(selected);

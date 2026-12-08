@@ -77,6 +77,7 @@ async function loadPhotoRoofs(C, viewer, geoidSeparation, footprints, options={}
   materials.set("library-pediment",materials.get("library-masonry"));
   materials.set("library-stone",colorMaterial("#d8cfb9"));
   materials.set("library-glass",colorMaterial("#344851"));
+  materials.set("foundation",colorMaterial("#877c70"));
   for (const [id, building] of Object.entries(campus.buildings)) {
     const feature = props.get(id);
     if (!feature) throw Error("Unmatched model "+id);
@@ -114,10 +115,24 @@ async function loadPhotoRoofs(C, viewer, geoidSeparation, footprints, options={}
         else outlines.push([start,end]);
       }
     }
+    const foundationPoints=[], foundationIndices=[];
     for (let i=0;i<building.wallTriangles.length;i+=2) {
       const [a0,b0,b1]=building.wallTriangles[i],a1=building.wallTriangles[i+1][2];
       wall(vertices[a1],vertices[b1],vertices[a0][2],vertices[b0][2]);
+      // Only extend walls that start at the floor datum. Elevated roof risers
+      // and the library's separately modeled recessed entry stay open.
+      const a=vertices[a0],b=vertices[b0];
+      if(!options.sampleGround || library || a[2]!==0 || b[2]!==0)continue;
+      const dx=b[0]-a[0],dy=b[1]-a[1];
+      const steps=Math.max(1,Math.ceil(Math.hypot(dx*eastPerDegree,dy*northPerDegree)/4));
+      let low=Infinity;
+      for(let j=0;j<=steps;j++)low=Math.min(low,options.sampleGround(a[0]+dx*j/steps,a[1]+dy*j/steps));
+      if(low>building.ground_m+.15)continue;
+      const bottom=Math.min(-.02,low-building.ground_m-.25),n=foundationPoints.length;
+      foundationPoints.push(xyz(a,bottom),xyz(b,bottom),xyz(b,0),xyz(a,0));
+      foundationIndices.push(n,n+1,n+2,n,n+2,n+3);
     }
+    addSurface("foundation",id,foundationPoints,new Float32Array(foundationPoints.length*2),foundationIndices);
     if(library && libraryOutline){
       // The survey tier shell has missing perimeter segments. Close the entire
       // footprint even while the detailed Blender asset is loading.
@@ -163,7 +178,7 @@ async function loadPhotoRoofs(C, viewer, geoidSeparation, footprints, options={}
     // Cesium's compressed ST encoding assumes [0,1]; facade coordinates
     // contain multiple storeys and bays. Preserve those repeats exactly.
     const primitive=surfaces.add(new C.Primitive({geometryInstances:instances,shadows:options.shadows ?? C.ShadowMode.DISABLED,appearance,asynchronous:false,compressVertices:!isWall}));
-    if(options.streamDetails)for(const {id} of instances){
+    if(options.streamDetails && key!=="foundation")for(const {id} of instances){
       if(!batchesById.has(id))batchesById.set(id,[]);
       batchesById.get(id).push(primitive);
     }
