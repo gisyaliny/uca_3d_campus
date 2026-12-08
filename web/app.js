@@ -474,10 +474,8 @@
     if(e.key==='/' && !document.querySelector('dialog[open]') && !['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)) {e.preventDefault();$('search').focus();}
   });
   $('theme').onchange=()=>{state.theme=$('theme').value;scene.materialView=state.theme==='materials';renderLegend();scene.drawSoon();};
-  $('basemap').onchange=()=>{
-    useBasemap($('basemap').value);
-    if(scene.basemap==='guide'){scene.rotate(-scene.camera.angle);scene.setTilt(0);}
-  };
+  // Switching basemaps only redraws content; the camera stays where the user put it.
+  $('basemap').onchange=()=>useBasemap($('basemap').value);
   $('zoom-in').onclick=()=>scene.zoom(1.32);$('zoom-out').onclick=()=>scene.zoom(1/1.32);
   $('north').onclick=()=>scene.rotate(-scene.camera.angle);$('orbit').onclick=()=>scene.rotate(Math.PI/8);
   $('tilt').onclick=()=>scene.stepTilt();$('home').onclick=$('zoom-reset').onclick=()=>scene.home();
