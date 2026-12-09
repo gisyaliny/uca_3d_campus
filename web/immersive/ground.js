@@ -42,9 +42,18 @@ const CampusGrounds=(()=>{
     const geometry=new C.Geometry({attributes:{position:new C.GeometryAttribute({componentDatatype:C.ComponentDatatype.DOUBLE,
       componentsPerAttribute:3,values:vertices})},indices:C.IndexDatatype.createTypedArray(width*height,indices),
       primitiveType:C.PrimitiveType.TRIANGLES,boundingSphere:C.BoundingSphere.fromVertices(vertices)});
-    return scene.primitives.add(new C.Primitive({geometryInstances:new C.GeometryInstance({geometry,
-      attributes:{color:C.ColorGeometryInstanceAttribute.fromColor(C.Color.fromCssColorString("#7f8d61"))}}),
+    // Unlit: its colour follows the day/night scene directly.
+    const tone=night=>C.Color.fromCssColorString(night?"#1d2420":"#7f8d61");
+    const id="campus-base-land-"+fringe;
+    const land=scene.primitives.add(new C.Primitive({geometryInstances:new C.GeometryInstance({geometry,id,
+      attributes:{color:C.ColorGeometryInstanceAttribute.fromColor(tone(CampusEvening.night))}}),
       appearance:new C.PerInstanceColorAppearance({flat:true,translucent:false}),allowPicking:false,asynchronous:false}));
+    const off=CampusEvening.onChange(night=>{
+      if(land.isDestroyed()){off?.();return;}
+      try{land.getGeometryInstanceAttributes(id).color=C.ColorGeometryInstanceAttribute.toValue(tone(night));}
+      catch{}   // not yet drawn once: it was created with the current scene's colour
+    });
+    return land;
   }
   async function attach(C,viewer,detail){
     const scene=viewer.scene,man=detail.manifest,[lon,lat]=man.origin;
@@ -52,7 +61,7 @@ const CampusGrounds=(()=>{
     let starter=baseLand(C,scene,detail,false);
     const origin=C.Cartesian3.fromDegrees(lon,lat,man.groundNAVD88+geoidSeparation);
     const matrix=C.Transforms.eastNorthUpToFixedFrame(origin);
-    const finish=CampusSurfaceFinish(C);
+    const finish=CampusSurfaceFinish(C),lampGlow=CampusLampGlow(C);
     const assets=man.meshes.filter(m=>!man.canopy||m.role!=="groves");
     let canopy,shrubs;
     if(man.shrubs)CampusShrubs.attach(C,scene,matrix,root,man.shrubs).then(value=>{shrubs=value;}).catch(err=>console.warn("Shrub foliage unavailable",err));
@@ -70,7 +79,7 @@ const CampusGrounds=(()=>{
         source={gltf:new Uint8Array(await response.arrayBuffer()),basePath:url};
       }
       const model=await C.Model.fromGltfAsync({...CampusEvening.modelOptions,...source,id:"campus-ground/"+m.href,modelMatrix:matrix,allowPicking:false,shadows:C.ShadowMode.DISABLED,
-        customShader:["terrain","surfaces","facilities"].includes(m.role)?finish:undefined,
+        customShader:["terrain","surfaces","facilities"].includes(m.role)?finish:m.href==="street-lamps.glb"?lampGlow:undefined,
         upAxis:C.Axis.Y,forwardAxis:C.Axis.X,enableVerticalExaggeration:false,incrementallyLoadTextures:false});
       if(disposed||(local&&!wanted.has(m))){model.destroy();return;}
       resident.set(m,model);scene.primitives.add(model);

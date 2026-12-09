@@ -34,6 +34,7 @@ window.PlazaGaussianRenderer=(()=>{
       czm_vertexLogDepth();
     }`;
   const fragment=`
+    uniform vec3 u_sceneLight;   // CampusEvening: splat colours are unlit
     in vec2 kernel;
     in vec4 tint;
     void main(){
@@ -43,9 +44,9 @@ window.PlazaGaussianRenderer=(()=>{
         // Compact the soft Gaussian tails at each leaf margin and catch a brief midrib glint.
         alpha=tint.a*smoothstep(.22,.65,exp(-.5*r2));if(alpha<.006)discard;
         float rib=exp(-kernel.y*kernel.y*58.)*exp(-kernel.x*kernel.x*.85);
-        out_FragColor=vec4(tint.rgb*(.96+.16*rib),alpha);
+        out_FragColor=vec4(tint.rgb*u_sceneLight*(.96+.16*rib),alpha);
       #else
-        out_FragColor=vec4(tint.rgb,alpha);
+        out_FragColor=vec4(tint.rgb*u_sceneLight,alpha);
       #endif
       czm_writeLogDepth();
     }`;
@@ -118,10 +119,11 @@ window.PlazaGaussianRenderer=(()=>{
       program=C.ShaderProgram.fromCache({context,vertexShaderSource:vertex,fragmentShaderSource:fs,attributeLocations:{corner:0,atom:1}});
       void program.vertexAttributes;
       const bounds=new C.BoundingSphere(C.Matrix4.getTranslation(matrix,new C.Cartesian3()),cloud.reach+2);
+      const unlit=new C.Cartesian3(1,1,1);   // pages without CampusEvening
       command=new C.DrawCommand({modelMatrix:matrix,boundingVolume:bounds,vertexArray:vao,shaderProgram:program,
         primitiveType:C.PrimitiveType.TRIANGLE_STRIP,count:4,instanceCount:n,pass:C.Pass.TRANSLUCENT,
         renderState:C.RenderState.fromCache({depthTest:{enabled:true},depthMask:false,blending:C.BlendingState.ALPHA_BLEND}),
-        uniformMap:{cloud:()=>texture},castShadows:false,receiveShadows:false});
+        uniformMap:{cloud:()=>texture,u_sceneLight:()=>(typeof CampusEvening!=="undefined"&&CampusEvening.splatLight)||unlit},castShadows:false,receiveShadows:false});
     }catch(e){clean();throw e;}
     const gpuBytes=cloud.pixels.byteLength+packed.byteLength+32;
     cloud.pixels=null;

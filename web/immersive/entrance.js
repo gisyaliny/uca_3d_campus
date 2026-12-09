@@ -13,10 +13,11 @@
     function readModel(){
       // North-facing materials receive diffuse sky illumination in the Blender render.
       // Supply that component locally in this scene, which intentionally has no skybox.
-      if(!facadeFill)facadeFill=new C.CustomShader({fragmentShaderText:`
+      if(!facadeFill){facadeFill=new C.CustomShader({uniforms:{u_night:{type:C.UniformType.FLOAT,value:0}},fragmentShaderText:`
         void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material) {
-          material.emissive += material.diffuse * vec3(0.20, 0.23, 0.27);
+          material.emissive += material.diffuse * vec3(0.20, 0.23, 0.27) * (1. - .85 * u_night);
         }`});
+        CampusEvening.onChange(night=>{if(!facadeFill.isDestroyed())facadeFill.setUniform("u_night",night?1:0);});}
       return C.Model.fromGltfAsync({...CampusEvening.modelOptions,
         url:new URL("student-center-front.glb",base).href,id,allowPicking:true,customShader:facadeFill,
         modelMatrix:placement,upAxis:C.Axis.Y,forwardAxis:C.Axis.X,shadows:C.ShadowMode.DISABLED,
@@ -95,7 +96,7 @@
     const turn = C.Matrix3.fromRotationZ(-Math.atan2(sx,sy));
     const placement = C.Matrix4.multiplyByMatrix3(frame,turn,new C.Matrix4());
     const model = await C.Model.fromGltfAsync({...CampusEvening.modelOptions,
-      url:new URL("old-main-portico.glb",base).href,
+      url:new URL("old-main-portico.glb",base).href,customShader:CampusEvening.emissionShader(C),
       id:spec.id, modelMatrix:placement, upAxis:C.Axis.Y, forwardAxis:C.Axis.X,
       shadows:C.ShadowMode.DISABLED, enableVerticalExaggeration:false
     });

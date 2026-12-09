@@ -16,12 +16,19 @@
     // The catalog exports each building in local metres, with Y=0 at its base:
     // glTF y-up, so (x, -z) is (east, north). Roof planes carry the emissive
     // marker (0, 0, 1/256) from scripts/meshopt/roof_photo.mjs.
+    // Night: the baked street-lamp light (grounds/surface-lamps.jpg) on the lower
+    // storey, looked up in campus east/north metres around the grounds origin.
+    const night=typeof campusSingleChannel==="function";
+    const campusFrame=C.Matrix4.inverseTransformation(C.Transforms.eastNorthUpToFixedFrame(
+      C.Cartesian3.fromDegrees(-92.457631,35.0779143)),new C.Matrix4());
+    const nightUniforms=night?{u_lampLight:campusSingleChannel(C,"surface-lamps.jpg","u_lampLight",()=>footing),
+      u_night:{type:C.UniformType.FLOAT,value:0},u_campusFromWorld:{type:C.UniformType.MAT4,value:campusFrame}}:{};
     const footing=new C.CustomShader({
-      uniforms:detailGLSL?{u_roofDetail:{type:C.UniformType.SAMPLER_2D,value:new C.TextureUniform({
+      uniforms:detailGLSL?{...nightUniforms,u_roofDetail:{type:C.UniformType.SAMPLER_2D,value:new C.TextureUniform({
           url:new URL("../../campus-data/"+roofDetail.image,root).href,repeat:true,
           minificationFilter:C.TextureMinificationFilter.LINEAR_MIPMAP_LINEAR,
           magnificationFilter:C.TextureMagnificationFilter.LINEAR,maximumAnisotropy:4})},
-        u_roofTile:{type:C.UniformType.VEC2,value:new C.Cartesian2(...roofDetail.tile_m)}}:{},
+        u_roofTile:{type:C.UniformType.VEC2,value:new C.Cartesian2(...roofDetail.tile_m)}}:nightUniforms,
       // normalMC exists only in the vertex stage.
       varyings:detailGLSL?{v_normalMC:C.VaryingType.VEC3}:{},
       vertexShaderText:detailGLSL?`
@@ -40,8 +47,13 @@
           material.emissive=vec3(0.);
           // 1 x 1 placeholder while the pattern decodes
           if(textureSize(u_roofDetail,0).x>1)material.diffuse*=detail;
-        }`:""}
+        }`:""}${night?`
+        vec2 campus=(u_campusFromWorld*vec4(fsInput.attributes.positionWC,1.)).xy;
+        float lamp=texture(u_lampLight,(campus+vec2(720.,1450.))/vec2(1536.,2304.)).r;
+        material.emissive+=u_night*lamp*lamp*(1.-smoothstep(1.,9.,p.y))*vec3(1.,.72,.42)*material.diffuse;`:""}
       }`});
+    if(night && typeof CampusEvening!=="undefined")
+      CampusEvening.onChange(on=>{if(!footing.isDestroyed())footing.setUniform("u_night",on?1:0);});
     const entries=new Map();
     for(const item of manifest.buildings){
       const shell=shells.get(item.id);

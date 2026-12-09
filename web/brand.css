@@ -56,8 +56,8 @@ header.campus-mast{
 .campus-mast .campus-actions{display:flex;align-items:center;gap:8px;flex:none}
 .campus-mast .campus-actions button{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:7px;font:700 15px/1 var(--campus-sans);cursor:pointer}
 .campus-mast .mast-guide{background:#fff;color:var(--uca-purple)}
-.campus-mast .mast-about,.campus-mast .mast-about:focus{border:1px solid #ffffff80;background:transparent;color:#fff}
-.campus-mast .mast-about:hover{background:#ffffff1f}
+.campus-mast .mast-about,.campus-mast .mast-about:focus,.campus-mast .mast-scene{border:1px solid #ffffff80;background:transparent;color:#fff}
+.campus-mast .mast-about:hover,.campus-mast .mast-scene:hover{background:#ffffff1f}
 .campus-mast .mast-guide.is-pointed{box-shadow:0 0 0 4px #c9aef0,0 0 0 9px #c9aef055}
 @media(max-width:720px){
   .campus-mast .campus-actions{position:absolute;top:4px;right:8px;gap:2px}

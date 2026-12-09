@@ -27,6 +27,16 @@ async function realityView(){
   const queryParams=new URLSearchParams(location.search), hashParams=new URLSearchParams(location.hash.slice(1));
   const param=key=>hashParams.get(key)??queryParams.get(key);
   const returnMap=param("returnMap"), initialView=param("view");
+  // Day or night scene; night (street lamps on) unless ?scene=day.
+  const sceneButton=byId("light-scene");
+  function lightScene(night){
+    CampusEvening.set(night);
+    sceneButton.setAttribute("aria-pressed",String(night));
+    sceneButton.querySelector("span").textContent=night?"Night":"Day";
+    sceneButton.title=night?"Switch to the day scene":"Switch to the night scene";
+  }
+  lightScene(param("scene")!=="day");
+  sceneButton.onclick=()=>lightScene(!CampusEvening.night);
   if(["gaussian","mesh"].includes(param("trees")))document.body.dataset.treeChoice=param("trees");
   let mode=param("mode")==="orbit"?"orbit":"walk", orbitPlace, walkBookmark,overviewName="Full campus";
   const atlasPage=window.CAMPUS_FILE_ROOT?new URL("UCA-Campus-Atlas.html",location.href).href:"../";
@@ -458,11 +468,11 @@ async function realityView(){
     }
     activeResolution(elapsed);
     const on=(...codes)=>codes.some(key=>keys.has(key))?1:0;
-    yaw+=(on("ArrowRight")-on("ArrowLeft"))*dt*1.7;
-    const forward=on("KeyW","ArrowUp")-on("KeyS","ArrowDown"),side=on("KeyD")-on("KeyA");
-    const len=Math.hypot(forward,side)||1,speed=shiftHeld()?runningSpeed:walkingSpeed;
-    const dx=(forward*Math.sin(yaw)+side*Math.cos(yaw))*dt*speed/len/eastMetres;
-    const dy=(forward*Math.cos(yaw)-side*Math.sin(yaw))*dt*speed/len/northMetres;
+    // W/S walk forward and back along the view; A/D (and the arrows) turn, as a person does.
+    yaw+=(on("KeyD","ArrowRight")-on("KeyA","ArrowLeft"))*dt*1.7;
+    const forward=on("KeyW","ArrowUp")-on("KeyS","ArrowDown"),speed=shiftHeld()?runningSpeed:walkingSpeed;
+    const dx=forward*Math.sin(yaw)*dt*speed/eastMetres;
+    const dy=forward*Math.cos(yaw)*dt*speed/northMetres;
     const count=Math.max(1,Math.ceil(dt*speed/.22));
     const previousLon=lon, previousLat=lat;
     for(let i=0;i<count;i++){
