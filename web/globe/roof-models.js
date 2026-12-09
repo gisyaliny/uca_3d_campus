@@ -66,6 +66,16 @@ async function loadPhotoRoofs(C, viewer, geoidSeparation, footprints, options={}
     texture.generateMipmap();
     return texture;
   }
+  async function compressedTexture(path) {
+    // loadKTX2 transcodes to whichever block format this GPU reports and returns
+    // one buffer per stored mip level (a single buffer when there is only one).
+    const [base, ...mips] = [].concat(await C.loadKTX2(path));
+    return new C.Texture({context:viewer.scene.context,pixelFormat:base.internalFormat,
+      width:base.width,height:base.height,source:{arrayBufferView:base.bufferView,mipLevels:mips.map(level => level.bufferView)},
+      sampler:new C.Sampler({wrapS:C.TextureWrap.CLAMP_TO_EDGE,wrapT:C.TextureWrap.CLAMP_TO_EDGE,
+        minificationFilter:mips.length ? C.TextureMinificationFilter.LINEAR_MIPMAP_LINEAR : C.TextureMinificationFilter.LINEAR,
+        maximumAnisotropy:Math.min(4,C.ContextLimits?.maximumTextureFilterAnisotropy || 1)})});
+  }
   function imageMaterial(image, repeat=false, gain=1) {
     if (!viewer.scene.context.webgl2) return C.Material.fromType("Image",{image});
     const texture = imageTexture(image, repeat);
@@ -138,10 +148,21 @@ czm_material czm_getMaterial(czm_materialInput materialInput) {
       placeholder.destroy();
       viewer.scene.requestRender();
     }).catch(err => console.warn("Pitched roof colours unavailable", err));
-    readImage(campusRoot+photos.spec.atlas).then(image => {
+    // The KTX2 atlas stays block-compressed on the GPU (about 1/8 of the
+    // decoded JPEG); fall back to the JPEG wherever Basis cannot transcode.
+    // Offline single-file builds (file://) cannot start Cesium's transcoder
+    // worker: its importScripts of a blob:null URL fails and the task never settles.
+    const context = viewer.scene.context;
+    const atlas = photos.spec.atlas_ktx2 && location.protocol !== "file:" && context.webgl2 && C.FeatureDetection.supportsWebAssembly() && context.supportsBasis
+      ? compressedTexture(campusRoot+photos.spec.atlas_ktx2).catch(err => {
+          console.warn("KTX2 roof atlas unavailable, using JPEG", err);
+          return readImage(campusRoot+photos.spec.atlas);
+        })
+      : readImage(campusRoot+photos.spec.atlas);
+    atlas.then(image => {
       if (viewer.isDestroyed()) return;
       const placeholder = material.uniforms.image;
-      material.uniforms.image = viewer.scene.context.webgl2 ? imageTexture(image,false) : image;
+      material.uniforms.image = image instanceof C.Texture ? image : context.webgl2 ? imageTexture(image,false) : image;
       if (placeholder?.destroy) placeholder.destroy();
       viewer.scene.requestRender();
     }).catch(err => console.warn("Roof photographs unavailable", err));
