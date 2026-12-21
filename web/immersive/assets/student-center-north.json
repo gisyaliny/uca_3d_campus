@@ -1,0 +1,537 @@
+{
+ "id": "UCA-ABCA284A",
+ "name": "Ronnie Williams Student Center",
+ "origin": [
+  -92.45756927161153,
+  35.077913160199245
+ ],
+ "groundNAVD88": 95.07,
+ "geoid": -27.96,
+ "along": [
+  -0.9997653151346152,
+  0.021663671290515704
+ ],
+ "scale": [
+  91101.09348309416,
+  110940.0
+ ],
+ "levels": {
+  "band": 4.66,
+  "frieze": 8.97,
+  "pavilion_eave": 10.12,
+  "pavilion_ridge": 12.79,
+  "glass_top": 8.21,
+  "glass_roof_edge": 8.93,
+  "transoms": [
+   0.43,
+   1.82,
+   3.09,
+   4.39,
+   5.69,
+   6.96
+  ],
+  "door_head": 2.43
+ },
+ "dimensions": {
+  "path": [
+   [
+    10.85,
+    22.0
+   ],
+   [
+    10.85,
+    25.3
+   ],
+   [
+    14.2,
+    25.3
+   ],
+   [
+    14.2,
+    26.8
+   ],
+   [
+    25.1,
+    26.8
+   ],
+   [
+    25.1,
+    25.25
+   ],
+   [
+    28.5,
+    25.25
+   ],
+   [
+    28.5,
+    19.0
+   ]
+  ],
+  "pavilion_center": 19.65,
+  "pavilion_half": 5.45,
+  "bays": 15,
+  "bay": 1.64,
+  "canopy": {
+   "d1": 26.6,
+   "top": 4.39,
+   "bottom": 3.04,
+   "pier": 0.8
+  }
+ },
+ "frontConstraints": [
+  {
+   "layer": "hard",
+   "check": "pavilion and step corners: left vs mirrored right footprint vertex (max <= 0.35 m, digitising tolerance)",
+   "pass": true,
+   "value": [
+    0.07,
+    0.16,
+    0.19,
+    0.31
+   ]
+  },
+  {
+   "layer": "regularity",
+   "check": "outer wing corners: left vs mirrored right (mirror-averaged, reported)",
+   "pass": true,
+   "value": [
+    0.63,
+    0.57
+   ]
+  },
+  {
+   "layer": "regularity",
+   "check": "arc ends: depth residual between halves (mirror-averaged, reported)",
+   "pass": true,
+   "value": [
+    21.8,
+    22.2
+   ]
+  },
+  {
+   "layer": "hard",
+   "check": "pavilion gable: ridge above eave, pitch 15-30 deg (LiDAR)",
+   "pass": true,
+   "value": {
+    "eave": 10.12,
+    "ridge": 12.79,
+    "pitch": 26.1
+   }
+  },
+  {
+   "layer": "survey",
+   "check": "curtain module: 15 equal bays on the arc, 1.2-1.8 m",
+   "pass": true,
+   "value": 1.64
+  },
+  {
+   "layer": "survey",
+   "check": "canopy centred on the middle bay (photo: between mullions 8 and 9 of 16)",
+   "pass": true,
+   "value": "x 745 px between 720 and 775"
+  },
+  {
+   "layer": "consensus",
+   "check": "pavilion band: 2008 vs 2016 photo within 0.5 m",
+   "pass": true,
+   "value": {
+    "2008": 4.56,
+    "2016": 4.76
+   }
+  },
+  {
+   "layer": "consensus",
+   "check": "canopy top: transom line inside the LiDAR range (+/-0.3 m), photos within 0.5 m",
+   "pass": true,
+   "value": {
+    "model": 4.39,
+    "lidar": [
+     4.15,
+     4.63
+    ],
+    "photo": {
+     "2008": 4.14,
+     "2016": 4.4
+    }
+   }
+  },
+  {
+   "layer": "structural",
+   "check": "doors under the canopy soffit",
+   "pass": true,
+   "value": [
+    2.43,
+    3.04
+   ]
+  },
+  {
+   "layer": "structural",
+   "check": "portal piers clear of the door bays",
+   "pass": true,
+   "value": {
+    "piers": [
+     -3.29,
+     3.29
+    ],
+    "door_centres": [
+     -1.65,
+     1.65
+    ]
+   }
+  },
+  {
+   "layer": "survey",
+   "check": "portal and lettering centred on the middle bay (2008 and 2016 photos)",
+   "pass": true,
+   "value": 0.0
+  },
+  {
+   "layer": "consensus",
+   "check": "glass top: 2008 vs 2016 photo within 0.2 m",
+   "pass": true,
+   "value": {
+    "2008": 8.17,
+    "2016": 8.25
+   }
+  },
+  {
+   "layer": "consensus",
+   "check": "transoms: 2008 vs 2016 photo within 0.25 m",
+   "pass": true,
+   "value": [
+    0.17,
+    0.1,
+    0.01,
+    0.05,
+    0.1
+   ]
+  },
+  {
+   "layer": "hard",
+   "check": "lamp clear of the portal and the lawn edge of the walk (>= 1 m from the skin)",
+   "pass": true,
+   "value": [
+    -17.08,
+    31.91
+   ]
+  },
+  {
+   "layer": "structural",
+   "check": "pavilion window pair inside the pavilion front (>= 1 m from the corners), arches under the frieze",
+   "pass": true,
+   "value": {
+    "w": 1.55,
+    "gap": 0.95,
+    "sill": 5.25,
+    "spring": 7.69,
+    "low_sill": 0.4,
+    "low_head": 3.53
+   }
+  },
+  {
+   "layer": "consensus",
+   "check": "lower window head: 2016 photo vs street view within 0.6 m",
+   "pass": true,
+   "value": {
+    "2016": 3.28,
+    "street": 3.78
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "west wing corners on the footprint (vertices 68-74, max <= 0.1 m)",
+   "pass": true,
+   "value": 0.029
+  },
+  {
+   "layer": "structural",
+   "check": "wing openings inside faces A / B / C, arches under the band, upper windows under the frieze",
+   "pass": true,
+   "value": {
+    "faces": {
+     "7": 5.65,
+     "9": 6.56,
+     "11": 10.87
+    },
+    "wing": {
+     "eave": 9.2,
+     "frieze": 7.52,
+     "c_eave": 9.8,
+     "c_frieze": 8.12,
+     "hip_ridge_end": 31.96
+    }
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "main roof slope behind the glass hall (LiDAR centre section), pitch 20-35 deg",
+   "pass": true,
+   "value": 28.2
+  },
+  {
+   "layer": "structural",
+   "check": "main roof eave above the glass-hall roof and behind the glass",
+   "pass": true,
+   "value": {
+    "d_eave": 14.5,
+    "z_eave": 9.2,
+    "d_ridge": 5.0,
+    "z_ridge": 14.3,
+    "half": 13.9
+   }
+  },
+  {
+   "layer": "structural",
+   "check": "glass roof edge under the pavilion frieze",
+   "pass": true,
+   "value": [
+    8.93,
+    8.97
+   ]
+  },
+  {
+   "layer": "structural",
+   "check": "pavilion band between grade and frieze",
+   "pass": true,
+   "value": 4.66
+  }
+ ],
+ "vertices": 57876,
+ "lamps": [
+  [
+   -17.08,
+   31.91
+  ]
+ ],
+ "blockers": [
+  [
+   10.55,
+   10.85,
+   22.0,
+   25.7
+  ],
+  [
+   10.55,
+   14.2,
+   25.3,
+   25.7
+  ],
+  [
+   13.9,
+   14.2,
+   25.3,
+   27.2
+  ],
+  [
+   13.9,
+   25.4,
+   26.8,
+   27.2
+  ],
+  [
+   25.1,
+   25.4,
+   25.25,
+   27.2
+  ],
+  [
+   25.1,
+   28.8,
+   25.25,
+   25.65
+  ],
+  [
+   28.5,
+   28.8,
+   19.0,
+   25.65
+  ],
+  [
+   28.5,
+   34.45,
+   19.0,
+   19.4
+  ],
+  [
+   34.15,
+   34.45,
+   14.03,
+   19.4
+  ],
+  [
+   34.15,
+   41.01,
+   14.03,
+   14.43
+  ],
+  [
+   40.71,
+   41.01,
+   -0.83,
+   14.43
+  ],
+  [
+   40.71,
+   51.88,
+   -0.83,
+   -0.42
+  ],
+  [
+   -10.85,
+   -10.55,
+   22.0,
+   25.7
+  ],
+  [
+   -14.2,
+   -10.55,
+   25.3,
+   25.7
+  ],
+  [
+   -14.2,
+   -13.9,
+   25.3,
+   27.2
+  ],
+  [
+   -25.4,
+   -13.9,
+   26.8,
+   27.2
+  ],
+  [
+   -25.4,
+   -25.1,
+   25.25,
+   27.2
+  ],
+  [
+   -28.8,
+   -25.1,
+   25.25,
+   25.65
+  ],
+  [
+   -28.8,
+   -28.5,
+   19.0,
+   25.65
+  ],
+  [
+   -10.71,
+   -10.27,
+   21.79,
+   23.83
+  ],
+  [
+   -10.27,
+   -8.9,
+   21.79,
+   22.99
+  ],
+  [
+   -8.9,
+   -7.33,
+   22.34,
+   23.5
+  ],
+  [
+   -7.33,
+   -5.73,
+   22.85,
+   23.91
+  ],
+  [
+   -5.73,
+   -4.11,
+   23.26,
+   24.23
+  ],
+  [
+   -4.11,
+   -2.47,
+   23.58,
+   24.44
+  ],
+  [
+   -2.47,
+   -0.83,
+   23.79,
+   24.54
+  ],
+  [
+   -0.83,
+   0.83,
+   23.89,
+   24.54
+  ],
+  [
+   0.83,
+   2.47,
+   23.79,
+   24.54
+  ],
+  [
+   2.47,
+   4.11,
+   23.58,
+   24.44
+  ],
+  [
+   4.11,
+   5.73,
+   23.26,
+   24.23
+  ],
+  [
+   5.73,
+   7.33,
+   22.85,
+   23.91
+  ],
+  [
+   7.33,
+   8.9,
+   22.34,
+   23.5
+  ],
+  [
+   8.9,
+   10.27,
+   21.79,
+   22.99
+  ],
+  [
+   10.27,
+   10.71,
+   21.79,
+   23.83
+  ],
+  [
+   -3.74,
+   -2.84,
+   23.9,
+   26.65
+  ],
+  [
+   2.84,
+   3.74,
+   23.9,
+   26.65
+  ],
+  [
+   -17.28,
+   -16.88,
+   31.71,
+   32.11
+  ]
+ ],
+ "interpretation": "Plan from the city footprint, mirrored about the axis of its paired pavilions, steps and arc ends; heights from USGS 3DEP LiDAR. Heights inside a wall (band, frieze, transoms, door head) are photo proportions scaled by the LiDAR height of that wall, uncertain by about 0.3 m; no camera was resected because the wall bases are hidden in both photographs. Curtain bays and canopy span are counted on the 2008 photograph. Curtain bays, the entrance portal (bays 6-10, brick piers, cast-stone fascia) and the UCA / BEARS letter panels are counted on the 2016 photograph, which agrees with the 2008 one on the bay rhythm; both centre the entrance on the middle bay. The courtyard lamp keeps the position of the earlier Blender-authored front. Window layout of both pavilion fronts (arched pair over a sash pair) and of the three north faces of the west wing is read from a 2026 Google Street View screenshot supplied by the user, used as a layout reference only; heights are proportions between LiDAR-scaled levels of the same wall (about +/-0.3 m), the lower pair also on the 2016 photograph. Two of the four arched windows on the far wing face are seen; the other two repeat their rhythm. The west-facing returns of the wing are not seen and are plain brick. The main roof slope behind the glass hall follows the LiDAR centre section. The massing block behind the front was lowered to the LiDAR glass-roof edge. Planting is not modelled.",
+ "credits": [
+  "Photographs: Arraz, 2008-10-02, Wikimedia Commons, CC BY 3.0; Ronny Willhite, 2016-08-21, Wikimedia Commons, CC BY-SA 4.0 (measurements only)",
+  "Brick texture: Poly Haven red_brick_03, CC0",
+  "Footprint: City of Conway GIS",
+  "Heights: USGS 3DEP LiDAR"
+ ]
+}

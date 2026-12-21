@@ -3,24 +3,36 @@
 // Resolve against this script. The immersive document reuses the campus globe's base URL.
 (() => {
   const base = new URL("assets/", document.currentScript.src);
+  // Surveyed fronts share one frame: ENU at spec.origin, turned so +s runs along spec.along,
+  // z up from spec.groundNAVD88; blockers are [sLo,sHi,dLo,dHi] boxes, columns [s,d,r] circles.
+  function surveyedPlacement(C, spec) {
+    const [lon,lat] = spec.origin, [sx,sy] = spec.along;
+    const frame = C.Transforms.eastNorthUpToFixedFrame(C.Cartesian3.fromDegrees(lon,lat,spec.groundNAVD88+spec.geoid));
+    return C.Matrix4.multiplyByMatrix3(frame,C.Matrix3.fromRotationZ(-Math.atan2(sx,sy)),new C.Matrix4());
+  }
+  function surveyedBlocks(spec) {
+    const [lon,lat] = spec.origin, [sx,sy] = spec.along;
+    return function blocks(x,y,buffer=.2) {
+      const east=(x-lon)*spec.scale[0], north=(y-lat)*spec.scale[1];
+      const s=east*sx+north*sy, d=east*sy-north*sx;
+      return (spec.blockers||[]).some(([lo,hi,a,b])=>lo-buffer<s && s<hi+buffer && a-buffer<d && d<b+buffer) ||
+        (spec.columns||[]).some(([a,b,r])=>Math.hypot(s-a,d-b)<r+buffer);
+    };
+  }
   window.createStudentCenterFront = function createStudentCenterFront(C, viewer, geoid, onChange) {
     const id="UCA-ABCA284A", origin=[-92.457631,35.0779143], mx=91150,my=110950;
     const ll=(e,n)=>[origin[0]+e/mx,origin[1]+n/my];
     const target=ll(6,23.6),scene=viewer.scene;
-    let model=null,facadeFill,near=false,far=false,blockedStart=null,retryAt=0,state="idle";
-    const center=C.Cartesian3.fromDegrees(...origin,93.7+geoid);
-    const placement=C.Transforms.eastNorthUpToFixedFrame(center);
-    function readModel(){
-      // North-facing materials receive diffuse sky illumination in the Blender render.
-      // Supply that component locally in this scene, which intentionally has no skybox.
-      if(!facadeFill){facadeFill=new C.CustomShader({uniforms:{u_night:{type:C.UniformType.FLOAT,value:0}},fragmentShaderText:`
-        void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material) {
-          material.emissive += material.diffuse * vec3(0.20, 0.23, 0.27) * (1. - .85 * u_night);
-        }`});
-        CampusEvening.onChange(night=>{if(!facadeFill.isDestroyed())facadeFill.setUniform("u_night",night?1:0);});}
+    let model=null,spec=null,blocksAt=null,near=false,far=false,blockedStart=null,retryAt=0,state="idle";
+    async function readModel(){
+      if(!spec){
+        const response=await fetch(new URL("student-center-north.json",base));
+        if(!response.ok)throw Error("Student Center front data unavailable");
+        spec=await response.json();blocksAt=surveyedBlocks(spec);
+      }
       return C.Model.fromGltfAsync({...CampusEvening.modelOptions,
-        url:new URL("student-center-front.glb",base).href,id,allowPicking:true,customShader:facadeFill,
-        modelMatrix:placement,upAxis:C.Axis.Y,forwardAxis:C.Axis.X,shadows:C.ShadowMode.DISABLED,
+        url:new URL("student-center-north.glb",base).href,id,allowPicking:true,customShader:CampusEvening.emissionShader(C),
+        modelMatrix:surveyedPlacement(C,spec),upAxis:C.Axis.Y,forwardAxis:C.Axis.X,shadows:C.ShadowMode.DISABLED,
         incrementallyLoadTextures:false,enableVerticalExaggeration:false
       });
     }
@@ -47,7 +59,7 @@
     const description={
       idle:"Campus facade template. Detailed north entrance available nearby.",
       loading:"Campus facade template. Loading the detailed north entrance.",
-      ready:"North entrance modeled in Blender from the Conway footprint, LiDAR roofline and Ronny Willhite’s 2016 photograph. Glazing, brickwork, doors, lettering and fixtures are interpreted. Other walls use campus templates.",
+      ready:"North front surveyed from the Conway footprint (mirrored pavilions), USGS LiDAR heights and two photographs (Arraz 2008, CC BY 3.0; Ronny Willhite 2016, CC BY-SA 4.0): pavilion gables, 15-bay curved curtain wall, entrance portal and letter panels. Mouldings and fixtures are interpreted; other walls use the campus template.",
       unavailable:"Campus facade template. The detailed north entrance could not be loaded."
     };
     const approach=[-17,55]; // Northwest walk visible on the 2023 orthophoto.
@@ -75,13 +87,8 @@
         if(!model && state!=="loading" && now>=retryAt)load();
       },
       blocks(lon,lat){
-        if(!near||state!=="ready")return false;
-        const e=(lon-origin[0])*mx,n=(lat-origin[1])*my;
-        if(e<3||e>24||n<23||n>32)return false;
-        // Projecting portal piers and courtyard lamp; the city shell blocks the building interior.
-        return Math.hypot(e-23.4,n-31.4)<.20 ||
-          (Math.abs(e-4.67)<.27 && n>24.22 && n<25.55) ||
-          (Math.abs(e-11.845-(n-23.36)*.27)<.27 && n>23.36 && n<24.62);
+        // Skins, portal piers and the courtyard lamp; the city shell blocks the building interior.
+        return near && state==="ready" && blocksAt(lon,lat);
       }
     };
   };
@@ -91,23 +98,14 @@
     const response = await fetch(new URL(name+".json",base));
     if (!response.ok) throw Error(name+" data unavailable");
     const spec = await response.json();
-    const [lon,lat] = spec.origin, [sx,sy] = spec.along;
-    const frame = C.Transforms.eastNorthUpToFixedFrame(C.Cartesian3.fromDegrees(lon,lat,spec.groundNAVD88+spec.geoid));
-    const placement = C.Matrix4.multiplyByMatrix3(frame,C.Matrix3.fromRotationZ(-Math.atan2(sx,sy)),new C.Matrix4());
     const model = await C.Model.fromGltfAsync({...CampusEvening.modelOptions,
       url:new URL(name+".glb",base).href,customShader:CampusEvening.emissionShader(C),
-      id:spec.id, modelMatrix:placement, upAxis:C.Axis.Y, forwardAxis:C.Axis.X,
+      id:spec.id, modelMatrix:surveyedPlacement(C,spec), upAxis:C.Axis.Y, forwardAxis:C.Axis.X,
       shadows:C.ShadowMode.DISABLED, enableVerticalExaggeration:false
     });
     viewer.scene.primitives.add(model);
     model.readyEvent.addEventListener(()=>viewer.scene.requestRender());
-    function blocks(x,y,buffer=.2) {
-      const east=(x-lon)*spec.scale[0], north=(y-lat)*spec.scale[1];
-      const s=east*sx+north*sy, d=east*sy-north*sx;
-      return (spec.blockers||[]).some(([lo,hi,a,b])=>lo-buffer<s && s<hi+buffer && a-buffer<d && d<b+buffer) ||
-        (spec.columns||[]).some(([a,b,r])=>Math.hypot(s-a,d-b)<r+buffer);
-    }
-    return {id:spec.id, model, blocks, credits:spec.credits,
+    return {id:spec.id, model, blocks:surveyedBlocks(spec), credits:spec.credits,
       setVisible(on) {model.show=Boolean(on);viewer.scene.requestRender();}};
   };
   window.addRealityEntrance = async function addRealityEntrance(C, viewer) {

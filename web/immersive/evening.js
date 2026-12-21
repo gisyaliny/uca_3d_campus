@@ -95,13 +95,16 @@ const CampusEvening=(()=>{
     }
     return result;
   }
-  // Baked emission (photographed facades) dims to moonlight at night.
+  // Baked emission (photographed facades) dims to moonlight at night; the lamp
+  // globes of the authored fronts (base colour GLOBE in scripts/old_main_front_3d.py)
+  // light up instead. Their light on the ground is baked (scripts/bake_lamp_light.py).
   let emission;
   function emissionShader(C){
     if(emission)return emission;
     emission=new C.CustomShader({uniforms:{u_night:{type:C.UniformType.FLOAT,value:0}},fragmentShaderText:`
       void fragmentMain(FragmentInput fsInput,inout czm_modelMaterial material){
-        material.emissive*=1.-.82*u_night;
+        if(distance(material.diffuse,vec3(.95,.91,.78))<.01)material.emissive=mix(material.emissive,vec3(1.,.80,.52)*2.4,u_night);
+        else material.emissive*=1.-.82*u_night;
       }`});
     onChange(night=>emission.setUniform("u_night",night?1:0));
     return emission;
