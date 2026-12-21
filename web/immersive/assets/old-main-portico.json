@@ -148,14 +148,14 @@
       -0.38
     ],
     [
-      -5.26,
-      -4.66,
+      -4.16,
+      -3.56,
       2.45,
       3.05
     ],
     [
-      2.47,
-      3.07,
+      3.56,
+      4.16,
       2.45,
       3.05
     ],
@@ -314,13 +314,22 @@
       ]
     },
     {
+      "layer": "regularity",
+      "check": "lamp pair mirrored; off-plane parallax residual reported, pedestal clear of columns",
+      "pass": true,
+      "value": {
+        "s": 3.86,
+        "residual": 2.19
+      }
+    },
+    {
       "layer": "survey",
       "check": "portico vs wing corona offset (reported, not forced)",
       "pass": true,
       "value": 0.48
     }
   ],
-  "interpretation": "Levels and positions of the front are pixel picks on a near-frontal 2008 photograph, scaled by LiDAR heights (old_main_front_3d.py); the portico block width follows LiDAR and the photograph rather than the city footprint. The footprint fixes the axis and the wing ends. Wing bays are mirrored with one pitch. Treads follow the LiDAR centreline; individual risers, mouldings and fixture details are approximate. Entrance lamps stand where the 2008 photograph shows them; the south handrail is assumed by symmetry.",
+  "interpretation": "Levels and positions of the front are pixel picks on a near-frontal 2008 photograph, scaled by LiDAR heights (old_main_front_3d.py); the portico block width follows LiDAR and the photograph rather than the city footprint. The footprint fixes the axis and the wing ends. Wing bays are mirrored with one pitch. Treads follow the LiDAR centreline; individual risers, mouldings and fixture details are approximate. Entrance lamps are mirrored about the door axis: their photographed offsets (-95/+53 px) share a common parallax shift because they stand in front of the portico plane, so only the mirrored mean is used; the south handrail is assumed by symmetry.",
   "credits": [
     {
       "title": "OldMain.jpg \u2022 rectified door, clerestory, parapet, masonry and limestone crops; obscured door trim mirrored",

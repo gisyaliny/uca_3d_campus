@@ -23,7 +23,7 @@ async function realityView(){
   viewer.resolutionScale=Math.min(1,1.5/(devicePixelRatio||1));
   scene.globe.show=false;
   CampusEvening.apply(C,viewer);
-  let entrance,models,place,selected,lon,lat,yaw,pitch=0,walkingMap,buildingStream;
+  let fronts=[],entrance,models,place,selected,lon,lat,yaw,pitch=0,walkingMap,buildingStream;
   const queryParams=new URLSearchParams(location.search), hashParams=new URLSearchParams(location.hash.slice(1));
   const param=key=>hashParams.get(key)??queryParams.get(key);
   const returnMap=param("returnMap"), initialView=param("view");
@@ -71,7 +71,7 @@ async function realityView(){
   function solid(x,y){
     const porch=libraryPorch(x,y);
     if(porch)return porch.blocked;
-    if(entrance?.blocks(x,y)||studentFront.blocks(x,y))return true;
+    if(entrance?.blocks(x,y)||studentFront.blocks(x,y)||fronts.some(f=>f.blocks(x,y)))return true;
     if(walkBarriers.some(b=>x>=b.w&&x<=b.e&&y>=b.s&&y<=b.n&&insideRing(x,y,b.ring)))return true;
     return records.some(r=>x>=r.w&&x<=r.e&&y>=r.s&&y<=r.n&&
       r.polys.some(poly=>insideRing(x,y,poly[0])&&!poly.slice(1).some(hole=>insideRing(x,y,hole))));
@@ -563,8 +563,9 @@ async function realityView(){
   });
   // Place the camera before proximity-based scenery makes its first visibility decision.
   const layers=await Promise.allSettled([groundReady,buildingsReady,
-    window.addRealityEntrance(C,viewer).then(result=>{entrance=result;apply();})]);
-  const failures=layers.map((item,i)=>item.status==="rejected"?["campus grounds","buildings","Old Main entrance"][i]:null).filter(Boolean);
+    window.addRealityEntrance(C,viewer).then(result=>{entrance=result;apply();}),
+    window.addSurveyedFront(C,viewer,"business-front").then(result=>{fronts.push(result);scene.requestRender();})]);
+  const failures=layers.map((item,i)=>item.status==="rejected"?["campus grounds","buildings","Old Main entrance","College of Business front"][i]:null).filter(Boolean);
   if(failures.length){layers.forEach(l=>{if(l.status==="rejected")console.error(l.reason);});notice.textContent="Unavailable: "+failures.join(", ");}
   else notice.textContent=directions();
   document.body.dataset.sceneReady=failures.length?"partial":"ready";scene.requestRender();

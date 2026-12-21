@@ -85,6 +85,31 @@
       }
     };
   };
+  // Surveyed 3D building fronts (assets/<name>.json + .glb, front frame s/d/z like Old Main).
+  // Collision: spec.blockers [sLo,sHi,dLo,dHi] boxes and spec.columns [s,d,r] circles.
+  window.addSurveyedFront = async function addSurveyedFront(C, viewer, name) {
+    const response = await fetch(new URL(name+".json",base));
+    if (!response.ok) throw Error(name+" data unavailable");
+    const spec = await response.json();
+    const [lon,lat] = spec.origin, [sx,sy] = spec.along;
+    const frame = C.Transforms.eastNorthUpToFixedFrame(C.Cartesian3.fromDegrees(lon,lat,spec.groundNAVD88+spec.geoid));
+    const placement = C.Matrix4.multiplyByMatrix3(frame,C.Matrix3.fromRotationZ(-Math.atan2(sx,sy)),new C.Matrix4());
+    const model = await C.Model.fromGltfAsync({...CampusEvening.modelOptions,
+      url:new URL(name+".glb",base).href,customShader:CampusEvening.emissionShader(C),
+      id:spec.id, modelMatrix:placement, upAxis:C.Axis.Y, forwardAxis:C.Axis.X,
+      shadows:C.ShadowMode.DISABLED, enableVerticalExaggeration:false
+    });
+    viewer.scene.primitives.add(model);
+    model.readyEvent.addEventListener(()=>viewer.scene.requestRender());
+    function blocks(x,y,buffer=.2) {
+      const east=(x-lon)*spec.scale[0], north=(y-lat)*spec.scale[1];
+      const s=east*sx+north*sy, d=east*sy-north*sx;
+      return (spec.blockers||[]).some(([lo,hi,a,b])=>lo-buffer<s && s<hi+buffer && a-buffer<d && d<b+buffer) ||
+        (spec.columns||[]).some(([a,b,r])=>Math.hypot(s-a,d-b)<r+buffer);
+    }
+    return {id:spec.id, model, blocks, credits:spec.credits,
+      setVisible(on) {model.show=Boolean(on);viewer.scene.requestRender();}};
+  };
   window.addRealityEntrance = async function addRealityEntrance(C, viewer) {
     const response = await fetch(new URL("old-main-portico.json",base));
     if (!response.ok) throw Error("Old Main entrance data unavailable");
