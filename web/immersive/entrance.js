@@ -116,6 +116,8 @@
     }
     function blocks(x,y,buffer=.2) {
       const [s,d]=local(x,y);
+      // 3D wing facades (up to 0.65 m in front of the city shell), lamp pedestals and rails.
+      if ((spec.blockers||[]).some(([lo,hi,start,end])=>lo-buffer<s && s<hi+buffer && start-buffer<d && d<end+buffer)) return true;
       if (Math.abs(s)>6.5 || d<-.5 || d>14) return false;
       return spec.roundColumns.some(([a,b,r]) => Math.hypot(s-a,d-b)<r+buffer) ||
         spec.piers.some(([lo,hi,start,end])=>lo-buffer<s && s<hi+buffer && start-buffer<d && d<end+buffer);

@@ -74,38 +74,38 @@
   "halfWidth": 5.4,
   "roundColumns": [
     [
-      -1.83,
+      -2.03,
       1.48,
       0.46
     ],
     [
-      1.83,
+      2.03,
       1.48,
       0.46
     ]
   ],
   "piers": [
     [
-      -3.68,
-      -2.76,
+      -4.09,
+      -3.0300000000000002,
       1.0,
       1.85
     ],
     [
-      2.76,
-      3.68,
+      3.0300000000000002,
+      4.09,
       1.0,
       1.85
     ],
     [
-      -4.74,
-      -3.5,
+      -5.56,
+      -4.01,
       0.04,
       1.55
     ],
     [
-      3.5,
-      4.74,
+      4.01,
+      5.56,
       0.04,
       1.55
     ],
@@ -122,7 +122,205 @@
       13.23
     ]
   ],
-  "interpretation": "Dimensions of the recess, pilasters, mouldings and individual treads are approximate. The footprint fixes the portal axis; LiDAR supports the terrace and parapet levels. The east wing pattern follows the National Register description.",
+  "blockers": [
+    [
+      -22.35,
+      -5.56,
+      -0.89,
+      -0.44
+    ],
+    [
+      -32.64,
+      -22.35,
+      -0.89,
+      -0.14
+    ],
+    [
+      5.56,
+      22.35,
+      -1.13,
+      -0.68
+    ],
+    [
+      22.35,
+      30.79,
+      -1.13,
+      -0.38
+    ],
+    [
+      -5.26,
+      -4.66,
+      2.45,
+      3.05
+    ],
+    [
+      2.47,
+      3.07,
+      2.45,
+      3.05
+    ],
+    [
+      -4.88,
+      -4.76,
+      8.63,
+      13.03
+    ],
+    [
+      4.76,
+      4.88,
+      8.63,
+      13.03
+    ],
+    [
+      13.64,
+      14.04,
+      1.02,
+      1.42
+    ]
+  ],
+  "levels": {
+    "L0 basement": 0.0,
+    "L1": 2.8,
+    "L2": 8.0,
+    "roof": 11.54,
+    "parapet top": 13.78
+  },
+  "frontConstraints": [
+    {
+      "layer": "consensus",
+      "check": "portico block width: photo vs LiDAR within 0.5 m (footprint 9.48 m rejected)",
+      "pass": true,
+      "value": {
+        "photo": 11.06,
+        "lidar": 11.18,
+        "used": 11.12
+      }
+    },
+    {
+      "layer": "survey",
+      "check": "water table (not an anchor) matches model within 0.15 m",
+      "pass": true,
+      "value": 2.7
+    },
+    {
+      "layer": "survey",
+      "check": "capital top vs column model (11.67 m) within 0.15 m",
+      "pass": true,
+      "value": 11.57
+    },
+    {
+      "layer": "survey",
+      "check": "window width vs arch picks within 0.15 m",
+      "pass": true,
+      "value": 2.72
+    },
+    {
+      "layer": "regularity",
+      "check": "p_block_edge mirror residual <= 0.3 m (averaged)",
+      "pass": true,
+      "value": 0.0
+    },
+    {
+      "layer": "regularity",
+      "check": "p_anta_outer mirror residual <= 0.3 m (averaged)",
+      "pass": true,
+      "value": 0.09
+    },
+    {
+      "layer": "regularity",
+      "check": "p_anta_inner mirror residual <= 0.3 m (averaged)",
+      "pass": true,
+      "value": 0.18
+    },
+    {
+      "layer": "regularity",
+      "check": "p_column_outer mirror residual <= 0.3 m (averaged)",
+      "pass": true,
+      "value": 0.09
+    },
+    {
+      "layer": "regularity",
+      "check": "p_column_inner mirror residual <= 0.3 m (averaged)",
+      "pass": true,
+      "value": 0.05
+    },
+    {
+      "layer": "regularity",
+      "check": "p_door_surround mirror residual <= 0.3 m (averaged)",
+      "pass": true,
+      "value": -0.12
+    },
+    {
+      "layer": "regularity",
+      "check": "first-bay gap south vs north (averaged; photo yawed)",
+      "pass": true,
+      "value": [
+        0.48,
+        1.44
+      ]
+    },
+    {
+      "layer": "regularity",
+      "check": "door photo straightened (deg)",
+      "pass": true,
+      "value": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "layer": "hard",
+      "check": "south wing ends at footprint",
+      "pass": true,
+      "value": -32.64
+    },
+    {
+      "layer": "structural",
+      "check": "south openings inside one storey",
+      "pass": true,
+      "value": 10
+    },
+    {
+      "layer": "hard",
+      "check": "north wing ends at footprint",
+      "pass": true,
+      "value": 30.79
+    },
+    {
+      "layer": "structural",
+      "check": "north openings inside one storey",
+      "pass": true,
+      "value": 10
+    },
+    {
+      "layer": "hard",
+      "check": "wall face offset from footprint <= 0.7 m",
+      "pass": true,
+      "value": 0.6499999999999999
+    },
+    {
+      "layer": "structural",
+      "check": "arch crown at least 0.1 m below L2",
+      "pass": true,
+      "value": 7.58
+    },
+    {
+      "layer": "structural",
+      "check": "storey heights 3.5-5.5 m",
+      "pass": true,
+      "value": [
+        5.2,
+        3.54
+      ]
+    },
+    {
+      "layer": "survey",
+      "check": "portico vs wing corona offset (reported, not forced)",
+      "pass": true,
+      "value": 0.48
+    }
+  ],
+  "interpretation": "Levels and positions of the front are pixel picks on a near-frontal 2008 photograph, scaled by LiDAR heights (old_main_front_3d.py); the portico block width follows LiDAR and the photograph rather than the city footprint. The footprint fixes the axis and the wing ends. Wing bays are mirrored with one pitch. Treads follow the LiDAR centreline; individual risers, mouldings and fixture details are approximate. Entrance lamps stand where the 2008 photograph shows them; the south handrail is assumed by symmetry.",
   "credits": [
     {
       "title": "OldMain.jpg \u2022 rectified door, clerestory, parapet, masonry and limestone crops; obscured door trim mirrored",
@@ -139,6 +337,13 @@
       "url": "https://commons.wikimedia.org/wiki/File:Oldmainuca.JPG",
       "license": "CC BY 3.0",
       "license_url": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    {
+      "title": "red_brick_03 \u2022 east wing brick, desaturated and tinted to the photographed brick",
+      "author": "Poly Haven",
+      "url": "https://polyhaven.com/a/red_brick_03",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
   ],
   "geometrySource": "https://www.arkansasheritage.com/docs/default-source/national-registry/FA1044-pdf#page=6"
