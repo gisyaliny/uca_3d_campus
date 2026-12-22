@@ -1,0 +1,285 @@
+{
+ "id": "UCA-CD84CE5E",
+ "name": "Irby Hall",
+ "origin": [
+  -92.45559953092284,
+  35.07984470325281
+ ],
+ "groundNAVD88": 94.0,
+ "geoid": -27.96,
+ "along": [
+  0.022312616518009455,
+  0.9997510425821622
+ ],
+ "scale": [
+  91098.93788330683,
+  110940.0
+ ],
+ "levels": {
+  "l1": [
+   1.11,
+   3.23
+  ],
+  "belt": [
+   4.97,
+   5.19
+  ],
+  "l2": [
+   5.31,
+   6.89
+  ],
+  "l3": [
+   8.68,
+   10.3
+  ],
+  "frieze": 10.46,
+  "key": 0.32,
+  "spring": 2.72
+ },
+ "lidar": {
+  "eave": 11.4,
+  "lower_slope_top": 14.0,
+  "ridge": 15.5,
+  "pediment_apex": 14.5,
+  "wing_eave": 11.6,
+  "d_lower_top": 5.0,
+  "d_ridge": -4.0,
+  "wing_ridge": 15.3,
+  "wing_ridge_s": 21.9,
+  "wing_ridge_d": 12.0
+ },
+ "dimensions": {
+  "path": [
+   [
+    -28.44,
+    19.99
+   ],
+   [
+    -15.05,
+    19.99
+   ],
+   [
+    -15.05,
+    6.97
+   ],
+   [
+    -4.66,
+    6.97
+   ],
+   [
+    -4.66,
+    8.38
+   ],
+   [
+    4.37,
+    8.38
+   ],
+   [
+    4.37,
+    7.37
+   ],
+   [
+    14.6,
+    7.37
+   ],
+   [
+    14.6,
+    20.12
+   ],
+   [
+    28.51,
+    20.12
+   ]
+  ],
+  "bays": {
+   "south half": 4,
+   "north half": 3,
+   "south inner": 3,
+   "north inner": 3,
+   "south end": 3,
+   "north end": 3
+  },
+  "pavilion": [
+   -4.66,
+   4.37
+  ]
+ },
+ "frontConstraints": [
+  {
+   "layer": "hard",
+   "check": "front corners on the footprint (max <= 0.05 m)",
+   "pass": true,
+   "value": 0.006
+  },
+  {
+   "layer": "hard",
+   "check": "range eave above the frieze, lower slope 35-60 deg, upper slope 5-20 deg (LiDAR)",
+   "pass": true,
+   "value": {
+    "lower": 43.7,
+    "upper": 9.5
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "pediment: apex (LiDAR) above the pavilion entablature, pitch 18-35 deg",
+   "pass": true,
+   "value": 27.4
+  },
+  {
+   "layer": "structural",
+   "check": "storeys in order: floor 1 < belt < floor 2 < floor 3 < frieze, keystones under the next sill",
+   "pass": true,
+   "value": {
+    "l1": [
+     1.11,
+     3.23
+    ],
+    "belt": [
+     4.97,
+     5.19
+    ],
+    "l2": [
+     5.31,
+     6.89
+    ],
+    "l3": [
+     8.68,
+     10.3
+    ],
+    "frieze": 10.46,
+    "key": 0.32,
+    "spring": 2.72
+   }
+  },
+  {
+   "layer": "structural",
+   "check": "every window inside its bay (>= 0.25 m of brick each side)",
+   "pass": true,
+   "value": {
+    "south half": 2.45,
+    "north half": 3.21,
+    "south inner": 4.34,
+    "north inner": 4.25,
+    "south end": 4.56,
+    "north end": 4.74
+   }
+  },
+  {
+   "layer": "structural",
+   "check": "arcade inside the pavilion (>= 0.8 m each side) and under the belt",
+   "pass": true,
+   "value": {
+    "arcade": 6.1000000000000005,
+    "pavilion": 9.63
+   }
+  },
+  {
+   "layer": "structural",
+   "check": "dormers on the lower slope, under the upper roof",
+   "pass": true,
+   "value": {
+    "w": 1.2,
+    "z0": 11.9,
+    "spring": 13.15
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "south wing hip: ridge inside the wing, side pitches 20-40 deg (LiDAR)",
+   "pass": true,
+   "value": {
+    "ridge_s": -21.9,
+    "pitches": [
+     27.9,
+     26.9
+    ]
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "north wing hip: ridge inside the wing, side pitches 20-40 deg (LiDAR)",
+   "pass": true,
+   "value": {
+    "ridge_s": 21.9,
+    "pitches": [
+     25.5,
+     27.7
+    ]
+   }
+  },
+  {
+   "layer": "survey",
+   "check": "bay counts: 4 south / 3 north of the pavilion (both photographs)",
+   "pass": true,
+   "value": {
+    "south": 4,
+    "north": 3
+   }
+  }
+ ],
+ "vertices": 35700,
+ "blockers": [
+  [
+   -28.44,
+   -14.75,
+   19.99,
+   20.39
+  ],
+  [
+   -15.05,
+   -14.75,
+   6.97,
+   20.39
+  ],
+  [
+   -15.05,
+   -4.66,
+   6.97,
+   7.37
+  ],
+  [
+   -4.96,
+   -4.66,
+   6.97,
+   8.78
+  ],
+  [
+   -4.96,
+   4.67,
+   8.38,
+   8.78
+  ],
+  [
+   4.37,
+   4.67,
+   7.37,
+   8.78
+  ],
+  [
+   4.37,
+   14.6,
+   7.37,
+   7.77
+  ],
+  [
+   14.3,
+   14.6,
+   7.37,
+   20.52
+  ],
+  [
+   14.3,
+   28.51,
+   20.12,
+   20.52
+  ]
+ ],
+ "interpretation": "Courtyard (east) walls of the H plan from the city footprint; heights from USGS 3DEP LiDAR (eave, two-pitch roof, pediment apex). Window, belt and frieze heights are proportions of the 2016 photograph scaled by the LiDAR eave, uncertain by about 0.3 m. Bay counts are read on the 2016 photograph and confirmed on the 2008 one: four bays south of the pavilion and three wider bays north of it. Pane patterns, keystones and dormer details are interpreted from the photographs. The wing roofs are hipped to the LiDAR ridge; the massing under the new roofs was lowered to the LiDAR eave. The west walls use the campus template.",
+ "credits": [
+  "Photographs: Ronny Willhite, 2016-09-03, Wikimedia Commons, CC BY-SA 4.0; Arraz, 2008, Wikimedia Commons, CC BY 3.0 (measurements only)",
+  "Brick texture: Poly Haven red_brick_03, CC0",
+  "Footprint: City of Conway GIS",
+  "Heights: USGS 3DEP LiDAR"
+ ]
+}

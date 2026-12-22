@@ -261,7 +261,7 @@ async function realityView(){
     byId("orbit-tools").hidden=!aerial;
     byId("controls").textContent=byId("keys-title").textContent=aerial?"Orbit controls":"Walk controls";
     byId("walk-keys").hidden=aerial;byId("orbit-keys").hidden=!aerial;
-    orbit.setActive(aerial);
+    orbit.setActive(aerial);buildingStream?.setAerial(aerial);
   }
   // One history entry per camera mode lets the browser Back button restore the
   // exact live camera and record. Route planning stays mounted across entries.
@@ -558,14 +558,17 @@ async function realityView(){
   const buildingsReady=loadPhotoRoofs(C,viewer,geoidSeparation,features,{shadows:C.ShadowMode.DISABLED,skyFill:true,streamDetails:true,sampleGround:detail.sample}).then(result=>{
     models=result;if(selected)card(selected);scene.requestRender();
     window.CampusBuildingStream.attach(C,viewer,result,geoidSeparation).then(manager=>{
-      buildingStream=manager;buildingStream.setFocus((selected||place)?.id);if(selected)card(selected);
+      buildingStream=manager;buildingStream.setAerial(mode==="orbit");buildingStream.setFocus((selected||place)?.id);if(selected)card(selected);
     }).catch(err=>console.warn("Blender detail unavailable",err));
   });
   // Place the camera before proximity-based scenery makes its first visibility decision.
   const layers=await Promise.allSettled([groundReady,buildingsReady,
     window.addRealityEntrance(C,viewer).then(result=>{entrance=result;apply();}),
-    window.addSurveyedFront(C,viewer,"business-front").then(result=>{fronts.push(result);scene.requestRender();})]);
-  const failures=layers.map((item,i)=>item.status==="rejected"?["campus grounds","buildings","Old Main entrance","College of Business front"][i]:null).filter(Boolean);
+    window.addSurveyedFront(C,viewer,"business-front").then(result=>{fronts.push(result);scene.requestRender();}),
+    window.addSurveyedFront(C,viewer,"irby-hall-east").then(result=>{fronts.push(result);scene.requestRender();}),
+    window.addSurveyedFront(C,viewer,"conway-hall-north").then(result=>{fronts.push(result);scene.requestRender();}),
+    window.addSurveyedFront(C,viewer,"snow-fine-arts-south").then(result=>{fronts.push(result);scene.requestRender();})]);
+  const failures=layers.map((item,i)=>item.status==="rejected"?["campus grounds","buildings","Old Main entrance","College of Business front","Irby Hall front","Conway Hall","Snow Fine Arts Center"][i]:null).filter(Boolean);
   if(failures.length){layers.forEach(l=>{if(l.status==="rejected")console.error(l.reason);});notice.textContent="Unavailable: "+failures.join(", ");}
   else notice.textContent=directions();
   document.body.dataset.sceneReady=failures.length?"partial":"ready";scene.requestRender();

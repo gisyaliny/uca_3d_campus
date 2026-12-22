@@ -62,8 +62,18 @@
       entries.set(item.id,{...item,placement:C.Transforms.eastNorthUpToFixedFrame(ground),sphere:shell.sphere});
     }
 
-    const limit=matchMedia("(pointer:coarse), (max-width:700px)").matches?3:6;
-    const byteBudget=(limit===3?32:64)*1024*1024;
+    // Walk: the few buildings at hand. Orbit on a desktop: every building in view
+    // that covers enough pixels, out to 900 m (the aerial roof shells stay for the rest).
+    // Phones keep the walk budget in both modes.
+    const small=matchMedia("(pointer:coarse), (max-width:700px)").matches;
+    const PROFILES={walk:{limit:6,budget:64,near:270,keep:340,px:60,keepPx:43},
+      orbit:{limit:48,budget:192,near:900,keep:1000,px:22,keepPx:16},
+      small:{limit:3,budget:32,near:270,keep:340,px:60,keepPx:43}};
+    let profile=small?PROFILES.small:PROFILES.walk,limit=profile.limit,byteBudget=profile.budget*1024*1024;
+    // Block-compressed (KTX2/ETC1S) copies cut texture memory about 6x. Same gate as
+    // the roof atlas: http(s) only (the transcoder runs in a wasm worker), WebGL2, Basis.
+    let ktx2=location.protocol!=="file:" && !window.CAMPUS_FILE_ROOT && scene.context.webgl2 &&
+      C.FeatureDetection.supportsWebAssembly() && scene.context.supportsBasis;
     const slots=new Map(), retryAfter=new Map();
     let wanted=new Set(),focus,disposed=false,timer=0,wakeAt=Infinity,evictions=0,peak=0;
     let wantedSince=0,lastRank=-Infinity;
@@ -80,6 +90,7 @@
     function failed(slot,error) {
       if(slots.get(slot.entry.id)!==slot || disposed)return;
       close(slot);
+      if(slot.ktx2 && ktx2){ktx2=false;console.warn("KTX2 building textures unavailable, using JPEG",error);retryAfter.set(slot.entry.id,0);lastRank=-Infinity;scene.requestRender();return;}
       retryAfter.set(slot.entry.id,performance.now()+30000);
       lastRank=-Infinity;
       console.warn("Campus building detail remains on the inventory model:",slot.entry.id,error);
@@ -94,11 +105,11 @@
     }
 
     async function load(entry) {
-      const slot={entry,model:null,active:false};
+      const slot={entry,model:null,active:false,ktx2};
       slots.set(entry.id,slot);
       peak=Math.max(peak,slots.size);
       try{
-        const url=new URL(entry.href,root).href;
+        const url=new URL((slot.ktx2?"ktx2/":"")+entry.href,root).href;
         let source={url};
         if(window.CAMPUS_FILE_ROOT){
           const response=await fetch(url);
@@ -138,9 +149,9 @@
         const sphere=entry.sphere,radius=sphere.radius;
         const dist=C.Cartesian3.distance(eye,sphere.center),edge=Math.max(0,dist-radius);
         const retained=wanted.has(entry.id);
-        if(edge>(retained?340:270) || volume.computeVisibility(sphere)===C.Intersect.OUTSIDE)continue;
+        if(edge>(retained?profile.keep:profile.near) || volume.computeVisibility(sphere)===C.Intersect.OUTSIDE)continue;
         const pixels=2*focal*radius/Math.max(1,dist);
-        if(pixels<(retained?43:60))continue;
+        if(pixels<(retained?profile.keepPx:profile.px))continue;
         C.Cartesian3.subtract(sphere.center,eye,delta);
         const align=C.Cartesian3.dot(delta,dir)/Math.max(1,dist);
         const score=pixels*(1+Math.max(0,align))*(retained?1.2:1)*(entry.id===focus?2:1);
@@ -190,6 +201,12 @@
     scene.requestRender();
     return {
       setFocus(id){if(focus!==id){focus=id;lastRank=-Infinity;scene.requestRender();}},
+      // aerial: true in orbit mode (no effect on phones)
+      setAerial(aerial){
+        const next=small?PROFILES.small:aerial?PROFILES.orbit:PROFILES.walk;
+        if(next===profile)return;
+        profile=next;limit=next.limit;byteBudget=next.budget*1024*1024;lastRank=-Infinity;scene.requestRender();
+      },
       describe(id){return entries.get(id)?.wallSource;},
       stats(){return {inventory:entries.size,limit,peak,evictions,resident:slots.size,byteBudget,
         loadedGpuBytes:[...slots.values()].reduce((sum,slot)=>sum+(slot.active?slot.entry.gpuBytes||0:0),0),
