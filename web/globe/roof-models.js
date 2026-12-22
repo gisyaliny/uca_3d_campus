@@ -204,12 +204,16 @@ czm_material czm_getMaterial(czm_materialInput materialInput) {
     const style = styles.uses[feature.use] || "unknown";
     const library = building.slug === "torreyson";
     const bay = library ? {width_m:3,height_m:7.8} : styles.styles[style];
-    const vertices=building.vertices;
+    // options.offsets: id -> [east, north] m (manifest lidarOffset). Geometry moves; roof-photo UVs stay
+    // on the footprint coordinates they were registered against.
+    const off = options.offsets?.get(id) || [0,0];
+    const vertices=off[0]||off[1] ? building.vertices.map(([x,y,...z]) =>
+      [x+off[0]/(111320*Math.cos(y*Math.PI/180)), y+off[1]/110940, ...z]) : building.vertices;
     const xyz = (p,z) => C.Cartesian3.fromDegrees(p[0],p[1],base+z);
     const points = vertices.map(p => xyz(p,p[2]));
     const photo = photos?.spec.buildings[id];
     const roofUV = new Float32Array(vertices.length*2);
-    if (photo) vertices.forEach(([lon,lat],i) => {
+    if (photo) building.vertices.forEach(([lon,lat],i) => {
       roofUV[2*i] = photo[0]*lon+photo[1]*lat+photo[2];
       roofUV[2*i+1] = photo[3]*lon+photo[4]*lat+photo[5];
     });

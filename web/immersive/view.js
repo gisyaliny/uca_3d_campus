@@ -12,7 +12,18 @@ function insideRing(lon,lat,ring){
 async function realityView(){
   const C=window.Cesium,notice=byId("notice");
   async function get(url){const r=await fetch(url);if(!r.ok)throw Error(url);return r.json();}
-  const [features,route,detail]=await Promise.all([get("../data/campus-model.geojson"),get("../walk-data/route.json"),CampusGrounds.load()]);
+  const [features,route,detail,stream]=await Promise.all([get("../data/campus-model.geojson"),get("../walk-data/route.json"),CampusGrounds.load(),
+    get("../immersive/buildings/manifest.json").catch(err=>{console.warn("Building offsets unavailable",err);return {buildings:[]};})]);
+  // Footprints that sit off the LiDAR roof carry lidarOffset [east, north m] in the stream manifest
+  // (scripts/check_scene_constraints.py). Move them with their models so roof shells, click outlines,
+  // walk collision and the walk map all match what is drawn.
+  const lidarOffsets=new Map(stream.buildings.filter(b=>b.lidarOffset).map(b=>[b.id,b.lidarOffset]));
+  for(const f of features.features){
+    const o=lidarOffsets.get(f.properties.uca_bldg_id);if(!o)continue;
+    const c0=f.geometry.coordinates.flat(3),dx=o[0]/(111320*Math.cos(c0[1]*Math.PI/180)),dy=o[1]/110940;
+    const move=c=>typeof c[0]==="number"?[c[0]+dx,c[1]+dy,...c.slice(2)]:c.map(move);
+    f.geometry.coordinates=move(f.geometry.coordinates);
+  }
   const viewer=new C.Viewer("earth",{baseLayer:false,baseLayerPicker:false,animation:false,timeline:false,geocoder:false,
     homeButton:false,sceneModePicker:false,navigationHelpButton:false,fullscreenButton:false,infoBox:false,selectionIndicator:false,
     scene3DOnly:true,skyBox:false,msaaSamples:1,shadows:false,orderIndependentTranslucency:false,shouldAnimate:false,requestRenderMode:true,maximumRenderTimeChange:Infinity});
@@ -555,7 +566,7 @@ async function realityView(){
   }
   canvas.onpointercancel=canvas.onlostpointercapture=finishLook;
   const groundReady=CampusGrounds.attach(C,viewer,detail).then(()=>{apply();});
-  const buildingsReady=loadPhotoRoofs(C,viewer,geoidSeparation,features,{shadows:C.ShadowMode.DISABLED,skyFill:true,streamDetails:true,sampleGround:detail.sample}).then(result=>{
+  const buildingsReady=loadPhotoRoofs(C,viewer,geoidSeparation,features,{shadows:C.ShadowMode.DISABLED,skyFill:true,streamDetails:true,sampleGround:detail.sample,offsets:lidarOffsets}).then(result=>{
     models=result;if(selected)card(selected);scene.requestRender();
     window.CampusBuildingStream.attach(C,viewer,result,geoidSeparation).then(manager=>{
       buildingStream=manager;buildingStream.setAerial(mode==="orbit");buildingStream.setFocus((selected||place)?.id);if(selected)card(selected);
@@ -569,8 +580,9 @@ async function realityView(){
     window.addSurveyedFront(C,viewer,"conway-hall-north").then(result=>{fronts.push(result);scene.requestRender();}),
     window.addSurveyedFront(C,viewer,"snow-fine-arts-south").then(result=>{fronts.push(result);scene.requestRender();}),
     window.addSurveyedFront(C,viewer,"reynolds-hall-north").then(result=>{fronts.push(result);scene.requestRender();}),
-    window.addSurveyedFront(C,viewer,"windgate-center-south").then(result=>{fronts.push(result);scene.requestRender();})]);
-  const failures=layers.map((item,i)=>item.status==="rejected"?["campus grounds","buildings","Old Main entrance","College of Business front","Irby Hall front","Conway Hall","Snow Fine Arts Center","Reynolds Performance Hall","Windgate Center"][i]:null).filter(Boolean);
+    window.addSurveyedFront(C,viewer,"windgate-center-south").then(result=>{fronts.push(result);scene.requestRender();}),
+    window.addSurveyedFront(C,viewer,"farris-center-gym").then(result=>{fronts.push(result);scene.requestRender();})]);
+  const failures=layers.map((item,i)=>item.status==="rejected"?["campus grounds","buildings","Old Main entrance","College of Business front","Irby Hall front","Conway Hall","Snow Fine Arts Center","Reynolds Performance Hall","Windgate Center","Farris Center gym"][i]:null).filter(Boolean);
   if(failures.length){layers.forEach(l=>{if(l.status==="rejected")console.error(l.reason);});notice.textContent="Unavailable: "+failures.join(", ");}
   else notice.textContent=directions();
   document.body.dataset.sceneReady=failures.length?"partial":"ready";scene.requestRender();

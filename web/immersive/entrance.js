@@ -103,6 +103,7 @@
       id:spec.id, modelMatrix:surveyedPlacement(C,spec), upAxis:C.Axis.Y, forwardAxis:C.Axis.X,
       shadows:C.ShadowMode.DISABLED, enableVerticalExaggeration:false
     });
+    model.campusSurveyedFront=true;   // shares the building id with its streamed massing; tests tell them apart
     viewer.scene.primitives.add(model);
     model.readyEvent.addEventListener(()=>viewer.scene.requestRender());
     return {id:spec.id, model, blocks:surveyedBlocks(spec), credits:spec.credits,
