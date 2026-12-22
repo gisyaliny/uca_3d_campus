@@ -231,7 +231,8 @@
    ]
   }
  ],
- "vertices": 45860,
+ "vertices": 71148,
+ "ao": true,
  "blockers": [
   [
    -30.5,
@@ -275,6 +276,7 @@
   "Brick texture: Poly Haven red_brick_03, CC0",
   "Footprint: City of Conway GIS",
   "Heights: USGS 3DEP LiDAR",
+  "Roof photograph: Arkansas GIS Office / The Sanborn Map Company, ADOP 2023",
   "Layout reference: Mapillary contributors, CC BY-SA 4.0"
  ]
 }

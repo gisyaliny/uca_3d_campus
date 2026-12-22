@@ -99,7 +99,7 @@
     if (!response.ok) throw Error(name+" data unavailable");
     const spec = await response.json();
     const model = await C.Model.fromGltfAsync({...CampusEvening.modelOptions,
-      url:new URL(name+".glb",base).href,customShader:CampusEvening.emissionShader(C),
+      url:new URL(name+".glb",base).href,customShader:CampusEvening.emissionShader(C,Boolean(spec.ao)),
       id:spec.id, modelMatrix:surveyedPlacement(C,spec), upAxis:C.Axis.Y, forwardAxis:C.Axis.X,
       shadows:C.ShadowMode.DISABLED, enableVerticalExaggeration:false
     });
