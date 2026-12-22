@@ -108,6 +108,16 @@ const CampusEvening=(()=>{
         ${ao?"material.emissive*=fsInput.attributes.color_0.rgb;":""}
         if(distance(material.diffuse,vec3(.95,.91,.78))<.01)material.emissive=mix(material.emissive,vec3(1.,.80,.52)*2.4,u_night);
         else material.emissive*=1.-.82*u_night;
+        // Glass (the only materials under roughness .2): Fresnel reflection of an analytic sky, since
+        // specular IBL is off scene-wide. Up = the ellipsoid normal at the fragment.
+        if(material.roughness<.2){
+          vec3 v=normalize(fsInput.attributes.positionEC),n=normalize(material.normalEC);
+          float up=dot(czm_inverseViewRotation*reflect(v,n),normalize(fsInput.attributes.positionWC));
+          vec3 sky=up<0.?vec3(.16,.17,.15):mix(vec3(.62,.70,.78),vec3(.26,.42,.66),sqrt(up));
+          float f=mix(.18,1.,pow(1.-abs(dot(v,n)),5.));
+          material.diffuse*=1.-f;
+          material.emissive+=sky*f*mix(1.,.06,u_night);
+        }
       }`});
     onChange(night=>shader.setUniform("u_night",night?1:0));
     return emission[ao]=shader;
