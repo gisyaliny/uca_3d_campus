@@ -1,0 +1,280 @@
+{
+ "id": "UCA-7704FEEC",
+ "name": "Integrated Health Sciences Building",
+ "origin": [
+  -92.45625270974496,
+  35.08156046013557
+ ],
+ "groundNAVD88": 96.8,
+ "geoid": -27.96,
+ "along": [
+  0.9997992372680944,
+  -0.020037094553272364
+ ],
+ "scale": [
+  91097.02205854033,
+  110940.0
+ ],
+ "lidarOffset": [
+  0.0,
+  0.0
+ ],
+ "dimensions": {
+  "main": {
+   "rect": [
+    -30.5,
+    33.5,
+    -9.5,
+    19.0
+   ],
+   "eave": 17.8,
+   "top": 22.6
+  },
+  "pavilion": {
+   "rect": [
+    -6.0,
+    8.0,
+    17.0,
+    24.5
+   ],
+   "cornice": 18.0,
+   "apex": 21.2
+  },
+  "porch": {
+   "rect": [
+    -5.0,
+    7.0,
+    24.5,
+    28.0
+   ],
+   "roof": 4.0,
+   "top": 4.9,
+   "doors": [
+    -2.0,
+    1.0,
+    4.0
+   ]
+  },
+  "flat": {
+   "east_bay": [
+    [
+     33.5,
+     37.5,
+     -1.0,
+     7.0
+    ],
+    18.8
+   ],
+   "west_bay": [
+    [
+     -34.0,
+     -30.5,
+     -2.0,
+     7.0
+    ],
+    18.8
+   ]
+  },
+  "wing": {
+   "rect": [
+    -6.0,
+    10.0,
+    -27.0,
+    -9.5
+   ],
+   "eave": 6.7,
+   "top": 8.3,
+   "rows": [
+    [
+     1.2,
+     3.0
+    ],
+    [
+     3.9,
+     5.7
+    ]
+   ]
+  },
+  "dormers": {
+   "s": [
+    -20.0,
+    -13.0,
+    13.0,
+    20.0
+   ],
+   "w": 2.0,
+   "top": 21.0,
+   "depth": 2.6
+  },
+  "windows": {
+   "w": 1.4,
+   "pitch": 3.4,
+   "rows": [
+    [
+     1.2,
+     3.4
+    ],
+    [
+     5.2,
+     7.4
+    ],
+    [
+     9.2,
+     11.4
+    ],
+    [
+     13.0,
+     15.2
+    ]
+   ],
+   "base": 1.0,
+   "cornice": 0.7,
+   "pav_s": [
+    -2.5,
+    1.0,
+    4.5
+   ]
+  }
+ },
+ "frontConstraints": [
+  {
+   "layer": "hard",
+   "check": "LiDAR median in 2 m strips across the main hip within 0.8 m of the roof line (mean)",
+   "pass": true,
+   "value": {
+    "mean_abs_error_m": 0.27,
+    "strips": 13
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "LiDAR median inside each other volume within 0.8 m of its top (eave..top for roofs; west bay p90)",
+   "pass": true,
+   "value": {
+    "error_m": {
+     "pavilion": 0.0,
+     "porch": 0.05,
+     "east_bay": 0.39,
+     "west_bay": 0.35,
+     "wing": 0
+    },
+    "lidar_p50": {
+     "pavilion": 18.0,
+     "porch": 4.95,
+     "east_bay": 18.41,
+     "west_bay": 19.15,
+     "wing": 7.23
+    }
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "volumes vs city footprint IoU >= 0.8 (the LiDAR block is 3 m longer to the east)",
+   "pass": true,
+   "value": 0.872
+  },
+  {
+   "layer": "regularity",
+   "check": "one window pitch on the main faces, mirrored about the pavilion axis",
+   "pass": true,
+   "value": {
+    "pitch": 3.4,
+    "axis": 1.0
+   }
+  },
+  {
+   "layer": "structural",
+   "check": "window rows above the base and under the cornice",
+   "pass": true,
+   "value": [
+    [
+     1.2,
+     3.4
+    ],
+    [
+     5.2,
+     7.4
+    ],
+    [
+     9.2,
+     11.4
+    ],
+    [
+     13.0,
+     15.2
+    ]
+   ]
+  },
+  {
+   "layer": "structural",
+   "check": "porch doors inside the porch face",
+   "pass": true,
+   "value": [
+    -2.0,
+    1.0,
+    4.0
+   ]
+  },
+  {
+   "layer": "structural",
+   "check": "north wing windows under its eave",
+   "pass": true,
+   "value": [
+    [
+     1.2,
+     3.0
+    ],
+    [
+     3.9,
+     5.7
+    ]
+   ]
+  }
+ ],
+ "vertices": 45860,
+ "blockers": [
+  [
+   -30.5,
+   33.5,
+   -9.5,
+   19.0
+  ],
+  [
+   -6.0,
+   8.0,
+   17.0,
+   24.5
+  ],
+  [
+   -5.0,
+   7.0,
+   24.5,
+   28.0
+  ],
+  [
+   -6.0,
+   10.0,
+   -27.0,
+   -9.5
+  ],
+  [
+   33.5,
+   37.5,
+   -1.0,
+   7.0
+  ],
+  [
+   -34.0,
+   -30.5,
+   -2.0,
+   7.0
+  ]
+ ],
+ "interpretation": "Volumes and roof heights from USGS 3DEP LiDAR in 2 m cells; the LiDAR block is 3 m longer to the east than the city footprint and is followed. The generalized massing is lowered below grade. Brick, the four window rows, the cream cornice, the pediment, the cast-stone porch and the dormers are read from two Mapillary panoramas south of the building (layout references only), so opening sizes are approximate. Only the south front is photographed; the other faces repeat its window rows and pitch.",
+ "credits": [
+  "Brick texture: Poly Haven red_brick_03, CC0",
+  "Footprint: City of Conway GIS",
+  "Heights: USGS 3DEP LiDAR",
+  "Layout reference: Mapillary contributors, CC BY-SA 4.0"
+ ]
+}
