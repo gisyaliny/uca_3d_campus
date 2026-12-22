@@ -1,0 +1,433 @@
+{
+ "id": "UCA-136AE21C",
+ "name": "Windgate Center for Fine and Performing Arts",
+ "origin": [
+  -92.45479783742284,
+  35.08191302742652
+ ],
+ "groundNAVD88": 95.2,
+ "geoid": -27.96,
+ "along": [
+  0.9985781842154392,
+  -0.053306753877876194
+ ],
+ "scale": [
+  91096.6265168209,
+  110940.0
+ ],
+ "lidarOffset": [
+  0.0,
+  0.0
+ ],
+ "dimensions": {
+  "flat": {
+   "hall": [
+    [
+     -24.0,
+     19.3,
+     2.0,
+     26.0
+    ],
+    17.0
+   ],
+   "nw_wing": [
+    [
+     -43.0,
+     -30.0,
+     -16.7,
+     -2.4
+    ],
+    5.6
+   ],
+   "w_strip": [
+    [
+     -38.8,
+     -24.1,
+     -2.4,
+     30.8
+    ],
+    5.5
+   ],
+   "annex_hi": [
+    [
+     -42.0,
+     -24.0,
+     -52.0,
+     -42.0
+    ],
+    8.6
+   ]
+  },
+  "hipped": {
+   "north": [
+    [
+     -30.0,
+     19.4,
+     -17.2,
+     2.0
+    ],
+    9.8,
+    12.0,
+    2.5
+   ],
+   "front": [
+    [
+     -28.7,
+     5.0,
+     26.0,
+     47.5
+    ],
+    10.0,
+    12.3,
+    2.5
+   ],
+   "east": [
+    [
+     19.4,
+     42.6,
+     -5.8,
+     63.7
+    ],
+    9.7,
+    12.3,
+    2.5
+   ],
+   "sw_wing": [
+    [
+     -42.0,
+     -28.8,
+     30.8,
+     51.4
+    ],
+    6.9,
+    8.3,
+    null
+   ]
+  },
+  "lobby": {
+   "ring": [
+    [
+     5.0,
+     26.0
+    ],
+    [
+     5.0,
+     47.3
+    ],
+    [
+     7.69,
+     48.1
+    ],
+    [
+     19.4,
+     51.89
+    ],
+    [
+     19.4,
+     26.0
+    ],
+    [
+     5.0,
+     26.0
+    ]
+   ],
+   "top": 9.3,
+   "fascia": [
+    7.9,
+    9.3
+   ],
+   "transoms": [
+    3.0,
+    5.4
+   ],
+   "canopy": [
+    4.6,
+    5.0,
+    3.2
+   ]
+  },
+  "annex": {
+   "ring": [
+    [
+     17.7,
+     -39.62
+    ],
+    [
+     16.94,
+     -65.55
+    ],
+    [
+     -47.74,
+     -63.63
+    ],
+    [
+     -47.37,
+     -50.91
+    ],
+    [
+     -51.43,
+     -50.79
+    ],
+    [
+     -50.88,
+     -31.64
+    ],
+    [
+     -33.52,
+     -32.06
+    ],
+    [
+     -29.77,
+     -32.15
+    ],
+    [
+     12.16,
+     -33.5
+    ],
+    [
+     11.98,
+     -39.45
+    ],
+    [
+     17.7,
+     -39.62
+    ]
+   ],
+   "top": 5.8,
+   "blockers": [
+    [
+     -47.6,
+     17.3,
+     -64.6,
+     -39.6
+    ],
+    [
+     -51.0,
+     12.1,
+     -39.6,
+     -32.0
+    ],
+    [
+     -51.2,
+     -47.6,
+     -50.9,
+     -39.6
+    ]
+   ]
+  },
+  "windows": {
+   "w": 1.6,
+   "rows": [
+    [
+     1.5,
+     4.0
+    ],
+    [
+     5.4,
+     8.0
+    ]
+   ],
+   "base": 1.2,
+   "eave_band": 0.6,
+   "front_s": [
+    -26.0,
+    -22.4,
+    -18.8,
+    -15.2,
+    -11.6,
+    -8.0
+   ],
+   "front_big": [
+    -5.5,
+    1.5
+   ],
+   "east_south_s": [
+    22.0,
+    25.6,
+    29.2,
+    32.8,
+    36.4,
+    40.0
+   ],
+   "east_side_pitch": 5.0,
+   "sw_pitch": 4.0
+  }
+ },
+ "frontConstraints": [
+  {
+   "layer": "hard",
+   "check": "LiDAR median inside each volume within 0.8 m of its top (eave..top for hips)",
+   "pass": true,
+   "value": {
+    "error_m": {
+     "hall": 0.43,
+     "nw_wing": 0.3,
+     "w_strip": 0.39,
+     "annex_hi": 0.11,
+     "north": 0.07,
+     "front": 0,
+     "east": 0.47,
+     "sw_wing": 0,
+     "lobby": 0.02,
+     "annex": 0.05
+    },
+    "lidar_p50": {
+     "hall": 16.57,
+     "nw_wing": 5.3,
+     "w_strip": 5.89,
+     "annex_hi": 8.49,
+     "north": 9.73,
+     "front": 10.07,
+     "east": 9.23,
+     "sw_wing": 7.67,
+     "lobby": 9.28,
+     "annex": 5.75
+    }
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "volumes vs city footprint (both polygons) IoU >= 0.9",
+   "pass": true,
+   "value": 0.983
+  },
+  {
+   "layer": "regularity",
+   "check": "equal window pitch on the front and east-block south faces",
+   "pass": true,
+   "value": {
+    "front": [
+     -26.0,
+     -22.4,
+     -18.8,
+     -15.2,
+     -11.6,
+     -8.0
+    ],
+    "east": [
+     22.0,
+     25.6,
+     29.2,
+     32.8,
+     36.4,
+     40.0
+    ]
+   }
+  },
+  {
+   "layer": "structural",
+   "check": "front windows inside the face and clear of the two-storey window",
+   "pass": true,
+   "value": [
+    -5.5,
+    1.5
+   ]
+  },
+  {
+   "layer": "structural",
+   "check": "east-block south windows inside the face",
+   "pass": true,
+   "value": [
+    19.4,
+    42.6
+   ]
+  },
+  {
+   "layer": "structural",
+   "check": "window rows above the base course and under the eave band",
+   "pass": true,
+   "value": [
+    [
+     1.5,
+     4.0
+    ],
+    [
+     5.4,
+     8.0
+    ]
+   ]
+  }
+ ],
+ "vertices": 13964,
+ "blockers": [
+  [
+   -24.0,
+   19.3,
+   2.0,
+   26.0
+  ],
+  [
+   -43.0,
+   -30.0,
+   -16.7,
+   -2.4
+  ],
+  [
+   -38.8,
+   -24.1,
+   -2.4,
+   30.8
+  ],
+  [
+   -42.0,
+   -24.0,
+   -52.0,
+   -42.0
+  ],
+  [
+   -30.0,
+   19.4,
+   -17.2,
+   2.0
+  ],
+  [
+   -28.7,
+   5.0,
+   26.0,
+   47.5
+  ],
+  [
+   19.4,
+   42.6,
+   -5.8,
+   63.7
+  ],
+  [
+   -42.0,
+   -28.8,
+   30.8,
+   51.4
+  ],
+  [
+   -47.6,
+   17.3,
+   -64.6,
+   -39.6
+  ],
+  [
+   -51.0,
+   12.1,
+   -39.6,
+   -32.0
+  ],
+  [
+   -51.2,
+   -47.6,
+   -50.9,
+   -39.6
+  ],
+  [
+   5.0,
+   19.4,
+   26.0,
+   51.89
+  ]
+ ],
+ "interpretation": "Volumes and heights from USGS 3DEP LiDAR in 2 m cells inside the city footprint (both polygons); the generalized massing is lowered below grade. Window rows and pitch, the glass lobby and its canopy, the cast-stone base and the metal hall cladding are read from three Mapillary panoramas at 72-105 m (layout references only), so opening sizes are approximate. The ring-hip roofs are modelled with a flat deck at their top; the lower inner decks seen in the LiDAR are not modelled. The north and west faces, the annex and the hall are plain.",
+ "credits": [
+  "Brick texture: Poly Haven red_brick_03, CC0",
+  "Footprint: OpenStreetMap contributors, ODbL",
+  "Heights: USGS 3DEP LiDAR",
+  "Layout reference: Mapillary contributors, CC BY-SA 4.0"
+ ]
+}
