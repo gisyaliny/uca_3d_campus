@@ -581,8 +581,9 @@ async function realityView(){
     window.addSurveyedFront(C,viewer,"snow-fine-arts-south").then(result=>{fronts.push(result);scene.requestRender();}),
     window.addSurveyedFront(C,viewer,"reynolds-hall-north").then(result=>{fronts.push(result);scene.requestRender();}),
     window.addSurveyedFront(C,viewer,"windgate-center-south").then(result=>{fronts.push(result);scene.requestRender();}),
-    window.addSurveyedFront(C,viewer,"farris-center-gym").then(result=>{fronts.push(result);scene.requestRender();})]);
-  const failures=layers.map((item,i)=>item.status==="rejected"?["campus grounds","buildings","Old Main entrance","College of Business front","Irby Hall front","Conway Hall","Snow Fine Arts Center","Reynolds Performance Hall","Windgate Center","Farris Center gym"][i]:null).filter(Boolean);
+    window.addSurveyedFront(C,viewer,"farris-center-gym").then(result=>{fronts.push(result);scene.requestRender();}),
+    window.addSurveyedFront(C,viewer,"courtway-north").then(result=>{fronts.push(result);scene.requestRender();})]);
+  const failures=layers.map((item,i)=>item.status==="rejected"?["campus grounds","buildings","Old Main entrance","College of Business front","Irby Hall front","Conway Hall","Snow Fine Arts Center","Reynolds Performance Hall","Windgate Center","Farris Center gym","Courtway Recreation Center"][i]:null).filter(Boolean);
   if(failures.length){layers.forEach(l=>{if(l.status==="rejected")console.error(l.reason);});notice.textContent="Unavailable: "+failures.join(", ");}
   else notice.textContent=directions();
   document.body.dataset.sceneReady=failures.length?"partial":"ready";scene.requestRender();
