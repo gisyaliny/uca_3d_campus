@@ -46,10 +46,12 @@
    "value": 9.3
   }
  ],
- "vertices": 116,
+ "vertices": 4544,
+ "ao": true,
  "blockers": [],
  "interpretation": "Gymnasium block from USGS 3DEP LiDAR (flat roof 15.4 m) added over the generalized 9.3 m massing, which matches the lower wings. No photographs: plain metal-panel walls without openings.",
  "credits": [
+  "Roof photograph: Arkansas GIS Office / The Sanborn Map Company, ADOP 2023",
   "Footprint: City of Conway GIS",
   "Heights: USGS 3DEP LiDAR"
  ]

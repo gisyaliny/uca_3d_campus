@@ -615,7 +615,8 @@
    "value": 22.8
   }
  ],
- "vertices": 41000,
+ "vertices": 74604,
+ "ao": true,
  "blockers": [
   [
    -58.96,
@@ -818,6 +819,7 @@
  ],
  "interpretation": "Volumes and their heights from USGS 3DEP LiDAR in 3 m cells (plan limits about +/-1 m) inside the city footprint; the generalized massing is lowered below grade. The south wing windows, entry and lettering, the glass lobby, canopy piers, the ribbon-window bands of the court block and the theatre pilasters are read from three street-level photographs used as layout references only. The north face of the ribbon block is assumed to match its court face. Faces that were not photographed are plain brick. The sloped part of the walkway canopy towards the theatre lobby is not modelled.",
  "credits": [
+  "Roof photograph: Arkansas GIS Office / The Sanborn Map Company, ADOP 2023",
   "Brick texture: Poly Haven red_brick_03, CC0",
   "Footprint: City of Conway GIS",
   "Heights: USGS 3DEP LiDAR"

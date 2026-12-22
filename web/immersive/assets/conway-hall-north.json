@@ -276,7 +276,8 @@
    "value": 0.17
   }
  ],
- "vertices": 46476,
+ "vertices": 55144,
+ "ao": true,
  "blockers": [
   [
    -25.8,
@@ -371,6 +372,7 @@
  ],
  "interpretation": "Whole H block from the city footprint; the generalized massing is lowered below grade. Heights from USGS 3DEP LiDAR (roofs 10.5 m, portico 7.3 m, plaza 0.4 m). The city footprint lies 3.0 m west of the LiDAR building; the model keeps the footprint shape and is placed 3.0 m east, on the LiDAR position. Portico layout (four columns, glass lobby, five steps, lettering), storey heights and window type are read from a street-level photograph used as a layout reference only; window counts on faces not photographed are evenly spaced by face length. Brick colour is estimated from a backlit photograph.",
  "credits": [
+  "Roof photograph: Arkansas GIS Office / The Sanborn Map Company, ADOP 2023",
   "Brick texture: Poly Haven red_brick_03, CC0",
   "Footprint: City of Conway GIS",
   "Heights: USGS 3DEP LiDAR"

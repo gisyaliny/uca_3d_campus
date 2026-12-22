@@ -348,7 +348,8 @@
    ]
   }
  ],
- "vertices": 13964,
+ "vertices": 58924,
+ "ao": true,
  "blockers": [
   [
    -24.0,
@@ -425,6 +426,7 @@
  ],
  "interpretation": "Volumes and heights from USGS 3DEP LiDAR in 2 m cells inside the city footprint (both polygons); the generalized massing is lowered below grade. Window rows and pitch, the glass lobby and its canopy, the cast-stone base and the metal hall cladding are read from three Mapillary panoramas at 72-105 m (layout references only), so opening sizes are approximate. The ring-hip roofs are modelled with a flat deck at their top; the lower inner decks seen in the LiDAR are not modelled. The north and west faces, the annex and the hall are plain.",
  "credits": [
+  "Roof photograph: Arkansas GIS Office / The Sanborn Map Company, ADOP 2023",
   "Brick texture: Poly Haven red_brick_03, CC0",
   "Footprint: OpenStreetMap contributors, ODbL",
   "Heights: USGS 3DEP LiDAR",

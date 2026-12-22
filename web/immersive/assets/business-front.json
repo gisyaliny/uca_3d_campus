@@ -229,7 +229,8 @@
    "value": 14.05
   }
  ],
- "vertices": 72600,
+ "vertices": 87152,
+ "ao": true,
  "blockers": [
   [
    9.17,
@@ -342,6 +343,7 @@
  ],
  "interpretation": "Dimensions are pixel picks on the near-frontal 2016 photograph intersected with their own wall planes through a resected camera; footprint fixes wall lines, LiDAR fixes the pediment front, apex and eave. Halves are mirrored; window muntins, cornice profiles and the glass grid are representative. Lawn lamp posts are not modelled.",
  "credits": [
+  "Roof photograph: Arkansas GIS Office / The Sanborn Map Company, ADOP 2023",
   "Photograph: U458625, 2016-05-30, Wikimedia Commons, CC BY-SA 4.0 (measurements only)",
   "Brick texture: Poly Haven red_brick_03, CC0",
   "Footprint: City of Conway GIS",

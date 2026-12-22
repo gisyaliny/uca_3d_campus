@@ -31,7 +31,7 @@
         spec=await response.json();blocksAt=surveyedBlocks(spec);
       }
       return C.Model.fromGltfAsync({...CampusEvening.modelOptions,
-        url:new URL("student-center-north.glb",base).href,id,allowPicking:true,customShader:CampusEvening.emissionShader(C),
+        url:new URL("student-center-north.glb",base).href,id,allowPicking:true,customShader:CampusEvening.emissionShader(C,Boolean(spec.ao)),
         modelMatrix:surveyedPlacement(C,spec),upAxis:C.Axis.Y,forwardAxis:C.Axis.X,shadows:C.ShadowMode.DISABLED,
         incrementallyLoadTextures:false,enableVerticalExaggeration:false
       });

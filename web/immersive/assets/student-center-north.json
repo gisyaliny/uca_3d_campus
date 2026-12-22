@@ -296,7 +296,8 @@
    "value": 4.66
   }
  ],
- "vertices": 57876,
+ "vertices": 69200,
+ "ao": true,
  "lamps": [
   [
    -17.08,
@@ -529,6 +530,7 @@
  ],
  "interpretation": "Plan from the city footprint, mirrored about the axis of its paired pavilions, steps and arc ends; heights from USGS 3DEP LiDAR. Heights inside a wall (band, frieze, transoms, door head) are photo proportions scaled by the LiDAR height of that wall, uncertain by about 0.3 m; no camera was resected because the wall bases are hidden in both photographs. Curtain bays and canopy span are counted on the 2008 photograph. Curtain bays, the entrance portal (bays 6-10, brick piers, cast-stone fascia) and the UCA / BEARS letter panels are counted on the 2016 photograph, which agrees with the 2008 one on the bay rhythm; both centre the entrance on the middle bay. The courtyard lamp keeps the position of the earlier Blender-authored front. Window layout of both pavilion fronts (arched pair over a sash pair) and of the three north faces of the west wing is read from a 2026 Google Street View screenshot supplied by the user, used as a layout reference only; heights are proportions between LiDAR-scaled levels of the same wall (about +/-0.3 m), the lower pair also on the 2016 photograph. Two of the four arched windows on the far wing face are seen; the other two repeat their rhythm. The west-facing returns of the wing are not seen and are plain brick. The main roof slope behind the glass hall follows the LiDAR centre section. The massing block behind the front was lowered to the LiDAR glass-roof edge. Planting is not modelled.",
  "credits": [
+  "Roof photograph: Arkansas GIS Office / The Sanborn Map Company, ADOP 2023",
   "Photographs: Arraz, 2008-10-02, Wikimedia Commons, CC BY 3.0; Ronny Willhite, 2016-08-21, Wikimedia Commons, CC BY-SA 4.0 (measurements only)",
   "Brick texture: Poly Haven red_brick_03, CC0",
   "Footprint: City of Conway GIS",

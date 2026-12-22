@@ -218,7 +218,8 @@
    }
   }
  ],
- "vertices": 35700,
+ "vertices": 43504,
+ "ao": true,
  "blockers": [
   [
    -28.44,
@@ -277,6 +278,7 @@
  ],
  "interpretation": "Courtyard (east) walls of the H plan from the city footprint; heights from USGS 3DEP LiDAR (eave, two-pitch roof, pediment apex). Window, belt and frieze heights are proportions of the 2016 photograph scaled by the LiDAR eave, uncertain by about 0.3 m. Bay counts are read on the 2016 photograph and confirmed on the 2008 one: four bays south of the pavilion and three wider bays north of it. Pane patterns, keystones and dormer details are interpreted from the photographs. The wing roofs are hipped to the LiDAR ridge; the massing under the new roofs was lowered to the LiDAR eave. The west walls use the campus template.",
  "credits": [
+  "Roof photograph: Arkansas GIS Office / The Sanborn Map Company, ADOP 2023",
   "Photographs: Ronny Willhite, 2016-09-03, Wikimedia Commons, CC BY-SA 4.0; Arraz, 2008, Wikimedia Commons, CC BY 3.0 (measurements only)",
   "Brick texture: Poly Haven red_brick_03, CC0",
   "Footprint: City of Conway GIS",
