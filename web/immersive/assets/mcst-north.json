@@ -1,0 +1,254 @@
+{
+ "id": "UCA-6EB191C3",
+ "name": "Mathematics, Computer Science and Technology Building",
+ "origin": [
+  -92.45646734804338,
+  35.08068043925135
+ ],
+ "groundNAVD88": 97.1,
+ "geoid": -27.96,
+ "along": [
+  -0.9993905314689415,
+  0.03490795912434154
+ ],
+ "scale": [
+  91098.02508397987,
+  110940.0
+ ],
+ "lidarOffset": [
+  2.5,
+  2.0
+ ],
+ "dimensions": {
+  "gables": {
+   "main": {
+    "rect": [
+     -12.85,
+     12.9,
+     -27.6,
+     24.5
+    ],
+    "axis": "d",
+    "vr": -1.0,
+    "ze": [
+     13.9,
+     13.5
+    ],
+    "zr": 18.5,
+    "hips": [
+     0.0,
+     0.0
+    ],
+    "vline": null,
+    "cu": [
+     -27.6,
+     6.5
+    ]
+   },
+   "cross": {
+    "rect": [
+     -17.1,
+     17.1,
+     6.5,
+     26.0
+    ],
+    "axis": "s",
+    "vr": 15.2,
+    "ze": [
+     14.5,
+     13.5
+    ],
+    "zr": 18.3,
+    "hips": [
+     6.0,
+     6.0
+    ],
+    "vline": null
+   },
+   "front": {
+    "rect": [
+     -9.6,
+     9.6,
+     24.0,
+     28.0
+    ],
+    "axis": "d",
+    "vr": 0.0,
+    "ze": [
+     14.9,
+     14.9
+    ],
+    "zr": 18.5,
+    "hips": [
+     0.0,
+     0.0
+    ],
+    "vline": null
+   }
+  },
+  "entry": {
+   "glass": [
+    -5.0,
+    3.0,
+    0.0,
+    8.6
+   ],
+   "cols": [
+    -6.6,
+    -4.9,
+    2.9,
+    4.6
+   ],
+   "r": [
+    0.42,
+    0.36
+   ],
+   "z": 8.8,
+   "entab": [
+    8.8,
+    10.2
+   ],
+   "attic": [
+    10.6,
+    12.2
+   ]
+  },
+  "windows": {
+   "w": 1.2,
+   "base": 0.9,
+   "rows": [
+    [
+     1.2,
+     3.4
+    ],
+    [
+     5.0,
+     7.4
+    ],
+    [
+     8.8,
+     11.2
+    ]
+   ]
+  },
+  "blockers": [
+   [
+    -12.85,
+    12.9,
+    -27.6,
+    24.5
+   ],
+   [
+    -17.1,
+    17.1,
+    6.5,
+    26.0
+   ],
+   [
+    -9.6,
+    9.6,
+    24.0,
+    28.0
+   ],
+   [
+    -7.4,
+    5.4,
+    28.0,
+    29.7
+   ]
+  ]
+ },
+ "frontConstraints": [
+  {
+   "layer": "hard",
+   "check": "LiDAR median in 2 m strips across each roof within 0.8 m of the roof line (mean)",
+   "pass": true,
+   "value": {
+    "mean_abs_error_m": {
+     "main": 0.27,
+     "cross": 0.6
+    },
+    "strips": {
+     "main": 12,
+     "cross": 9
+    }
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "volumes vs city footprint IoU >= 0.85",
+   "pass": true,
+   "value": 0.99
+  },
+  {
+   "layer": "regularity",
+   "check": "columns symmetric about the entrance axis s = -1.0",
+   "pass": true,
+   "value": [
+    -6.6,
+    -4.9,
+    2.9,
+    4.6
+   ]
+  },
+  {
+   "layer": "structural",
+   "check": "window rows above the base and under the eave; attic row above the entablature",
+   "pass": true,
+   "value": {
+    "w": 1.2,
+    "base": 0.9,
+    "rows": [
+     [
+      1.2,
+      3.4
+     ],
+     [
+      5.0,
+      7.4
+     ],
+     [
+      8.8,
+      11.2
+     ]
+    ]
+   }
+  }
+ ],
+ "vertices": 75756,
+ "ao": true,
+ "blockers": [
+  [
+   -12.85,
+   12.9,
+   -27.6,
+   24.5
+  ],
+  [
+   -17.1,
+   17.1,
+   6.5,
+   26.0
+  ],
+  [
+   -9.6,
+   9.6,
+   24.0,
+   28.0
+  ],
+  [
+   -7.4,
+   5.4,
+   28.0,
+   29.7
+  ]
+ ],
+ "interpretation": "Volumes and roof slopes from USGS 3DEP LiDAR in 2 m cells inside the city footprint (manifest LiDAR offset applied); the generalized massing is lowered below grade. Brick with white quoins, the glazed entrance behind four giant columns, the entablature, the attic windows and the pediment are read from Mapillary panoramas north of the building (layout references only), so opening sizes are approximate. The bowed entrance and its curved entablature are simplified to flat planes; the south and side windows are interpreted.",
+ "credits": [
+  "Brick texture: Poly Haven red_brick_03, CC0",
+  "Footprint: City of Conway GIS",
+  "Heights: USGS 3DEP LiDAR",
+  "Roof photograph: Arkansas GIS Office / The Sanborn Map Company, ADOP 2023",
+  "Layout reference: Mapillary contributors, CC BY-SA 4.0"
+ ]
+}

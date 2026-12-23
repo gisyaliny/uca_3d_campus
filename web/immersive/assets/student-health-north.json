@@ -1,0 +1,374 @@
+{
+ "id": "UCA-D52165EB",
+ "name": "Student Health Center",
+ "origin": [
+  -92.45941293135454,
+  35.07724167889858
+ ],
+ "groundNAVD88": 92.4,
+ "geoid": -27.96,
+ "along": [
+  -0.9997306711062698,
+  0.023207439527174953
+ ],
+ "scale": [
+  91101.88970313936,
+  110940.0
+ ],
+ "lidarOffset": [
+  0.5,
+  4.5
+ ],
+ "dimensions": {
+  "gables": {
+   "main": {
+    "rect": [
+     -22.8,
+     21.6,
+     -17.6,
+     3.3
+    ],
+    "axis": "s",
+    "vr": -8.0,
+    "ze": [
+     13.6,
+     13.0
+    ],
+    "zr": 17.3,
+    "hips": [
+     0.0,
+     0.0
+    ],
+    "vline": null
+   },
+   "centre": {
+    "rect": [
+     -15.0,
+     13.0,
+     -17.6,
+     3.3
+    ],
+    "axis": "s",
+    "vr": -8.0,
+    "ze": [
+     13.6,
+     13.0
+    ],
+    "zr": 18.3,
+    "hips": [
+     0.0,
+     0.0
+    ],
+    "vline": null
+   },
+   "end_e": {
+    "rect": [
+     -24.9,
+     -22.8,
+     -13.4,
+     -2.5
+    ],
+    "axis": "s",
+    "vr": -8.0,
+    "ze": [
+     15.2,
+     15.2
+    ],
+    "zr": 17.3,
+    "hips": [
+     0.0,
+     0.0
+    ],
+    "vline": null
+   },
+   "end_w": {
+    "rect": [
+     21.6,
+     24.9,
+     -13.4,
+     -2.5
+    ],
+    "axis": "s",
+    "vr": -8.0,
+    "ze": [
+     15.2,
+     15.2
+    ],
+    "zr": 17.3,
+    "hips": [
+     0.0,
+     0.0
+    ],
+    "vline": null
+   }
+  },
+  "bays": [
+   [
+    -13.7,
+    -9.9,
+    1.0,
+    4.6
+   ],
+   [
+    7.7,
+    12.1,
+    1.0,
+    4.7
+   ],
+   [
+    -13.4,
+    -9.5,
+    -20.0,
+    -15.6
+   ],
+   [
+    8.6,
+    12.3,
+    -19.7,
+    -15.6
+   ]
+  ],
+  "bayZ": 14.8,
+  "porteCochere": {
+   "rect": [
+    -6.0,
+    4.3,
+    3.3,
+    16.5
+   ],
+   "deck": [
+    4.6,
+    5.4
+   ],
+   "rail": 6.5,
+   "pier": 0.9
+  },
+  "windows": {
+   "w": 1.2,
+   "base": 1.0,
+   "rows": [
+    [
+     1.4,
+     3.4
+    ],
+    [
+     5.6,
+     8.0
+    ],
+    [
+     9.4,
+     11.6
+    ]
+   ]
+  },
+  "blockers": [
+   [
+    -22.8,
+    21.6,
+    -17.6,
+    3.3
+   ],
+   [
+    -24.9,
+    -22.8,
+    -13.4,
+    -2.5
+   ],
+   [
+    21.6,
+    24.9,
+    -13.4,
+    -2.5
+   ],
+   [
+    -13.7,
+    -9.9,
+    1.0,
+    4.6
+   ],
+   [
+    7.7,
+    12.1,
+    1.0,
+    4.7
+   ],
+   [
+    -13.4,
+    -9.5,
+    -20.0,
+    -15.6
+   ],
+   [
+    8.6,
+    12.3,
+    -19.7,
+    -15.6
+   ],
+   [
+    -6.0,
+    -5.1,
+    15.6,
+    16.5
+   ],
+   [
+    -6.0,
+    -5.1,
+    6.3,
+    7.2
+   ],
+   [
+    3.4,
+    4.3,
+    15.6,
+    16.5
+   ],
+   [
+    3.4,
+    4.3,
+    6.3,
+    7.2
+   ]
+  ]
+ },
+ "frontConstraints": [
+  {
+   "layer": "hard",
+   "check": "LiDAR median in 2 m strips across each roof within 0.8 m of the roof line (mean)",
+   "pass": true,
+   "value": {
+    "mean_abs_error_m": {
+     "main_w": 0.35,
+     "centre": 0.39
+    },
+    "strips": {
+     "main_w": 10,
+     "centre": 10
+    }
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "LiDAR median over the porte-cochere between its deck and rail (+-0.6 m)",
+   "pass": true,
+   "value": 5.39
+  },
+  {
+   "layer": "hard",
+   "check": "LiDAR p90 over each brick bay within 0.8 m of its top",
+   "pass": true,
+   "value": [
+    14.75,
+    14.75,
+    14.76,
+    14.79
+   ]
+  },
+  {
+   "layer": "hard",
+   "check": "volumes (with the porte-cochere) vs city footprint IoU >= 0.85",
+   "pass": true,
+   "value": 0.929
+  },
+  {
+   "layer": "structural",
+   "check": "window rows above the base and under the eave",
+   "pass": true,
+   "value": {
+    "w": 1.2,
+    "base": 1.0,
+    "rows": [
+     [
+      1.4,
+      3.4
+     ],
+     [
+      5.6,
+      8.0
+     ],
+     [
+      9.4,
+      11.6
+     ]
+    ]
+   }
+  }
+ ],
+ "vertices": 72516,
+ "ao": true,
+ "blockers": [
+  [
+   -22.8,
+   21.6,
+   -17.6,
+   3.3
+  ],
+  [
+   -24.9,
+   -22.8,
+   -13.4,
+   -2.5
+  ],
+  [
+   21.6,
+   24.9,
+   -13.4,
+   -2.5
+  ],
+  [
+   -13.7,
+   -9.9,
+   1.0,
+   4.6
+  ],
+  [
+   7.7,
+   12.1,
+   1.0,
+   4.7
+  ],
+  [
+   -13.4,
+   -9.5,
+   -20.0,
+   -15.6
+  ],
+  [
+   8.6,
+   12.3,
+   -19.7,
+   -15.6
+  ],
+  [
+   -6.0,
+   -5.1,
+   15.6,
+   16.5
+  ],
+  [
+   -6.0,
+   -5.1,
+   6.3,
+   7.2
+  ],
+  [
+   3.4,
+   4.3,
+   15.6,
+   16.5
+  ],
+  [
+   3.4,
+   4.3,
+   6.3,
+   7.2
+  ]
+ ],
+ "interpretation": "Volumes and roof slopes from USGS 3DEP LiDAR in 2 m cells inside the city footprint (manifest LiDAR offset applied); the generalized massing is lowered below grade. Brick with white quoins, arched ground-floor windows and the porte-cochere are read from Mapillary panoramas north of the building (layout references only), so opening sizes are approximate; the porte-cochere arches are simplified to piers and the south windows are interpreted.",
+ "credits": [
+  "Brick texture: Poly Haven red_brick_03, CC0",
+  "Footprint: City of Conway GIS",
+  "Heights: USGS 3DEP LiDAR",
+  "Roof photograph: Arkansas GIS Office / The Sanborn Map Company, ADOP 2023",
+  "Layout reference: Mapillary contributors, CC BY-SA 4.0"
+ ]
+}

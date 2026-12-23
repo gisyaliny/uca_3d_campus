@@ -1,0 +1,248 @@
+{
+ "id": "UCA-96E8526C",
+ "name": "Schichtl Studio Arts Building",
+ "origin": [
+  -92.4566112974659,
+  35.07725298213644
+ ],
+ "groundNAVD88": 91.1,
+ "geoid": -27.96,
+ "along": [
+  0.9995176413119146,
+  -0.031056154080422876
+ ],
+ "scale": [
+  91101.8318459527,
+  110940.0
+ ],
+ "lidarOffset": [
+  0.0,
+  0.0
+ ],
+ "dimensions": {
+  "gables": {
+   "main": {
+    "rect": [
+     -36.3,
+     36.3,
+     -14.5,
+     12.0
+    ],
+    "axis": "s",
+    "vr": -2.0,
+    "ze": [
+     6.2,
+     5.6
+    ],
+    "zr": 12.3,
+    "hips": [
+     0.0,
+     0.0
+    ],
+    "vline": null,
+    "cu": [
+     -18.7,
+     18.4
+    ]
+   },
+   "bay_w": {
+    "rect": [
+     -33.8,
+     -18.7,
+     2.0,
+     14.0
+    ],
+    "axis": "d",
+    "vr": -26.25,
+    "ze": [
+     6.2,
+     6.2
+    ],
+    "zr": 10.8,
+    "hips": [
+     0.0,
+     0.0
+    ],
+    "vline": null,
+    "cu": [
+     4.0,
+     14.0
+    ]
+   },
+   "bay_e": {
+    "rect": [
+     18.4,
+     33.5,
+     2.0,
+     14.0
+    ],
+    "axis": "d",
+    "vr": 25.95,
+    "ze": [
+     6.2,
+     6.2
+    ],
+    "zr": 10.8,
+    "hips": [
+     0.0,
+     0.0
+    ],
+    "vline": null,
+    "cu": [
+     4.0,
+     14.0
+    ]
+   }
+  },
+  "porch": {
+   "rect": [
+    -4.8,
+    4.8,
+    12.0,
+    15.5
+   ],
+   "cornice": 6.0,
+   "apex": 8.9,
+   "cols": [
+    -4.2,
+    -3.2,
+    3.2,
+    4.2
+   ],
+   "r": [
+    0.3,
+    0.25
+   ]
+  },
+  "dormers": [
+   -12.0,
+   -8.0,
+   6.0,
+   10.0
+  ],
+  "windows": {
+   "w": 1.4,
+   "rows": [
+    [
+     1.0,
+     3.6
+    ]
+   ],
+   "base": 0.6
+  },
+  "blockers": [
+   [
+    -36.3,
+    36.3,
+    -14.5,
+    12.0
+   ],
+   [
+    -33.8,
+    -18.7,
+    2.0,
+    14.0
+   ],
+   [
+    18.4,
+    33.5,
+    2.0,
+    14.0
+   ],
+   [
+    -4.8,
+    4.8,
+    12.0,
+    15.9
+   ]
+  ]
+ },
+ "frontConstraints": [
+  {
+   "layer": "hard",
+   "check": "LiDAR median in 2 m strips across each roof within 0.8 m of the roof line (mean)",
+   "pass": true,
+   "value": {
+    "mean_abs_error_m": {
+     "main": 0.59,
+     "bay_w": 0.29,
+     "bay_e": 0.28
+    },
+    "strips": {
+     "main": 13,
+     "bay_w": 2,
+     "bay_e": 2
+    }
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "LiDAR median over the porch between cornice - 0.8 and apex + 0.8 m",
+   "pass": true,
+   "value": 7.55
+  },
+  {
+   "layer": "hard",
+   "check": "volumes vs city footprint IoU >= 0.85",
+   "pass": true,
+   "value": 0.995
+  },
+  {
+   "layer": "regularity",
+   "check": "cross gables mirrored about s = -0.15",
+   "pass": true,
+   "value": -0.15
+  },
+  {
+   "layer": "structural",
+   "check": "window rows above the base and under the lowest eave",
+   "pass": true,
+   "value": {
+    "w": 1.4,
+    "rows": [
+     [
+      1.0,
+      3.6
+     ]
+    ],
+    "base": 0.6
+   }
+  }
+ ],
+ "vertices": 27368,
+ "ao": true,
+ "blockers": [
+  [
+   -36.3,
+   36.3,
+   -14.5,
+   12.0
+  ],
+  [
+   -33.8,
+   -18.7,
+   2.0,
+   14.0
+  ],
+  [
+   18.4,
+   33.5,
+   2.0,
+   14.0
+  ],
+  [
+   -4.8,
+   4.8,
+   12.0,
+   15.9
+  ]
+ ],
+ "interpretation": "Volumes and roof slopes from USGS 3DEP LiDAR in 2 m cells inside the city footprint; the generalized massing is lowered below grade. Brick on a white base, tall windows, the four-column porch, the white cross-gable pediments, the dormers and the white segmental-arched end gables are read from Mapillary panoramas (layout references only), so opening sizes are approximate. The porch pediment (arched in the photograph) is simplified to a triangle; the north windows are interpreted.",
+ "credits": [
+  "Brick texture: Poly Haven red_brick_03, CC0",
+  "Footprint: City of Conway GIS",
+  "Heights: USGS 3DEP LiDAR",
+  "Roof photograph: Arkansas GIS Office / The Sanborn Map Company, ADOP 2023",
+  "Layout reference: Mapillary contributors, CC BY-SA 4.0"
+ ]
+}

@@ -592,8 +592,12 @@ async function realityView(){
     window.addSurveyedFront(C,viewer,"donaghey-hall-west").then(result=>{fronts.push(result);scene.requestRender();}),
     window.addSurveyedFront(C,viewer,"mcalister-hall-north").then(result=>{fronts.push(result);scene.requestRender();}),
     window.addSurveyedFront(C,viewer,"bernard-hall-south").then(result=>{fronts.push(result);scene.requestRender();}),
-    window.addSurveyedFront(C,viewer,"harrin-hall-north").then(result=>{fronts.push(result);scene.requestRender();})]);
-  const failures=layers.map((item,i)=>item.status==="rejected"?["campus grounds","buildings","Old Main entrance","College of Business front","Irby Hall front","Conway Hall","Snow Fine Arts Center","Reynolds Performance Hall","Windgate Center","Farris Center gym","Courtway Recreation Center","Integrated Health Sciences","McCastlain Hall","Lewis Science Center","Estes Stadium","Wingo Hall","Conway Corporation Center for Sciences","Donaghey Hall","McAlister Hall","Bernard Hall","Harrin Hall"][i]:null).filter(Boolean);
+    window.addSurveyedFront(C,viewer,"harrin-hall-north").then(result=>{fronts.push(result);scene.requestRender();}),
+    window.addSurveyedFront(C,viewer,"mashburn-hall-east").then(result=>{fronts.push(result);scene.requestRender();}),
+    window.addSurveyedFront(C,viewer,"schichtl-arts-south").then(result=>{fronts.push(result);scene.requestRender();}),
+    window.addSurveyedFront(C,viewer,"mcst-north").then(result=>{fronts.push(result);scene.requestRender();}),
+    window.addSurveyedFront(C,viewer,"student-health-north").then(result=>{fronts.push(result);scene.requestRender();})]);
+  const failures=layers.map((item,i)=>item.status==="rejected"?["campus grounds","buildings","Old Main entrance","College of Business front","Irby Hall front","Conway Hall","Snow Fine Arts Center","Reynolds Performance Hall","Windgate Center","Farris Center gym","Courtway Recreation Center","Integrated Health Sciences","McCastlain Hall","Lewis Science Center","Estes Stadium","Wingo Hall","Conway Corporation Center for Sciences","Donaghey Hall","McAlister Hall","Bernard Hall","Harrin Hall","Mashburn Hall","Schichtl Studio Arts Building","Mathematics, Computer Science and Technology Building","Student Health Center"][i]:null).filter(Boolean);
   if(failures.length){layers.forEach(l=>{if(l.status==="rejected")console.error(l.reason);});notice.textContent="Unavailable: "+failures.join(", ");}
   else notice.textContent=directions();
   document.body.dataset.sceneReady=failures.length?"partial":"ready";scene.requestRender();
