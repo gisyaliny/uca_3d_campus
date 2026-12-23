@@ -351,6 +351,15 @@ Harding Plaza interactive tree comparison
   Crop and file metadata: immersive/grounds/splats/deciduous.json
 
 
+Surface materials for Virtua 0.9.9
+Poly Haven, CC0 1.0. Albedo detail, normal and roughness channels packed by tools/surfaces.mjs.
+https://polyhaven.com/a/asphalt_02
+https://polyhaven.com/a/concrete_floor_02
+https://polyhaven.com/a/concrete_wall_007
+https://polyhaven.com/a/grass_path_2
+https://polyhaven.com/license
+
+
 {
   "geometry": "Campus streets, paths, gardens, lots, water, courts and amenity positions derive from the local OpenStreetMap extracts. Ground, markings, foliage, nets and furniture other than benches, picnic tables and litter bins are editable, solid-colour meshes. Inferred details include bench orientations, court fittings, parking stripes, tree species and pavement widths.",
   "ground": "Regularized NAVD88 campus surface, 95 by 147 nodes; filtered regional elevations with small corrections at building foundations. No orthophoto or raw point cloud becomes a rendered ground material.",
