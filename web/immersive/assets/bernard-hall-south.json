@@ -1,0 +1,290 @@
+{
+ "id": "UCA-D3BBB2A2",
+ "name": "Bernard Hall",
+ "origin": [
+  -92.45674629689672,
+  35.07778287306875
+ ],
+ "groundNAVD88": 92.7,
+ "geoid": -27.96,
+ "along": [
+  0.999337141415356,
+  -0.03640436495510945
+ ],
+ "scale": [
+  91101.24026651387,
+  110940.0
+ ],
+ "lidarOffset": [
+  0.0,
+  0.0
+ ],
+ "dimensions": {
+  "wings": {
+   "west": [
+    -21.55,
+    -8.0,
+    -12.8,
+    27.3
+   ],
+   "east": [
+    8.3,
+    21.85,
+    -12.8,
+    27.3
+   ]
+  },
+  "wingZ": 12.3,
+  "bays": {
+   "west": [
+    -20.2,
+    -13.2,
+    27.3,
+    30.15
+   ],
+   "east": [
+    13.5,
+    20.5,
+    27.3,
+    30.15
+   ]
+  },
+  "bayZ": 11.9,
+  "bar": {
+   "rect": [
+    -21.7,
+    21.7,
+    -26.7,
+    -12.8
+   ],
+   "axis": "s",
+   "vr": -21.0,
+   "ze": [
+    13.0,
+    12.4
+   ],
+   "zr": 16.1,
+   "hips": [
+    5.5,
+    5.5
+   ],
+   "vline": null
+  },
+  "pavilions": {
+   "west": [
+    -21.7,
+    -8.0,
+    -30.2,
+    -26.7
+   ],
+   "east": [
+    8.3,
+    21.7,
+    -30.2,
+    -26.7
+   ]
+  },
+  "pavilionZ": [
+   12.4,
+   13.6
+  ],
+  "windows": {
+   "w": 1.0,
+   "rows": [
+    [
+     0.9,
+     2.3
+    ],
+    [
+     3.8,
+     5.2
+    ],
+    [
+     6.7,
+     8.1
+    ],
+    [
+     9.5,
+     10.9
+    ]
+   ],
+   "small": 0.7
+  },
+  "blockers": [
+   [
+    -21.55,
+    -8.0,
+    -12.8,
+    27.3
+   ],
+   [
+    8.3,
+    21.85,
+    -12.8,
+    27.3
+   ],
+   [
+    -20.2,
+    -13.2,
+    27.3,
+    30.15
+   ],
+   [
+    13.5,
+    20.5,
+    27.3,
+    30.15
+   ],
+   [
+    -21.7,
+    21.7,
+    -26.7,
+    -12.8
+   ],
+   [
+    -21.7,
+    -8.0,
+    -30.2,
+    -26.7
+   ],
+   [
+    8.3,
+    21.7,
+    -30.2,
+    -26.7
+   ]
+  ]
+ },
+ "frontConstraints": [
+  {
+   "layer": "hard",
+   "check": "LiDAR median in 2 m strips across the north bar roof within 0.8 m of the roof line (mean)",
+   "pass": true,
+   "value": {
+    "mean_abs_error_m": {
+     "bar": 0.45
+    },
+    "strips": {
+     "bar": 6
+    }
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "LiDAR median over each flat roof (wings, east stair bay) within 0.5 m of the deck",
+   "pass": true,
+   "value": {
+    "wing_w": 11.95,
+    "wing_e": 11.99,
+    "bay_e": 11.86
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "west stair bay LiDAR returns under 25 % of the east bay's (scan-line gap; the median there is wall returns), so the west bay mirrors the east",
+   "pass": true,
+   "value": {
+    "returns_w": 42,
+    "returns_e": 281
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "LiDAR median over each north pavilion between its eave and top (+-0.8 m)",
+   "pass": true,
+   "value": [
+    12.65,
+    12.98
+   ]
+  },
+  {
+   "layer": "hard",
+   "check": "volumes vs city footprint IoU >= 0.85",
+   "pass": true,
+   "value": 0.94
+  },
+  {
+   "layer": "regularity",
+   "check": "wings mirrored about the court axis",
+   "pass": true,
+   "value": 0.15
+  },
+  {
+   "layer": "structural",
+   "check": "window rows under the parapet and the bar's lower eave",
+   "pass": true,
+   "value": [
+    [
+     0.9,
+     2.3
+    ],
+    [
+     3.8,
+     5.2
+    ],
+    [
+     6.7,
+     8.1
+    ],
+    [
+     9.5,
+     10.9
+    ]
+   ]
+  }
+ ],
+ "vertices": 57348,
+ "ao": true,
+ "blockers": [
+  [
+   -21.55,
+   -8.0,
+   -12.8,
+   27.3
+  ],
+  [
+   8.3,
+   21.85,
+   -12.8,
+   27.3
+  ],
+  [
+   -20.2,
+   -13.2,
+   27.3,
+   30.15
+  ],
+  [
+   13.5,
+   20.5,
+   27.3,
+   30.15
+  ],
+  [
+   -21.7,
+   21.7,
+   -26.7,
+   -12.8
+  ],
+  [
+   -21.7,
+   -8.0,
+   -30.2,
+   -26.7
+  ],
+  [
+   8.3,
+   21.7,
+   -30.2,
+   -26.7
+  ]
+ ],
+ "interpretation": "Volumes and roof heights from USGS 3DEP LiDAR in 2 m cells inside the city footprint; the generalized massing is lowered below grade. Plain red brick, four storeys of single windows, white coping and the stair bays at the wing ends are read from Mapillary panoramas south-west of the building (layout references only), so opening sizes and pitch are approximate. Entrances are not modelled (not seen); the north bar and pavilion windows are interpreted.",
+ "credits": [
+  "Brick texture: Poly Haven red_brick_03, CC0",
+  "Footprint: City of Conway GIS",
+  "Heights: USGS 3DEP LiDAR",
+  "Roof photograph: Arkansas GIS Office / The Sanborn Map Company, ADOP 2023",
+  "Layout reference: Mapillary contributors, CC BY-SA 4.0"
+ ]
+}
