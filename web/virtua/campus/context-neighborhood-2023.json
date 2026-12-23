@@ -1,0 +1,34 @@
+{
+  "image": "context-neighborhood-2023.jpg",
+  "bounds_wgs84": [
+    -92.4735,
+    35.059,
+    -92.4405,
+    35.093
+  ],
+  "size": [
+    1500,
+    1889
+  ],
+  "attribution": "Arkansas GIS Office / The Sanborn Map Company, ADOP 2023",
+  "service": "https://gis.arkansas.gov/arcgis/rest/services/ImageServices/IMAGERY_9IN_2023/ImageServer",
+  "terms": "https://www.arcgis.com/home/item.html?id=d6f9216a30814a9f8075a96a9c11d9ff",
+  "xyz": {
+    "level": 16,
+    "x_inclusive": [
+      15933,
+      15939
+    ],
+    "y_inclusive": [
+      25937,
+      25945
+    ],
+    "tile_count": 63
+  },
+  "ground_sample_m_approx": [
+    2.0,
+    2.0
+  ],
+  "sha256": "f2cf05da1527f19edfd1adfcb15c112eda68512d7bf68d1d0514a31fc49c0247",
+  "bytes": 714930
+}

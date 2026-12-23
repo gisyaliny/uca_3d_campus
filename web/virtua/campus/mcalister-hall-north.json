@@ -1,0 +1,311 @@
+{
+ "id": "UCA-644EDCBD",
+ "name": "McAlister Hall",
+ "origin": [
+  -92.45562334240081,
+  35.07863345989356
+ ],
+ "groundNAVD88": 93.7,
+ "geoid": -27.96,
+ "along": [
+  -0.99952930274898,
+  0.030678542112329017
+ ],
+ "scale": [
+  91100.29051257942,
+  110940.0
+ ],
+ "lidarOffset": [
+  0.0,
+  0.0
+ ],
+ "dimensions": {
+  "gables": {
+   "north": {
+    "rect": [
+     -17.6,
+     8.4,
+     15.4,
+     29.0
+    ],
+    "axis": "s",
+    "vr": 22.2,
+    "ze": [
+     11.5,
+     11.4
+    ],
+    "zr": 15.2,
+    "hips": [
+     5.0,
+     0.0
+    ],
+    "vline": null
+   },
+   "south": {
+    "rect": [
+     -17.6,
+     8.4,
+     -28.4,
+     -14.8
+    ],
+    "axis": "s",
+    "vr": -21.6,
+    "ze": [
+     11.4,
+     11.4
+    ],
+    "zr": 15.3,
+    "hips": [
+     5.0,
+     0.0
+    ],
+    "vline": null
+   },
+   "spine": {
+    "rect": [
+     -5.5,
+     8.4,
+     -21.6,
+     22.2
+    ],
+    "axis": "d",
+    "vr": 0.8,
+    "ze": [
+     11.5,
+     11.3
+    ],
+    "zr": 15.2,
+    "hips": [
+     0.0,
+     0.0
+    ],
+    "vline": null,
+    "cu": [
+     -14.8,
+     15.4
+    ]
+   }
+  },
+  "pavilions": {
+   "north": [
+    -0.5,
+    8.4,
+    29.0,
+    32.4
+   ],
+   "south": [
+    -0.5,
+    8.4,
+    -32.7,
+    -28.4
+   ]
+  },
+  "pavilionZ": [
+   11.4,
+   12.8
+  ],
+  "annex": [
+   [
+    8.4,
+    17.9,
+    -4.9,
+    4.9
+   ],
+   5.4
+  ],
+  "dormers": [
+   -14.6,
+   -9.0,
+   -3.4
+  ],
+  "windows": {
+   "w": 1.1,
+   "base": 0.9,
+   "rows": [
+    [
+     1.0,
+     2.6
+    ],
+    [
+     4.6,
+     6.6
+    ],
+    [
+     7.9,
+     9.7
+    ]
+   ],
+   "annex": [
+    [
+     1.2,
+     3.4
+    ]
+   ]
+  },
+  "blockers": [
+   [
+    -17.6,
+    8.4,
+    15.4,
+    29.0
+   ],
+   [
+    -17.6,
+    8.4,
+    -28.4,
+    -14.8
+   ],
+   [
+    -5.5,
+    8.4,
+    -14.8,
+    15.4
+   ],
+   [
+    -0.5,
+    8.4,
+    29.0,
+    32.4
+   ],
+   [
+    -0.5,
+    8.4,
+    -32.7,
+    -28.4
+   ],
+   [
+    8.4,
+    17.9,
+    -4.9,
+    4.9
+   ]
+  ]
+ },
+ "frontConstraints": [
+  {
+   "layer": "hard",
+   "check": "south wing LiDAR returns under 25 % of the north wing's (coverage gap: scan lines ~13 m apart), so the south wing and pavilion mirror the north",
+   "pass": true,
+   "value": {
+    "returns_s": 667,
+    "returns_n": 7515
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "LiDAR median in 2 m strips across each covered roof within 0.8 m of the roof line (mean)",
+   "pass": true,
+   "value": {
+    "mean_abs_error_m": {
+     "north": 0.19,
+     "spine": 0.35
+    },
+    "strips": {
+     "north": 6,
+     "spine": 6
+    }
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "LiDAR median over the north stair pavilion between its eave and top (+-0.8 m)",
+   "pass": true,
+   "value": 12.09
+  },
+  {
+   "layer": "hard",
+   "check": "LiDAR median over the west annex within 0.6 m of its roof",
+   "pass": true,
+   "value": 4.88
+  },
+  {
+   "layer": "hard",
+   "check": "volumes vs city footprint IoU >= 0.85",
+   "pass": true,
+   "value": 0.982
+  },
+  {
+   "layer": "regularity",
+   "check": "wings mirrored about d = 0.3",
+   "pass": true,
+   "value": 0.3
+  },
+  {
+   "layer": "structural",
+   "check": "window rows above the base and under the eave",
+   "pass": true,
+   "value": {
+    "w": 1.1,
+    "base": 0.9,
+    "rows": [
+     [
+      1.0,
+      2.6
+     ],
+     [
+      4.6,
+      6.6
+     ],
+     [
+      7.9,
+      9.7
+     ]
+    ],
+    "annex": [
+     [
+      1.2,
+      3.4
+     ]
+    ]
+   }
+  }
+ ],
+ "vertices": 85456,
+ "ao": true,
+ "blockers": [
+  [
+   -17.6,
+   8.4,
+   15.4,
+   29.0
+  ],
+  [
+   -17.6,
+   8.4,
+   -28.4,
+   -14.8
+  ],
+  [
+   -5.5,
+   8.4,
+   -14.8,
+   15.4
+  ],
+  [
+   -0.5,
+   8.4,
+   29.0,
+   32.4
+  ],
+  [
+   -0.5,
+   8.4,
+   -32.7,
+   -28.4
+  ],
+  [
+   8.4,
+   17.9,
+   -4.9,
+   4.9
+  ]
+ ],
+ "interpretation": "Volumes and roof slopes from USGS 3DEP LiDAR in 2 m cells inside the city footprint; the generalized massing is lowered below grade. Red brick with white quoins, arched ground-floor openings, flat sash windows above and the dormers are read from Mapillary panoramas north and south-east of the building (layout references only), so opening sizes and dormer positions are approximate. The south face repeats the north front; the annex windows are interpreted.",
+ "credits": [
+  "Brick texture: Poly Haven red_brick_03, CC0",
+  "Footprint: City of Conway GIS",
+  "Heights: USGS 3DEP LiDAR",
+  "Roof photograph: Arkansas GIS Office / The Sanborn Map Company, ADOP 2023",
+  "Layout reference: Mapillary contributors, CC BY-SA 4.0"
+ ]
+}

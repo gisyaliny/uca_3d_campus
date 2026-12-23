@@ -1,0 +1,261 @@
+{
+ "id": "UCA-27769218",
+ "name": "Harrin Hall",
+ "origin": [
+  -92.45660229773698,
+  35.07860482895851
+ ],
+ "groundNAVD88": 95.6,
+ "geoid": -27.96,
+ "along": [
+  -0.9985779916438589,
+  0.05331036113662569
+ ],
+ "scale": [
+  91100.32287567157,
+  110940.0
+ ],
+ "lidarOffset": [
+  0.0,
+  0.0
+ ],
+ "dimensions": {
+  "north": [
+   [
+    -16.7,
+    16.7,
+    8.6,
+    24.1
+   ],
+   10.4
+  ],
+  "stem": [
+   [
+    -8.5,
+    7.4,
+    -5.9,
+    8.6
+   ],
+   10.1
+  ],
+  "lantern": [
+   [
+    -2.0,
+    4.0,
+    -2.0,
+    4.0
+   ],
+   [
+    10.4,
+    12.4
+   ]
+  ],
+  "gables": {
+   "south": {
+    "rect": [
+     -16.3,
+     14.6,
+     -22.0,
+     -5.9
+    ],
+    "axis": "s",
+    "vr": -13.0,
+    "ze": [
+     10.3,
+     11.4
+    ],
+    "zr": 15.7,
+    "hips": [
+     5.0,
+     8.0
+    ],
+    "vline": null
+   },
+   "cross_n": {
+    "rect": [
+     -7.0,
+     3.0,
+     -5.9,
+     -2.5
+    ],
+    "axis": "d",
+    "vr": -2.0,
+    "ze": [
+     10.4,
+     10.4
+    ],
+    "zr": 14.0,
+    "hips": [
+     0.0,
+     1.5
+    ],
+    "vline": null
+   },
+   "cross_s": {
+    "rect": [
+     -5.4,
+     3.7,
+     -24.8,
+     -20.0
+    ],
+    "axis": "d",
+    "vr": -1.0,
+    "ze": [
+     11.0,
+     11.0
+    ],
+    "zr": 13.4,
+    "hips": [
+     0.0,
+     0.0
+    ],
+    "vline": null
+   }
+  },
+  "windows": {
+   "w": 1.1,
+   "rows": [
+    [
+     1.0,
+     2.6
+    ],
+    [
+     4.2,
+     5.8
+    ],
+    [
+     7.3,
+     8.9
+    ]
+   ]
+  },
+  "blockers": [
+   [
+    -16.7,
+    16.7,
+    8.6,
+    24.1
+   ],
+   [
+    -8.5,
+    7.4,
+    -5.9,
+    8.6
+   ],
+   [
+    -16.3,
+    14.6,
+    -22.0,
+    -5.9
+   ],
+   [
+    -7.0,
+    3.0,
+    -5.9,
+    -2.5
+   ],
+   [
+    -5.4,
+    3.7,
+    -24.8,
+    -20.0
+   ]
+  ]
+ },
+ "frontConstraints": [
+  {
+   "layer": "hard",
+   "check": "LiDAR median in 2 m strips across the hipped south block within 0.8 m of the roof line (mean)",
+   "pass": true,
+   "value": {
+    "mean_abs_error_m": {
+     "south": 0.26
+    },
+    "strips": {
+     "south": 8
+    }
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "LiDAR median over the north block and the stem's flat part within 0.5 m of the deck",
+   "pass": true,
+   "value": {
+    "north": 9.88,
+    "stem": 9.52
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "LiDAR median over the roof light between its base and apex",
+   "pass": true,
+   "value": 10.77
+  },
+  {
+   "layer": "hard",
+   "check": "volumes vs city footprint IoU >= 0.85",
+   "pass": true,
+   "value": 0.988
+  },
+  {
+   "layer": "structural",
+   "check": "window rows under the eave and parapet",
+   "pass": true,
+   "value": [
+    [
+     1.0,
+     2.6
+    ],
+    [
+     4.2,
+     5.8
+    ],
+    [
+     7.3,
+     8.9
+    ]
+   ]
+  }
+ ],
+ "vertices": 34212,
+ "ao": true,
+ "blockers": [
+  [
+   -16.7,
+   16.7,
+   8.6,
+   24.1
+  ],
+  [
+   -8.5,
+   7.4,
+   -5.9,
+   8.6
+  ],
+  [
+   -16.3,
+   14.6,
+   -22.0,
+   -5.9
+  ],
+  [
+   -7.0,
+   3.0,
+   -5.9,
+   -2.5
+  ],
+  [
+   -5.4,
+   3.7,
+   -24.8,
+   -20.0
+  ]
+ ],
+ "interpretation": "Volumes and roof heights from USGS 3DEP LiDAR in 2 m cells inside the city footprint; the generalized massing is lowered below grade. No close street imagery exists for this building (nearest facing Mapillary panoramas over 100 m away behind trees), so the facades are interpreted: red brick, three storeys of white-framed windows at an assumed pitch and a centred north door. Treat walls and openings as schematic.",
+ "credits": [
+  "Brick texture: Poly Haven red_brick_03, CC0",
+  "Footprint: City of Conway GIS",
+  "Heights: USGS 3DEP LiDAR",
+  "Roof photograph: Arkansas GIS Office / The Sanborn Map Company, ADOP 2023"
+ ]
+}

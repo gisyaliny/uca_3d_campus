@@ -1,0 +1,58 @@
+{
+ "id": "UCA-01AB91D8",
+ "name": "Farris Center",
+ "origin": [
+  -92.45955131674904,
+  35.081918502640654
+ ],
+ "groundNAVD88": 95.6,
+ "geoid": -27.96,
+ "along": [
+  0.9997670468192544,
+  -0.021583607073577867
+ ],
+ "scale": [
+  91096.62223995084,
+  110940.0
+ ],
+ "lidarOffset": [
+  0.0,
+  0.0
+ ],
+ "dimensions": {
+  "gym": [
+   -35.5,
+   35.5,
+   -17.5,
+   21.5
+  ],
+  "z0": 7.0,
+  "top": 15.4
+ },
+ "frontConstraints": [
+  {
+   "layer": "hard",
+   "check": "LiDAR median inside the gym block within 0.8 m of its roof",
+   "pass": true,
+   "value": {
+    "lidar_p50": 15.41,
+    "top": 15.4
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "gym block above the 9.3 m massing roof",
+   "pass": true,
+   "value": 9.3
+  }
+ ],
+ "vertices": 4544,
+ "ao": true,
+ "blockers": [],
+ "interpretation": "Gymnasium block from USGS 3DEP LiDAR (flat roof 15.4 m) added over the generalized 9.3 m massing, which matches the lower wings. No photographs: plain metal-panel walls without openings.",
+ "credits": [
+  "Roof photograph: Arkansas GIS Office / The Sanborn Map Company, ADOP 2023",
+  "Footprint: City of Conway GIS",
+  "Heights: USGS 3DEP LiDAR"
+ ]
+}

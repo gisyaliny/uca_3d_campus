@@ -1,0 +1,354 @@
+{
+ "id": "UCA-6F949FA3",
+ "name": "Thomas C. Courtway Student Recreation Center",
+ "origin": [
+  -92.46201839422393,
+  35.07675889547892
+ ],
+ "groundNAVD88": 92.3,
+ "geoid": -27.96,
+ "along": [
+  -0.9994041034320633,
+  0.03451721372233856
+ ],
+ "scale": [
+  91102.3840386123,
+  110940.0
+ ],
+ "lidarOffset": [
+  0.0,
+  0.0
+ ],
+ "dimensions": {
+  "gables": {
+   "east": {
+    "rect": [
+     -58.2,
+     -21.5,
+     -63.9,
+     63.8
+    ],
+    "axis": "d",
+    "vr": -42.0,
+    "ze": [
+     9.0,
+     9.0
+    ],
+    "zr": 14.7,
+    "hips": [
+     0.0,
+     18.0
+    ],
+    "vline": null
+   },
+   "north": {
+    "rect": [
+     -4.8,
+     31.5,
+     26.4,
+     63.8
+    ],
+    "axis": "s",
+    "vr": 43.5,
+    "ze": [
+     10.0,
+     10.0
+    ],
+    "zr": 14.5,
+    "hips": [
+     0.0,
+     0.0
+    ],
+    "vline": [
+     26.4,
+     63.8
+    ]
+   },
+   "north_e": {
+    "rect": [
+     -21.5,
+     -4.8,
+     32.5,
+     63.8
+    ],
+    "axis": "s",
+    "vr": 43.5,
+    "ze": [
+     10.0,
+     10.0
+    ],
+    "zr": 14.5,
+    "hips": [
+     0.0,
+     0.0
+    ],
+    "vline": [
+     26.4,
+     63.8
+    ]
+   },
+   "west": {
+    "rect": [
+     31.5,
+     58.1,
+     26.6,
+     63.8
+    ],
+    "axis": "s",
+    "vr": 43.5,
+    "ze": [
+     8.8,
+     8.8
+    ],
+    "zr": 11.8,
+    "hips": [
+     0.0,
+     0.0
+    ],
+    "vline": null
+   }
+  },
+  "flat": {
+   "tower": [
+    [
+     -11.5,
+     -6.3,
+     58.8,
+     65.5
+    ],
+    16.7
+   ],
+   "tower_b": [
+    [
+     -12.3,
+     -6.0,
+     45.5,
+     58.8
+    ],
+    14.3
+   ],
+   "lobby": [
+    [
+     -21.1,
+     -12.3,
+     21.4,
+     32.5
+    ],
+    4.8
+   ]
+  },
+  "windows": {
+   "w": 2.2,
+   "rows": [
+    [
+     1.0,
+     3.4
+    ],
+    [
+     5.0,
+     7.4
+    ]
+   ],
+   "base": 0.8,
+   "eave_band": 0.6,
+   "atrium": [
+    -21.0,
+    -12.3
+   ],
+   "curtain": [
+    -6.0,
+    14.0
+   ],
+   "transom": 4.6,
+   "east_s": [
+    -54.8,
+    -49.4,
+    -44.0,
+    -38.599999999999994,
+    -33.199999999999996,
+    -27.799999999999997
+   ],
+   "north_s": [
+    16.6,
+    20.200000000000003,
+    23.8,
+    27.400000000000002
+   ],
+   "west_s": [
+    34.2,
+    37.800000000000004,
+    41.400000000000006,
+    45.0,
+    48.6,
+    52.2,
+    55.800000000000004
+   ],
+   "tower_glass": [
+    11.6,
+    16.0
+   ]
+  }
+ },
+ "frontConstraints": [
+  {
+   "layer": "hard",
+   "check": "LiDAR median in 3 m strips across each gable within 0.8 m of the roof line (mean)",
+   "pass": true,
+   "value": {
+    "mean_abs_error_m": {
+     "east": 0.19,
+     "north": 0.15,
+     "north_e": 0.17,
+     "west": 0.12
+    },
+    "strips": {
+     "east": 12,
+     "north": 12,
+     "north_e": 10,
+     "west": 12
+    }
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "LiDAR median inside each flat volume within 0.8 m of its top (tower: p90 vs its deck)",
+   "pass": true,
+   "value": {
+    "error_m": {
+     "tower": 0.04,
+     "tower_b": 0.1,
+     "lobby": 0.66
+    },
+    "lidar": {
+     "tower": 15.94,
+     "tower_b": 14.2,
+     "lobby": 4.14
+    }
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "volumes vs city footprint IoU >= 0.9",
+   "pass": true,
+   "value": 0.967
+  },
+  {
+   "layer": "regularity",
+   "check": "equal window pitch on each north face",
+   "pass": true,
+   "value": {
+    "east_s": [
+     -54.8,
+     -49.4,
+     -44.0,
+     -38.599999999999994,
+     -33.199999999999996,
+     -27.799999999999997
+    ],
+    "north_s": [
+     16.6,
+     20.200000000000003,
+     23.8,
+     27.400000000000002
+    ],
+    "west_s": [
+     34.2,
+     37.800000000000004,
+     41.400000000000006,
+     45.0,
+     48.6,
+     52.2,
+     55.800000000000004
+    ]
+   }
+  },
+  {
+   "layer": "structural",
+   "check": "windows inside their faces and clear of the curtain wall",
+   "pass": true,
+   "value": {
+    "east": [
+     -58.2,
+     -21.5
+    ],
+    "north": [
+     14.0,
+     31.5
+    ],
+    "west": [
+     31.5,
+     58.1
+    ]
+   }
+  },
+  {
+   "layer": "structural",
+   "check": "window rows above the base course and under the eave band",
+   "pass": true,
+   "value": [
+    [
+     1.0,
+     3.4
+    ],
+    [
+     5.0,
+     7.4
+    ]
+   ]
+  }
+ ],
+ "vertices": 44112,
+ "ao": true,
+ "blockers": [
+  [
+   -58.2,
+   -21.5,
+   -63.9,
+   63.8
+  ],
+  [
+   -4.8,
+   31.5,
+   26.4,
+   63.8
+  ],
+  [
+   -21.5,
+   -4.8,
+   32.5,
+   63.8
+  ],
+  [
+   31.5,
+   58.1,
+   26.6,
+   63.8
+  ],
+  [
+   -11.5,
+   -6.3,
+   58.8,
+   65.5
+  ],
+  [
+   -12.3,
+   -6.0,
+   45.5,
+   58.8
+  ],
+  [
+   -21.1,
+   -12.3,
+   21.4,
+   32.5
+  ]
+ ],
+ "interpretation": "Volumes and roof slopes from USGS 3DEP LiDAR in 3 m cells inside the city footprint; the generalized massing is lowered below grade. Brick, the two window rows, the glass atrium and curtain wall and the stair tower's glazed top are read from three Mapillary panoramas on Student Lane at 28-48 m (layout references only), so opening sizes and the curtain-wall extent are approximate. Only the north faces are detailed; the east, south and west faces are plain brick.",
+ "credits": [
+  "Brick texture: Poly Haven red_brick_03, CC0",
+  "Footprint: City of Conway GIS",
+  "Heights: USGS 3DEP LiDAR",
+  "Roof photograph: Arkansas GIS Office / The Sanborn Map Company, ADOP 2023",
+  "Layout reference: Mapillary contributors, CC BY-SA 4.0"
+ ]
+}

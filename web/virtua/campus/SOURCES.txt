@@ -1,0 +1,138 @@
+UCA Campus Atlas | December 6, 2026 release
+
+Buildings and campus boundary
+  City of Conway GIS supplied 162 of the 175 published geometries after grouping.
+  Thirteen supplemental or replacement shapes and the mapped campus boundary come
+  from OpenStreetMap. Every building record identifies its source. UCA campus,
+  Registrar and departmental references support the reviewed names and aliases.
+  https://data.conwayarkansas.gov/arcgis/rest/services/webmaps/Basic/MapServer/2
+  https://data-conwayargis.opendata.arcgis.com/
+  https://uca.edu/physicalplant/campus/campus-maps/
+  Bear Village housing reference: https://uca.edu/housing/bear-village/
+
+OpenStreetMap
+  © OpenStreetMap contributors. The OSM-derived database, including context
+  and boundary features, is available under the Open Database License 1.0.
+  Preserve attribution and the applicable license with redistributed extracts.
+  Machine-readable data is supplied alongside this notice.
+  https://www.openstreetmap.org/copyright
+  https://opendatacommons.org/licenses/odbl/1-0/
+  https://www.openstreetmap.org/relation/21115754
+
+Height estimates and terrain
+  USGS 3D Elevation Program, AR_Eastern_1_D23; December 2023–January 2024.
+  USGS public-domain source. Estimates are representative roof elevations above
+  nearby ground derived by this project. Method quality varies by building.
+  https://usgs-lidar-public.s3.amazonaws.com/AR_Eastern_1_D23/ept.json
+  https://www.usgs.gov/the-national-map-data-delivery/gis-data-download
+
+Globe imagery and vertical reference
+  USDA / USGS, The National Map, National Agriculture Imagery Program (NAIP).
+  Public-domain orthoimagery. Image acquisition date for this export unconfirmed.
+  NOAA National Geodetic Survey GEOID18, campus-center sample.
+  https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer
+  https://geodesy.noaa.gov/api/geoid/ght?lat=35.078&lon=-92.458&model=14
+
+Cesium globe software
+  CesiumJS 1.127.0. Bundled Apache 2.0 license and third-party notices are in
+  globe/vendor/LICENSE.md and globe/vendor/ThirdParty.json in the site root.
+
+Two-building photo models
+  Roof geometry derived from the USGS survey above. Local orthophoto crops
+  from Arkansas GIS Office / The Sanborn Map Company, ADOP 2023. Native
+  0.20 m pixels. The map publisher permits copying, modification and distribution.
+  Exact crop bounds, source links, registration and checksums: reality/data/imagery.json.
+  https://www.arcgis.com/home/item.html?id=d6f9216a30814a9f8075a96a9c11d9ff
+
+  Torreyson Library entrance photo: TorrLib.jpg by Ronny Willhite, 2016-08-21.
+  The photo has been resized and JPEG recompressed. This image remains available
+  under Creative Commons Attribution-ShareAlike 4.0 International.
+  https://commons.wikimedia.org/wiki/File:TorrLib.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+  Torreyson Library, current Walk and Orbit exterior: Conway footprint, campus roof
+  tiers and the south entrance photograph credited above. Recessed doors, piers,
+  round columns, arched windows and stairs are modeled in Blender. Architectural
+  dimensions and elevations away from the photographed entrance are interpreted.
+  UCA identifies the south side as the main entrance.
+  https://uca.edu/library/accessibility/1000/
+
+Campus-wide roofs, walls and landscape
+  2023 Arkansas Digital Ortho Program, Arkansas GIS Office / Sanborn, supplied
+  the ground aerial, roof chips and pilot textures. See campus-data/roofs.json
+  for per-feature registration. Roof materials are schematic where canopy
+  or shadow obscures the photographed surface.
+  https://www.arcgis.com/home/item.html?id=d6f9216a30814a9f8075a96a9c11d9ff
+
+  The six project-authored façade templates in campus-data/facades/ are
+  illustrative patterns selected by use. The library's torreyson-wall.jpg
+  is a cropped and resampled derivative of Ronny Willhite's TorrLib.jpg,
+  CC BY-SA 4.0. Its repetition illustrates the material and window bay.
+  https://commons.wikimedia.org/wiki/File:TorrLib.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+  Tree crowns are inferred from USGS 3DEP multiple-return pulses, with
+  illustrative canopy shapes. Streets, walkways and mapped greens use OSM
+  features as cited above. Extent includes the main campus and Bear Village.
+
+Campus field walk and Old Main east entrance
+  Route geometry follows connected outdoor OpenStreetMap pedestrian paths.
+  The walking profiles sample the campus 2 m bare-earth model, derived from
+  USGS 3DEP AR_Eastern_1_D23 (2023-24), in metres NAVD88.
+  See walk-data/route.json and data/terrain-detail.json for locations and methods.
+  OldMain.jpg and TorrLib.jpg by Ronny Willhite (2016), CC BY-SA 4.0.
+  The photographs were resized. The Old Main entrance panel was also cropped
+  and perspective-rectified, and is shared under the same CC BY-SA 4.0 license.
+  https://commons.wikimedia.org/wiki/File:OldMain.jpg
+  https://commons.wikimedia.org/wiki/File:TorrLib.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Studentcentercourtyard.JPG by Arraz (2008), resized under CC BY 3.0.
+  https://commons.wikimedia.org/wiki/File:Studentcentercourtyard.JPG
+  https://creativecommons.org/licenses/by/3.0/
+
+Ronnie Williams Student Center north entrance in Reality View
+  The exterior Blender model uses the City of Conway footprint and campus LiDAR
+  roof profile. The curved glazing, doors, brickwork and historical lettering
+  were interpreted from StudentCen.jpg by Ronny Willhite, August 21, 2016
+  (CC BY-SA 4.0). Door recesses, hardware, masonry joints and small fixtures
+  have estimated dimensions. The model uses its original UCA-ABCA284A feature ID.
+  https://commons.wikimedia.org/wiki/File:StudentCen.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+Campus-wide Blender building models in Orbit and Walk
+  The 175 architectural shells use City of Conway footprints and the roof
+  sources listed above. The roof images are cropped to each building for
+  streaming. Eave trim, sill depths, glazing finish and repeated bay spacing
+  are illustrative. Unknown masonry buildings receive edge trim.
+  Four buildings use perspective-corrected samples from 2016 site photographs.
+  Thompson Hall also uses the photographed south pediment and arched doorway;
+  the columns and their dimensions are interpreted from the photograph.
+  Thompson Hall and College of Business photographs by U458625 (CC BY-SA 4.0):
+  https://commons.wikimedia.org/wiki/File:Uca_thompson_20160530_125938.jpg
+  https://commons.wikimedia.org/wiki/File:Uca_college_business_20160530_130907.jpg
+  Irby Hall and Donaghey Hall photographs by Ronny Willhite (CC BY-SA 4.0):
+  https://commons.wikimedia.org/wiki/File:IrbyCoutyard.jpg
+  https://commons.wikimedia.org/wiki/File:Donaghey_Hall.jpg
+  The derived photographic textures retain CC BY-SA 4.0.
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+Modeled campus grounds
+  Placement, imagery references, photo credits and inferred features are listed in
+  immersive/grounds/sources.json. Harding Centennial Plaza uses two 2016 reference
+  views and the mapped fountain outline. Grounds and outdoor fixtures are geometry.
+
+Gaussian Splat Objects Dataset
+  Reference scans and mesh-derived examples in splat-objects/ are independent of UCA.
+  Houseplant capture: Marcel Padilla (CC BY 4.0).
+  Tree mesh: warmarine759 via odedstein-meshes (CC BY 4.0).
+  Source objects and individual metadata: https://github.com/marcelpadilla/splats/tree/main/data
+  https://creativecommons.org/licenses/by/4.0/
+
+Harding Plaza interactive tree comparison
+  Charin Rungchaowarat (promc), lawn-tree. CC0 1.0 Universal.
+  A representative outdoor tree captured in 205 photographs, cropped from the
+  trained Gaussian scene. Two mapped tree positions share this reference asset.
+  Capture location and species have not been identified as UCA specimens.
+  https://huggingface.co/datasets/promc/reconstruction-scenes/tree/main/lawn-tree
+  https://creativecommons.org/publicdomain/zero/1.0/
+  Crop and file metadata: immersive/grounds/splats/deciduous.json

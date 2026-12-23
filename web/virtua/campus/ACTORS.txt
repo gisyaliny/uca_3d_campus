@@ -1,0 +1,6 @@
+Virtual visitors are fictional. No affiliation with UCA is implied.
+Source: Microsoft Rocketbox Avatar Library, Microsoft Corporation, MIT License (see ROCKETBOX.txt).
+https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets
+Adults: Male 17, 06, 01, 12 and Female 08, 13, 17. Original meshes, rigs, textures and animation clips re-encoded by Virtua.
+Locomotion: m_walk_neutral, m_run_neutral_02, f_walk_neutral_02. Idle: m/f_idle_breathe_01. Conversations: m/f_gestic_talk_neutral_01.
+See tools/get-actors.py and tools/bake-actors.mjs for source paths and processing.

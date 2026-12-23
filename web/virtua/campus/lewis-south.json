@@ -1,0 +1,230 @@
+{
+ "id": "UCA-A2EF87F0",
+ "name": "Lewis Science Center",
+ "origin": [
+  -92.45856815536105,
+  35.08201164977073
+ ],
+ "groundNAVD88": 97.0,
+ "geoid": -27.96,
+ "along": [
+  -0.9993679842353238,
+  0.03554760308973944
+ ],
+ "scale": [
+  91096.51829178327,
+  110940.0
+ ],
+ "lidarOffset": [
+  0.0,
+  0.0
+ ],
+ "dimensions": {
+  "flat": {
+   "main": [
+    [
+     -43.5,
+     20.5,
+     -55.0,
+     46.0
+    ],
+    5.0
+   ],
+   "south_e": [
+    [
+     -37.0,
+     -34.5,
+     -67.5,
+     -55.0
+    ],
+    5.0
+   ],
+   "south_w": [
+    [
+     4.5,
+     16.5,
+     -67.5,
+     -55.0
+    ],
+    5.0
+   ],
+   "east_bump": [
+    [
+     -51.0,
+     -43.5,
+     -55.0,
+     -41.5
+    ],
+    5.0
+   ],
+   "north": [
+    [
+     -46.5,
+     47.0,
+     46.0,
+     67.5
+    ],
+    6.0
+   ],
+   "raised": [
+    [
+     -34.5,
+     4.5,
+     -67.0,
+     -55.5
+    ],
+    7.0
+   ],
+   "stair": [
+    [
+     -42.0,
+     -37.0,
+     29.0,
+     37.0
+    ],
+    7.7
+   ]
+  },
+  "arcade": {
+   "rect": [
+    -37.0,
+    16.5,
+    -70.5,
+    -67.5
+   ],
+   "top": 4.9,
+   "band": [
+    4.2,
+    4.9
+   ],
+   "n": 9,
+   "pitch": 4.3,
+   "w": 3.2,
+   "spring": 2.4,
+   "centre": -15.0
+  },
+  "arches_s": [
+   -32.2,
+   -27.9,
+   -23.6,
+   -19.3,
+   -15.0,
+   -10.7,
+   -6.4,
+   -2.1000000000000014,
+   2.1999999999999993
+  ]
+ },
+ "frontConstraints": [
+  {
+   "layer": "hard",
+   "check": "LiDAR median inside each volume within 0.8 m of its top",
+   "pass": true,
+   "value": {
+    "error_m": {
+     "main": 0.04,
+     "south_w": 0.02,
+     "east_bump": 0.06,
+     "north": 0.03,
+     "raised": 0.0,
+     "stair": 0.02,
+     "arcade": 0.02
+    },
+    "lidar_p50": {
+     "main": 5.04,
+     "south_e": null,
+     "south_w": 4.98,
+     "east_bump": 5.06,
+     "north": 6.03,
+     "raised": 7.0,
+     "stair": 7.68,
+     "arcade": 4.88
+    }
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "city footprint inside the volumes (>= 95 %; the LiDAR roofs are wider)",
+   "pass": true,
+   "value": 0.992
+  },
+  {
+   "layer": "regularity",
+   "check": "equal arch pitch centred on the raised block",
+   "pass": true,
+   "value": {
+    "pitch": 4.3,
+    "centre": -15.0
+   }
+  },
+  {
+   "layer": "structural",
+   "check": "arches inside the arcade face and under its band",
+   "pass": true,
+   "value": {
+    "first": -32.2,
+    "last": 2.1999999999999993
+   }
+  }
+ ],
+ "vertices": 31256,
+ "ao": true,
+ "blockers": [
+  [
+   -43.5,
+   20.5,
+   -55.0,
+   46.0
+  ],
+  [
+   -37.0,
+   -34.5,
+   -67.5,
+   -55.0
+  ],
+  [
+   4.5,
+   16.5,
+   -67.5,
+   -55.0
+  ],
+  [
+   -51.0,
+   -43.5,
+   -55.0,
+   -41.5
+  ],
+  [
+   -46.5,
+   47.0,
+   46.0,
+   67.5
+  ],
+  [
+   -34.5,
+   4.5,
+   -67.0,
+   -55.5
+  ],
+  [
+   -42.0,
+   -37.0,
+   29.0,
+   37.0
+  ],
+  [
+   -37.0,
+   16.5,
+   -70.5,
+   -67.5
+  ]
+ ],
+ "interpretation": "Volumes and roof heights from USGS 3DEP LiDAR in 3 m cells; the LiDAR roofs are about 4 m wider on each side than the city footprint and are followed. The generalized massing is lowered below grade. The south arcade, its cream band and the raised block behind it are read from one Mapillary panorama on Bruce Street (layout reference only), so arch sizes are approximate. The other faces are plain brick (no photographs); two roof light wells are not modelled.",
+ "credits": [
+  "Brick texture: Poly Haven red_brick_03, CC0",
+  "Footprint: City of Conway GIS",
+  "Heights: USGS 3DEP LiDAR",
+  "Roof photograph: Arkansas GIS Office / The Sanborn Map Company, ADOP 2023",
+  "Layout reference: Mapillary contributors, CC BY-SA 4.0"
+ ]
+}

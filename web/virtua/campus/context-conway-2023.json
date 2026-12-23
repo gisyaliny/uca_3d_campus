@@ -1,0 +1,40 @@
+{
+  "image": "context-conway-2023.jpg",
+  "bounds_wgs84": [
+    -92.515,
+    35.031,
+    -92.399,
+    35.121
+  ],
+  "size": [
+    2048,
+    1944
+  ],
+  "attribution": "Arkansas GIS Office / The Sanborn Map Company, ADOP 2023",
+  "service": "https://gis.arkansas.gov/arcgis/rest/services/ImageServices/IMAGERY_9IN_2023/ImageServer",
+  "terms": "https://www.arcgis.com/home/item.html?id=d6f9216a30814a9f8075a96a9c11d9ff",
+  "xyz": {
+    "level": 15,
+    "x_inclusive": [
+      7963,
+      7973
+    ],
+    "y_inclusive": [
+      12965,
+      12975
+    ],
+    "tile_count": 121
+  },
+  "ground_sample_m_approx": [
+    5.16,
+    5.14
+  ],
+  "sha256": "69be9fd0a90f088355e24811b5f8f9c90012c4ca6df61ec6b43dbf358f32240d",
+  "bytes": 1068665,
+  "preview_image": "context-conway-preview.jpg",
+  "preview_size": [
+    1280,
+    1215
+  ],
+  "preview_bytes": 377928
+}

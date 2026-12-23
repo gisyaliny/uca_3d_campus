@@ -1,0 +1,413 @@
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+Copyright 2010-2020 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved. Source is a trademark of Adobe in the United States and/or other countries.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+Copyright 2014 The Source Serif 4 Project Authors (https://github.com/adobe-fonts/source-serif)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+UCA Campus Atlas | December 6, 2026 release
+
+Buildings and campus boundary
+  City of Conway GIS supplied 162 of the 175 published geometries after grouping.
+  Thirteen supplemental or replacement shapes and the mapped campus boundary come
+  from OpenStreetMap. Every building record identifies its source. UCA campus,
+  Registrar and departmental references support the reviewed names and aliases.
+  https://data.conwayarkansas.gov/arcgis/rest/services/webmaps/Basic/MapServer/2
+  https://data-conwayargis.opendata.arcgis.com/
+  https://uca.edu/physicalplant/campus/campus-maps/
+  Bear Village housing reference: https://uca.edu/housing/bear-village/
+
+OpenStreetMap
+  © OpenStreetMap contributors. The OSM-derived database, including context
+  and boundary features, is available under the Open Database License 1.0.
+  Preserve attribution and the applicable license with redistributed extracts.
+  Machine-readable data is supplied alongside this notice.
+  https://www.openstreetmap.org/copyright
+  https://opendatacommons.org/licenses/odbl/1-0/
+  https://www.openstreetmap.org/relation/21115754
+
+Height estimates and terrain
+  USGS 3D Elevation Program, AR_Eastern_1_D23; December 2023–January 2024.
+  USGS public-domain source. Estimates are representative roof elevations above
+  nearby ground derived by this project. Method quality varies by building.
+  https://usgs-lidar-public.s3.amazonaws.com/AR_Eastern_1_D23/ept.json
+  https://www.usgs.gov/the-national-map-data-delivery/gis-data-download
+
+Globe imagery and vertical reference
+  USDA / USGS, The National Map, National Agriculture Imagery Program (NAIP).
+  Public-domain orthoimagery. Image acquisition date for this export unconfirmed.
+  NOAA National Geodetic Survey GEOID18, campus-center sample.
+  https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer
+  https://geodesy.noaa.gov/api/geoid/ght?lat=35.078&lon=-92.458&model=14
+
+Cesium globe software
+  CesiumJS 1.127.0. Bundled Apache 2.0 license and third-party notices are in
+  globe/vendor/LICENSE.md and globe/vendor/ThirdParty.json in the site root.
+
+Two-building photo models
+  Roof geometry derived from the USGS survey above. Local orthophoto crops
+  from Arkansas GIS Office / The Sanborn Map Company, ADOP 2023. Native
+  0.20 m pixels. The map publisher permits copying, modification and distribution.
+  Exact crop bounds, source links, registration and checksums: reality/data/imagery.json.
+  https://www.arcgis.com/home/item.html?id=d6f9216a30814a9f8075a96a9c11d9ff
+
+  Torreyson Library entrance photo: TorrLib.jpg by Ronny Willhite, 2016-08-21.
+  The photo has been resized and JPEG recompressed. This image remains available
+  under Creative Commons Attribution-ShareAlike 4.0 International.
+  https://commons.wikimedia.org/wiki/File:TorrLib.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+  Torreyson Library, current Walk and Orbit exterior: Conway footprint, campus roof
+  tiers and the south entrance photograph credited above. Recessed doors, piers,
+  round columns, arched windows and stairs are modeled in Blender. Architectural
+  dimensions and elevations away from the photographed entrance are interpreted.
+  UCA identifies the south side as the main entrance.
+  https://uca.edu/library/accessibility/1000/
+
+Campus-wide roofs, walls and landscape
+  2023 Arkansas Digital Ortho Program, Arkansas GIS Office / Sanborn, supplied
+  the ground aerial, roof chips and pilot textures. See campus-data/roofs.json
+  for per-feature registration. Roof materials are schematic where canopy
+  or shadow obscures the photographed surface.
+  https://www.arcgis.com/home/item.html?id=d6f9216a30814a9f8075a96a9c11d9ff
+
+  The six project-authored façade templates in campus-data/facades/ are
+  illustrative patterns selected by use. The library's torreyson-wall.jpg
+  is a cropped and resampled derivative of Ronny Willhite's TorrLib.jpg,
+  CC BY-SA 4.0. Its repetition illustrates the material and window bay.
+  https://commons.wikimedia.org/wiki/File:TorrLib.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+  Tree crowns are inferred from USGS 3DEP multiple-return pulses, with
+  illustrative canopy shapes. Streets, walkways and mapped greens use OSM
+  features as cited above. Extent includes the main campus and Bear Village.
+
+Campus field walk and Old Main east entrance
+  Route geometry follows connected outdoor OpenStreetMap pedestrian paths.
+  The walking profiles sample the campus 2 m bare-earth model, derived from
+  USGS 3DEP AR_Eastern_1_D23 (2023-24), in metres NAVD88.
+  See walk-data/route.json and data/terrain-detail.json for locations and methods.
+  OldMain.jpg and TorrLib.jpg by Ronny Willhite (2016), CC BY-SA 4.0.
+  The photographs were resized. The Old Main entrance panel was also cropped
+  and perspective-rectified, and is shared under the same CC BY-SA 4.0 license.
+  https://commons.wikimedia.org/wiki/File:OldMain.jpg
+  https://commons.wikimedia.org/wiki/File:TorrLib.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Studentcentercourtyard.JPG by Arraz (2008), resized under CC BY 3.0.
+  https://commons.wikimedia.org/wiki/File:Studentcentercourtyard.JPG
+  https://creativecommons.org/licenses/by/3.0/
+
+Ronnie Williams Student Center north entrance in Reality View
+  The exterior Blender model uses the City of Conway footprint and campus LiDAR
+  roof profile. The curved glazing, doors, brickwork and historical lettering
+  were interpreted from StudentCen.jpg by Ronny Willhite, August 21, 2016
+  (CC BY-SA 4.0). Door recesses, hardware, masonry joints and small fixtures
+  have estimated dimensions. The model uses its original UCA-ABCA284A feature ID.
+  https://commons.wikimedia.org/wiki/File:StudentCen.jpg
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+Campus-wide Blender building models in Orbit and Walk
+  The 175 architectural shells use City of Conway footprints and the roof
+  sources listed above. The roof images are cropped to each building for
+  streaming. Eave trim, sill depths, glazing finish and repeated bay spacing
+  are illustrative. Unknown masonry buildings receive edge trim.
+  Four buildings use perspective-corrected samples from 2016 site photographs.
+  Thompson Hall also uses the photographed south pediment and arched doorway;
+  the columns and their dimensions are interpreted from the photograph.
+  Thompson Hall and College of Business photographs by U458625 (CC BY-SA 4.0):
+  https://commons.wikimedia.org/wiki/File:Uca_thompson_20160530_125938.jpg
+  https://commons.wikimedia.org/wiki/File:Uca_college_business_20160530_130907.jpg
+  Irby Hall and Donaghey Hall photographs by Ronny Willhite (CC BY-SA 4.0):
+  https://commons.wikimedia.org/wiki/File:IrbyCoutyard.jpg
+  https://commons.wikimedia.org/wiki/File:Donaghey_Hall.jpg
+  The derived photographic textures retain CC BY-SA 4.0.
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+Modeled campus grounds
+  Placement, imagery references, photo credits and inferred features are listed in
+  immersive/grounds/sources.json. Harding Centennial Plaza uses two 2016 reference
+  views and the mapped fountain outline. Grounds and outdoor fixtures are geometry.
+
+Gaussian Splat Objects Dataset
+  Reference scans and mesh-derived examples in splat-objects/ are independent of UCA.
+  Houseplant capture: Marcel Padilla (CC BY 4.0).
+  Tree mesh: warmarine759 via odedstein-meshes (CC BY 4.0).
+  Source objects and individual metadata: https://github.com/marcelpadilla/splats/tree/main/data
+  https://creativecommons.org/licenses/by/4.0/
+
+Harding Plaza interactive tree comparison
+  Charin Rungchaowarat (promc), lawn-tree. CC0 1.0 Universal.
+  A representative outdoor tree captured in 205 photographs, cropped from the
+  trained Gaussian scene. Two mapped tree positions share this reference asset.
+  Capture location and species have not been identified as UCA specimens.
+  https://huggingface.co/datasets/promc/reconstruction-scenes/tree/main/lawn-tree
+  https://creativecommons.org/publicdomain/zero/1.0/
+  Crop and file metadata: immersive/grounds/splats/deciduous.json
+
+
+{
+  "geometry": "Campus streets, paths, gardens, lots, water, courts and amenity positions derive from the local OpenStreetMap extracts. Ground, markings, foliage, nets and furniture other than benches, picnic tables and litter bins are editable, solid-colour meshes. Inferred details include bench orientations, court fittings, parking stripes, tree species and pavement widths.",
+  "ground": "Regularized NAVD88 campus surface, 95 by 147 nodes; filtered regional elevations with small corrections at building foundations. No orthophoto or raw point cloud becomes a rendered ground material.",
+  "ground_finish": "A repeatable 2.56 m grass patch uses oriented Gaussian blade kernels. Diffused contact fields follow the 175 published campus footprints and the modeled street, path, parking and forecourt paving. Grass wear and foundation tint are visual interpretations, not measured vegetation or lighting.",
+  "shrubs": "Forty interpreted evergreen plantings at Harding Centennial Plaza and the Student Center use rounded geometry and a shared, procedurally generated Gaussian leaf model. Their layout follows the campus reference photographs. No shrub was reconstructed from a scan.",
+  "canopy": "The campus crown inventory provides center, diameter and height. Mapped trunks and crowns are displayed using three interpreted broadleaf architectures informed by the public Student Center courtyard and Irby Courtyard photographs below. Trunk taper, limb structure, individual leaf sprays and color are illustrative. Species were not identified. The web library contains three geometric distances for each of the three forms. Leaves are two-sided meshes without image textures.",
+  "street_lighting": "OpenStreetMap maps 25 campus lamps; those are modelled in place. The remaining road lights and path lamps in street-lamps.glb are an interpreted layout generated along mapped street and path centrelines (about 36 m and 22 m spacing), clear of buildings, carriageways, pitches, water and mapped woodland. Positions, spacing and fixture designs are illustrative, not surveyed.",
+  "street_furniture": "The 43 OpenStreetMap benches, 14 picnic tables and 32 waste baskets and recycling points use CC0 models, instanced in street-furniture.glb: an assembled backed bench from Poly Haven Modular Street Seating, the Poly Haven Wooden Picnic Table, shortened to 2.4 m, and the Modern Wastebin from Blend Swap Viennese Iconic Street Objects, scaled to 1.04 m and painted dark green-grey. Each sits at its mapped node, long side along the nearest mapped path; benches face that path. Models are decimated and their textures reduced. The designs are generic, not the campus fixtures.",
+  "sun_shadows": "surface-shadow.jpg holds ground shadows for the scene's fixed evening sun, computed from the published footprints extruded to their display heights and from the mapped tree crowns treated as ellipsoids. Shadows fall on the local grade; building-on-building shadows are not included. A visual interpretation, not measured light.",
+  "sources": [
+    {"name":"OpenStreetMap contributors","uses":"Mapped street and path centerlines, pavement surfaces, marked crossing locations and patterns, sports tags and furniture locations. Curb profiles, drainage gutters, sidewalk joints, paver borders and stripe dimensions are generalized design details.","url":"https://www.openstreetmap.org/copyright"},
+    {"name":"Arkansas GIS Office / Sanborn 2023 ADOP","uses":"Visual alignment of pitch direction, track, campus promenades and Student Center apron","url":"https://gis.arkansas.gov/arcgis/rest/services/ImageServices/IMAGERY_9IN_2023/ImageServer"},
+    {"name":"UCA Athletics, Estes Stadium","uses":"Five-yard purple and gray sections and black end zones, abstracted field markings","url":"https://ucasports.com/news/2011/4/1/FB_0401113911.aspx"},
+    {"name":"Estes Stadium, Ronny Willhite","uses":"Reference for field-side fixture palette and campus grounds; no image embedded","url":"https://commons.wikimedia.org/wiki/File:Estesstadium.jpg"},
+    {"name":"Student Center courtyard, Arraz","uses":"Bench silhouettes, timber seats on metal frames, lawn and path treatment","url":"https://commons.wikimedia.org/wiki/File:Studentcentercourtyard.JPG"},
+    {"name":"Student Center north approach, Ronny Willhite","uses":"Entrance apron, promenade and low foundation planting","url":"https://commons.wikimedia.org/wiki/File:StudentCen.jpg"},
+    {"name":"Irby Courtyard, Ronny Willhite","uses":"Brick walkways, garden edges, dark outdoor rail and metal finish","url":"https://commons.wikimedia.org/wiki/File:IrbyCoutyard.jpg"},
+    {"name":"Harding Centennial Plaza, UCA Magazine","uses":"Identification of the plaza and its fountain","url":"https://uca.edu/magazine/then-now/"},
+    {"name":"Harding Centennial Plaza photographs","uses":"Reference for arcaded wall, coping and fountain jets","url":"https://commons.wikimedia.org/wiki/File:CenPlaza.jpg","second":"https://commons.wikimedia.org/wiki/File:Uca_fountain_20160530_130527.jpg"},
+    {"name":"Modular Street Seating, Stuart Attenborrow (Poly Haven, CC0)","uses":"Bench model","url":"https://polyhaven.com/a/modular_street_seating"},
+    {"name":"Wooden Picnic Table, Ulan Cabanilla (Poly Haven, CC0)","uses":"Picnic table model","url":"https://polyhaven.com/a/wooden_picnic_table"},
+    {"name":"Viennese Iconic Street Objects, simonrepp (Blend Swap, CC0)","uses":"Litter bin model (Modern Wastebin)","url":"https://blendswap.com/blend/12738"}
+  ]
+}
+
+
+{"survey":"USGS 3DEP AR_Eastern_1_D23","interpretation":"LiDAR fixes crown position, height and radius. Branching, individual leaves and tree species are illustrative.","foliage":{"author":"para","source":"https://opengameart.org/content/paramecijs-vegetation-base-texture-pack","license":"CC0 1.0","files":["10","14","17","30"]},"bark":{"author":"Rob Tuytel / Poly Haven","source":"https://polyhaven.com/a/bark_brown_02","license":"CC0 1.0"},"canonical_radius_m":5.0,"canonical_height_m":14.0,"triangles_per_close_model":[2932,2932,2932]}
+
+Virtual visitors are fictional. No affiliation with UCA is implied.
+Source: Microsoft Rocketbox Avatar Library, Microsoft Corporation, MIT License (see ROCKETBOX.txt).
+https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets
+Adults: Male 17, 06, 01, 12 and Female 08, 13, 17. Original meshes, rigs, textures and animation clips re-encoded by Virtua.
+Locomotion: m_walk_neutral, m_run_neutral_02, f_walk_neutral_02. Idle: m/f_idle_breathe_01. Conversations: m/f_gestic_talk_neutral_01.
+See tools/get-actors.py and tools/bake-actors.mjs for source paths and processing.
+
+
+MIT License
+
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Meshoptimizer decoder Copyright (c) 2016-2024 Arseny Kapoulkine. Distributed under the MIT license reproduced above.

@@ -1,0 +1,352 @@
+{
+ "id": "UCA-1CF63585",
+ "name": "College of Business",
+ "origin": [
+  -92.45574103863684,
+  35.076604901183465
+ ],
+ "groundNAVD88": 91.8,
+ "geoid": -27.96,
+ "along": [
+  0.021462200074403325,
+  0.9997696604558304
+ ],
+ "scale": [
+  91102.55601117901,
+  110940.0
+ ],
+ "levels": {
+  "base_top": 1.52,
+  "l1_sill": 0.79,
+  "l1_spring": 2.71,
+  "belt": [
+   5.24,
+   5.42
+  ],
+  "l2_sill": 5.43,
+  "l2_head": 7.84,
+  "l2_lintel": 8.11,
+  "l3_sill": 10.06,
+  "l3_head": 11.93,
+  "l3_lintel": 12.26,
+  "frieze": 13.18,
+  "eave": 14.05
+ },
+ "dimensions": {
+  "window": 1.09,
+  "wing_windows": [
+   26.03,
+   29.6,
+   33.11
+  ],
+  "bay_windows": [
+   15.42,
+   17.87
+  ],
+  "bay_window": 1.07,
+  "columns_s": [
+   9.54,
+   3.24
+  ],
+  "column_d": 21.85,
+  "column_r": 0.48,
+  "return_windows_d": [
+   17.33,
+   21.43
+  ]
+ },
+ "camera": {
+  "f": 3896.7438748847594,
+  "k1": 0.10752363204498441,
+  "angles": [
+   4.252569643464463,
+   -1.9620350319779922,
+   -0.06725001398170474
+  ],
+  "C": [
+   5.108667561485355,
+   96.69022392496535,
+   1.9055901702639082
+  ],
+  "rms": 6.162991795275329
+ },
+ "frontConstraints": [
+  {
+   "layer": "survey",
+   "check": "camera resection RMS <= 8 px (nine footprint corners)",
+   "pass": true,
+   "value": 6.2
+  },
+  {
+   "layer": "consensus",
+   "check": "pediment apex: photo vs LiDAR within 0.3 m",
+   "pass": true,
+   "value": {
+    "photo": 19.24,
+    "lidar": 19.25
+   }
+  },
+  {
+   "layer": "consensus",
+   "check": "front axis: photo axis on the footprint mirror line within 0.25 m",
+   "pass": true,
+   "value": 0.12
+  },
+  {
+   "layer": "consensus",
+   "check": "frieze line: camera unknown vs middle-bay pick (reported)",
+   "pass": true,
+   "value": {
+    "wing": 13.03,
+    "middle": 13.32
+   }
+  },
+  {
+   "layer": "regularity",
+   "check": "wing window 1 mirror residual <= 0.3 m",
+   "pass": true,
+   "value": 0.04
+  },
+  {
+   "layer": "regularity",
+   "check": "wing window 2 mirror residual <= 0.3 m",
+   "pass": true,
+   "value": 0.06
+  },
+  {
+   "layer": "regularity",
+   "check": "wing window 3 mirror residual <= 0.3 m",
+   "pass": true,
+   "value": 0.09
+  },
+  {
+   "layer": "regularity",
+   "check": "column pair 1 mirror residual <= 0.35 m (on the LiDAR column line)",
+   "pass": true,
+   "value": -0.07
+  },
+  {
+   "layer": "regularity",
+   "check": "column pair 2 mirror residual <= 0.35 m (on the LiDAR column line)",
+   "pass": true,
+   "value": 0.19
+  },
+  {
+   "layer": "regularity",
+   "check": "l1_sill: wing vs middle bay within 0.2 m",
+   "pass": true,
+   "value": [
+    0.77,
+    0.8
+   ]
+  },
+  {
+   "layer": "regularity",
+   "check": "l1_spring: wing vs middle bay within 0.2 m",
+   "pass": true,
+   "value": [
+    2.63,
+    2.78
+   ]
+  },
+  {
+   "layer": "regularity",
+   "check": "l2_sill: wing vs middle bay within 0.2 m",
+   "pass": true,
+   "value": [
+    5.5,
+    5.36
+   ]
+  },
+  {
+   "layer": "regularity",
+   "check": "l2_head: wing vs middle bay within 0.2 m",
+   "pass": true,
+   "value": [
+    7.89,
+    7.8
+   ]
+  },
+  {
+   "layer": "regularity",
+   "check": "l3_sill: wing vs middle bay within 0.2 m",
+   "pass": true,
+   "value": [
+    10.09,
+    10.04
+   ]
+  },
+  {
+   "layer": "regularity",
+   "check": "l3_head: wing vs middle bay within 0.2 m",
+   "pass": true,
+   "value": [
+    11.98,
+    11.87
+   ]
+  },
+  {
+   "layer": "survey",
+   "check": "arched-window radius = half its width within 0.12 m",
+   "pass": true,
+   "value": [
+    0.6,
+    0.63
+   ]
+  },
+  {
+   "layer": "structural",
+   "check": "storeys: L1 openings under the belt, L2 under L3 sill, L3 under the frieze",
+   "pass": true,
+   "value": {
+    "l1_crown": 3.31,
+    "belt": 5.24,
+    "l2_lintel": 8.11,
+    "l3_sill": 10.06,
+    "l3_lintel": 12.26,
+    "frieze": 13.18
+   }
+  },
+  {
+   "layer": "structural",
+   "check": "columns clear of the curved glass by >= 0.3 m",
+   "pass": true,
+   "value": 0.54
+  },
+  {
+   "layer": "hard",
+   "check": "column line behind the LiDAR pediment front edge",
+   "pass": true,
+   "value": [
+    21.85,
+    22.6
+   ]
+  },
+  {
+   "layer": "hard",
+   "check": "eave at the LiDAR eave height",
+   "pass": true,
+   "value": 14.05
+  }
+ ],
+ "vertices": 87152,
+ "ao": true,
+ "blockers": [
+  [
+   9.17,
+   12.74,
+   15.51,
+   15.93
+  ],
+  [
+   12.62,
+   13.55,
+   15.51,
+   16.74
+  ],
+  [
+   13.43,
+   19.77,
+   16.32,
+   16.74
+  ],
+  [
+   19.65,
+   20.58,
+   15.51,
+   16.74
+  ],
+  [
+   20.46,
+   23.57,
+   15.51,
+   15.93
+  ],
+  [
+   23.27,
+   23.57,
+   15.51,
+   23.24
+  ],
+  [
+   23.27,
+   35.36,
+   22.82,
+   23.24
+  ],
+  [
+   -12.74,
+   -9.17,
+   15.51,
+   15.93
+  ],
+  [
+   -13.55,
+   -12.62,
+   15.51,
+   16.74
+  ],
+  [
+   -19.77,
+   -13.43,
+   16.32,
+   16.74
+  ],
+  [
+   -20.58,
+   -19.65,
+   15.51,
+   16.74
+  ],
+  [
+   -23.57,
+   -20.46,
+   15.51,
+   15.93
+  ],
+  [
+   -23.57,
+   -23.27,
+   15.51,
+   23.24
+  ],
+  [
+   -35.36,
+   -23.27,
+   22.82,
+   23.24
+  ],
+  [
+   -10.27,
+   -8.81,
+   21.12,
+   22.58
+  ],
+  [
+   -3.97,
+   -2.51,
+   21.12,
+   22.58
+  ],
+  [
+   2.51,
+   3.97,
+   21.12,
+   22.58
+  ],
+  [
+   8.81,
+   10.27,
+   21.12,
+   22.58
+  ]
+ ],
+ "interpretation": "Dimensions are pixel picks on the near-frontal 2016 photograph intersected with their own wall planes through a resected camera; footprint fixes wall lines, LiDAR fixes the pediment front, apex and eave. Halves are mirrored; window muntins, cornice profiles and the glass grid are representative. Lawn lamp posts are not modelled.",
+ "credits": [
+  "Roof photograph: Arkansas GIS Office / The Sanborn Map Company, ADOP 2023",
+  "Photograph: U458625, 2016-05-30, Wikimedia Commons, CC BY-SA 4.0 (measurements only)",
+  "Brick texture: Poly Haven red_brick_03, CC0",
+  "Footprint: City of Conway GIS",
+  "Heights: USGS 3DEP LiDAR"
+ ]
+}
