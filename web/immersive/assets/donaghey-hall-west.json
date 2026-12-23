@@ -1,0 +1,190 @@
+{
+ "id": "UCA-9F74DEB7",
+ "name": "Donaghey Hall",
+ "origin": [
+  -92.45367017437808,
+  35.080712071734865
+ ],
+ "groundNAVD88": 93.3,
+ "geoid": -27.96,
+ "along": [
+  -0.026400021075487796,
+  -0.999651458703089
+ ],
+ "scale": [
+  91097.98591218091,
+  110940.0
+ ],
+ "lidarOffset": [
+  -1.0,
+  1.5
+ ],
+ "dimensions": {
+  "gables": {
+   "west": {
+    "rect": [
+     -24.0,
+     32.7,
+     7.6,
+     23.6
+    ],
+    "axis": "s",
+    "vr": 15.9,
+    "ze": [
+     16.0,
+     16.0
+    ],
+    "zr": 21.5,
+    "hips": [
+     0.0,
+     2.0
+    ],
+    "vline": null
+   },
+   "north": {
+    "rect": [
+     -32.0,
+     -16.0,
+     -27.0,
+     15.0
+    ],
+    "axis": "d",
+    "vr": -24.0,
+    "ze": [
+     16.9,
+     16.9
+    ],
+    "zr": 21.3,
+    "hips": [
+     2.0,
+     0.0
+    ],
+    "vline": null
+   }
+  },
+  "shop": {
+   "z": [
+    0.3,
+    4.1
+   ],
+   "band": [
+    4.3,
+    5.0
+   ],
+   "pier": 1.2,
+   "bay": 6.3
+  },
+  "windows": {
+   "w": 1.4,
+   "rows": [
+    [
+     5.7,
+     7.2
+    ],
+    [
+     8.45,
+     9.95
+    ],
+    [
+     11.2,
+     12.7
+    ],
+    [
+     13.95,
+     15.3
+    ]
+   ],
+   "ground": [
+    [
+     1.0,
+     2.8
+    ]
+   ],
+   "pitch": 3.15
+  }
+ },
+ "frontConstraints": [
+  {
+   "layer": "hard",
+   "check": "LiDAR median in 2 m strips across each roof within 0.8 m of the roof line (mean)",
+   "pass": true,
+   "value": {
+    "mean_abs_error_m": {
+     "west": 0.27,
+     "north": 0.47
+    },
+    "strips": {
+     "west": 8,
+     "north": 8
+    }
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "volumes vs city footprint IoU >= 0.85 (the chamfered north-west corner is squared)",
+   "pass": true,
+   "value": 0.855
+  },
+  {
+   "layer": "structural",
+   "check": "storefronts under the sign band; window rows above it and under the eave",
+   "pass": true,
+   "value": {
+    "shop": {
+     "z": [
+      0.3,
+      4.1
+     ],
+     "band": [
+      4.3,
+      5.0
+     ],
+     "pier": 1.2,
+     "bay": 6.3
+    },
+    "rows": [
+     [
+      5.7,
+      7.2
+     ],
+     [
+      8.45,
+      9.95
+     ],
+     [
+      11.2,
+      12.7
+     ],
+     [
+      13.95,
+      15.3
+     ]
+    ]
+   }
+  }
+ ],
+ "vertices": 70216,
+ "ao": true,
+ "blockers": [
+  [
+   -24.0,
+   32.7,
+   7.6,
+   23.6
+  ],
+  [
+   -32.0,
+   -16.0,
+   -27.0,
+   15.0
+  ]
+ ],
+ "interpretation": "Two pitched wings from USGS 3DEP LiDAR in 2 m cells, placed with the manifest LiDAR offset; the generalized massing is lowered below grade. The storefronts, sign band and window rows on Donaghey Avenue are read from Mapillary panoramas (layout references only), so opening sizes are approximate; the other faces repeat the window rows. The rounded north-west corner is squared off and shop signs are not reproduced.",
+ "credits": [
+  "Brick texture: Poly Haven red_brick_03, CC0",
+  "Footprint: City of Conway GIS",
+  "Heights: USGS 3DEP LiDAR",
+  "Roof photograph: Arkansas GIS Office / The Sanborn Map Company, ADOP 2023",
+  "Layout reference: Mapillary contributors, CC BY-SA 4.0"
+ ]
+}

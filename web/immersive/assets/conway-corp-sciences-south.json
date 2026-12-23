@@ -1,0 +1,256 @@
+{
+ "id": "UCA-25B790B9",
+ "name": "Conway Corporation Center for Sciences",
+ "origin": [
+  -92.45769887845412,
+  35.081528584465524
+ ],
+ "groundNAVD88": 98.3,
+ "geoid": -27.96,
+ "along": [
+  0.9994383916490421,
+  -0.03350971945534526
+ ],
+ "scale": [
+  91097.09791250623,
+  110940.0
+ ],
+ "lidarOffset": [
+  3.0,
+  4.0
+ ],
+ "dimensions": {
+  "gables": {
+   "main": {
+    "rect": [
+     -24.75,
+     27.75,
+     -14.5,
+     10.5
+    ],
+    "axis": "s",
+    "vr": -2.0,
+    "ze": [
+     13.8,
+     13.8
+    ],
+    "zr": 17.2,
+    "hips": [
+     0.0,
+     0.0
+    ],
+    "vline": null
+   },
+   "pav_w": {
+    "rect": [
+     -33.5,
+     -16.0,
+     -17.0,
+     13.5
+    ],
+    "axis": "d",
+    "vr": -24.75,
+    "ze": [
+     13.8,
+     13.8
+    ],
+    "zr": 17.1,
+    "hips": [
+     7.0,
+     8.0
+    ],
+    "vline": null
+   },
+   "pav_e": {
+    "rect": [
+     19.0,
+     36.5,
+     -17.0,
+     13.5
+    ],
+    "axis": "d",
+    "vr": 27.75,
+    "ze": [
+     13.8,
+     13.8
+    ],
+    "zr": 17.1,
+    "hips": [
+     7.0,
+     8.0
+    ],
+    "vline": null
+   }
+  },
+  "bay": {
+   "rect": [
+    -3.0,
+    6.0,
+    10.5,
+    11.3
+   ],
+   "top": 13.8,
+   "apex": 16.4
+  },
+  "north": {
+   "rect": [
+    -4.0,
+    7.0,
+    -17.0,
+    -14.5
+   ],
+   "top": 9.2
+  },
+  "cupola": {
+   "rect": [
+    -0.30000000000000004,
+    3.3,
+    -3.8,
+    -0.2
+   ],
+   "z": [
+    16.6,
+    19.0
+   ],
+   "top": 19.8
+  },
+  "windows": {
+   "w": 1.2,
+   "base": 1.0,
+   "arch": [
+    1.4,
+    3.1
+   ],
+   "upper": [
+    [
+     5.3,
+     7.5
+    ],
+    [
+     9.3,
+     11.5
+    ]
+   ],
+   "pitch": 3.3
+  }
+ },
+ "frontConstraints": [
+  {
+   "layer": "hard",
+   "check": "LiDAR median in 2 m strips across each roof within 0.8 m of the roof line (mean)",
+   "pass": true,
+   "value": {
+    "mean_abs_error_m": {
+     "main": 0.72,
+     "pav_e": 0.64
+    },
+    "strips": {
+     "main": 12,
+     "pav_e": 8
+    }
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "west pavilion LiDAR returns under 25 % of the east pavilion's (coverage gap), so pav_w mirrors pav_e",
+   "pass": true,
+   "value": {
+    "returns_w": 940,
+    "returns_e": 9530
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "LiDAR median over the north entrance block within 0.8 m of its top",
+   "pass": true,
+   "value": 9.23
+  },
+  {
+   "layer": "hard",
+   "check": "LiDAR median over the cupola between its cornice - 0.8 and cap + 0.8 m",
+   "pass": true,
+   "value": 19.23
+  },
+  {
+   "layer": "hard",
+   "check": "city footprint inside the volumes (>= 95 %; the LiDAR pavilions project further) and volumes <= 25 % beyond it",
+   "pass": true,
+   "value": {
+    "inside": 0.982,
+    "beyond": 0.194
+   }
+  },
+  {
+   "layer": "regularity",
+   "check": "end pavilions mirrored about the cupola axis",
+   "pass": true,
+   "value": 1.5
+  },
+  {
+   "layer": "structural",
+   "check": "window rows above the base and under the eave",
+   "pass": true,
+   "value": {
+    "w": 1.2,
+    "base": 1.0,
+    "arch": [
+     1.4,
+     3.1
+    ],
+    "upper": [
+     [
+      5.3,
+      7.5
+     ],
+     [
+      9.3,
+      11.5
+     ]
+    ],
+    "pitch": 3.3
+   }
+  }
+ ],
+ "vertices": 85372,
+ "ao": true,
+ "blockers": [
+  [
+   -24.75,
+   27.75,
+   -14.5,
+   10.5
+  ],
+  [
+   -33.5,
+   -16.0,
+   -17.0,
+   13.5
+  ],
+  [
+   19.0,
+   36.5,
+   -17.0,
+   13.5
+  ],
+  [
+   -3.0,
+   6.0,
+   10.5,
+   11.3
+  ],
+  [
+   -4.0,
+   7.0,
+   -17.0,
+   -14.5
+  ]
+ ],
+ "interpretation": "Volumes and roof slopes from USGS 3DEP LiDAR in 2 m cells, placed with the manifest LiDAR offset; the generalized massing is lowered below grade. Three storeys of brick on a cream base, round-headed ground-floor windows, the cream central bay with its pediment, the pavilion pediments and the cupola are read from Mapillary panoramas on Bruce Street (layout references only), so opening sizes are approximate. The LiDAR point cloud is sparse over the west pavilion, which mirrors the east one as the photographs show. The north and end faces repeat the south window pattern.",
+ "credits": [
+  "Brick texture: Poly Haven red_brick_03, CC0",
+  "Footprint: City of Conway GIS",
+  "Heights: USGS 3DEP LiDAR",
+  "Roof photograph: Arkansas GIS Office / The Sanborn Map Company, ADOP 2023",
+  "Layout reference: Mapillary contributors, CC BY-SA 4.0"
+ ]
+}

@@ -1,0 +1,298 @@
+{
+ "id": "UCA-3561D0BE",
+ "name": "Wingo Hall",
+ "origin": [
+  -92.45487581807186,
+  35.077775595692096
+ ],
+ "groundNAVD88": 91.4,
+ "geoid": -27.96,
+ "along": [
+  -0.9994221289532648,
+  0.03399129533459734
+ ],
+ "scale": [
+  91101.24841517923,
+  110940.0
+ ],
+ "lidarOffset": [
+  0.0,
+  0.0
+ ],
+ "dimensions": {
+  "gables": {
+   "wing_e": {
+    "rect": [
+     -21.0,
+     -9.0,
+     -7.5,
+     25.0
+    ],
+    "axis": "d",
+    "vr": -15.0,
+    "ze": [
+     9.6,
+     9.6
+    ],
+    "zr": 12.5,
+    "hips": [
+     3.0,
+     6.5
+    ],
+    "vline": null
+   },
+   "wing_w": {
+    "rect": [
+     9.0,
+     21.0,
+     -7.5,
+     25.0
+    ],
+    "axis": "d",
+    "vr": 15.0,
+    "ze": [
+     9.6,
+     9.6
+    ],
+    "zr": 12.5,
+    "hips": [
+     3.0,
+     6.5
+    ],
+    "vline": null
+   },
+   "bar": {
+    "rect": [
+     -9.0,
+     9.0,
+     -7.5,
+     8.0
+    ],
+    "axis": "s",
+    "vr": 0.75,
+    "ze": [
+     9.3,
+     9.3
+    ],
+    "zr": 12.6,
+    "hips": [
+     0.0,
+     0.0
+    ],
+    "vline": null
+   },
+   "entrance": {
+    "rect": [
+     -4.5,
+     2.5,
+     8.0,
+     9.5
+    ],
+    "axis": "d",
+    "vr": -1.0,
+    "ze": [
+     9.6,
+     9.6
+    ],
+    "zr": 12.0,
+    "hips": [
+     0.0,
+     0.0
+    ],
+    "vline": null
+   },
+   "annex": {
+    "rect": [
+     -12.5,
+     10.5,
+     -27.0,
+     -7.5
+    ],
+    "axis": "d",
+    "vr": -1.0,
+    "ze": [
+     5.6,
+     5.6
+    ],
+    "zr": 9.3,
+    "hips": [
+     0.0,
+     0.0
+    ],
+    "vline": null
+   }
+  },
+  "portico": {
+   "rect": [
+    -4.5,
+    2.5,
+    9.5,
+    12.0
+   ],
+   "cornice": 9.6,
+   "apex": 12.0,
+   "cols": 4,
+   "r": [
+    0.34,
+    0.28
+   ]
+  },
+  "pediments": [
+   [
+    -15.0,
+    25.0
+   ],
+   [
+    15.0,
+    25.0
+   ]
+  ],
+  "windows": {
+   "w": 1.1,
+   "base": 1.2,
+   "two": [
+    [
+     2.0,
+     4.1
+    ],
+    [
+     5.6,
+     7.7
+    ]
+   ],
+   "one": [
+    [
+     1.4,
+     3.8
+    ]
+   ]
+  }
+ },
+ "frontConstraints": [
+  {
+   "layer": "hard",
+   "check": "LiDAR median in 2 m strips across each roof within 0.8 m of the roof line (mean)",
+   "pass": true,
+   "value": {
+    "mean_abs_error_m": {
+     "wing_e": 0.16,
+     "wing_w": 0.42,
+     "bar": 0.18,
+     "annex": 0.41
+    },
+    "strips": {
+     "wing_e": 6,
+     "wing_w": 6,
+     "bar": 7,
+     "annex": 10
+    }
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "LiDAR median over the entrance block and portico between cornice - 0.8 and apex + 0.8 m",
+   "pass": true,
+   "value": 11.9
+  },
+  {
+   "layer": "hard",
+   "check": "volumes vs city footprint IoU >= 0.85",
+   "pass": true,
+   "value": 0.855
+  },
+  {
+   "layer": "regularity",
+   "check": "wings mirrored about the court axis",
+   "pass": true,
+   "value": 0.0
+  },
+  {
+   "layer": "structural",
+   "check": "window rows above the base and under the eave",
+   "pass": true,
+   "value": {
+    "w": 1.1,
+    "base": 1.2,
+    "two": [
+     [
+      2.0,
+      4.1
+     ],
+     [
+      5.6,
+      7.7
+     ]
+    ],
+    "one": [
+     [
+      1.4,
+      3.8
+     ]
+    ]
+   }
+  },
+  {
+   "layer": "structural",
+   "check": "pediments under the wing hips",
+   "pass": true,
+   "value": [
+    [
+     -15.0,
+     25.0
+    ],
+    [
+     15.0,
+     25.0
+    ]
+   ]
+  }
+ ],
+ "vertices": 42132,
+ "ao": true,
+ "blockers": [
+  [
+   -21.0,
+   -9.0,
+   -7.5,
+   25.0
+  ],
+  [
+   9.0,
+   21.0,
+   -7.5,
+   25.0
+  ],
+  [
+   -9.0,
+   9.0,
+   -7.5,
+   8.0
+  ],
+  [
+   -4.5,
+   2.5,
+   8.0,
+   9.5
+  ],
+  [
+   -12.5,
+   10.5,
+   -27.0,
+   -7.5
+  ],
+  [
+   -4.5,
+   2.5,
+   9.5,
+   9.8
+  ]
+ ],
+ "interpretation": "Volumes and roof slopes from USGS 3DEP LiDAR in 2 m cells inside the city footprint; the generalized hipped massing is lowered below grade. Brick on a white raised basement, two storeys of white sash windows, the wing-end pediments and the two-storey entrance portico are read from Mapillary panoramas (layout references only), so opening sizes are approximate. The portico's arched (segmental) pediment is simplified to a triangular one; the annex windows are interpreted.",
+ "credits": [
+  "Brick texture: Poly Haven red_brick_03, CC0",
+  "Footprint: City of Conway GIS",
+  "Heights: USGS 3DEP LiDAR",
+  "Roof photograph: Arkansas GIS Office / The Sanborn Map Company, ADOP 2023",
+  "Layout reference: Mapillary contributors, CC BY-SA 4.0"
+ ]
+}
