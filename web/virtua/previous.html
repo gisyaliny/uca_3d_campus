@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#281a40">
+<title>Virtua 0.19.0 · University of Central Arkansas</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23582c83'/%3E%3Cpath d='M5 8h8v2h-2l5 12 5-12h-2V8h8v2h-2l-7 16h-4L7 10H5' fill='white'/%3E%3C/svg%3E">
+<style>
+body{margin:0;background:#29213d}canvas{display:block;width:100%;height:100%}#view{position:fixed;inset:0;touch-action:none}
+[hidden]{display:none!important}
+#loader{--edge:clamp(24px,5vw,94px);position:fixed;inset:0;z-index:50;isolation:isolate;overflow:auto;color:white;background:#291d39;font:16px/1.4 'Segoe UI','Microsoft YaHei',sans-serif;transition:opacity .32s ease-out;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;box-sizing:border-box;padding:max(5vh,env(safe-area-inset-top)) var(--edge) max(8vh,env(safe-area-inset-bottom))}
+#loader:before,#loader:after,#gatePhoto{position:absolute;inset:0;content:"";z-index:-1;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#loader:before{background:center /cover url('data:image/jpeg;base64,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');filter:blur(9px)}
+#loader:after{background:linear-gradient(0deg,#100c23ed 0%,#130f2687 25%,#18152c0d 66%,#19132766),linear-gradient(70deg,#13112d91,transparent 66%)}
+#loader img{animation:gateIn .48s ease-out}
+#gateLogo{display:flex;align-items:center;gap:13px;font:bold clamp(29px,3vw,42px)/1 Georgia,serif;letter-spacing:-1.5px;text-shadow:0 1px 8px #23183566}
+#gateLogo svg{width:1.15em;height:1.22em}
+#gateLogo small{font:600 13px/1.17 'Segoe UI',Arial,sans-serif;letter-spacing:0;border-left:1px solid #ffffff69;padding-left:14px}
+#gateBase{display:flex;width:100%;gap:28px;align-items:flex-end;justify-content:space-between;margin-top:50px}
+#gateCopy{width:min(500px,100%);min-width:0}
+#gateWhere{display:flex;align-items:center;gap:12px;color:#ffe3a0;letter-spacing:.22em;font:bold 12px/1.5 Arial,sans-serif}
+#gateWhere:before{content:"";height:2px;width:34px;background:currentColor}
+#gateTitle{font:600 clamp(45px,5.8vw,95px)/1.08 Georgia,'Microsoft YaHei',serif;letter-spacing:-.046em;margin:12px 0 32px;white-space:nowrap}
+#gateTip{display:flex;align-items:center;gap:12px;font:500 15px/1.55 'Segoe UI',sans-serif;color:#f4f0f4}
+#gateTip:before{content:"";width:7px;height:7px;background:#ffcf69;border-radius:100%}
+#loadRail{font:500 15px/1.4 'Segoe UI','Microsoft YaHei',sans-serif;max-width:100%;font-variant-numeric:tabular-nums;color:white;letter-spacing:0;text-shadow:0 1px 4px #160d27aa}
+#loadRail>div{display:flex;gap:12px;align-items:center;justify-content:space-between}
+#loadStatus{font-weight:600;display:flex;align-items:center;gap:9px}
+#loadStatus:before{content:"";width:7px;height:7px;flex:none;background:#ffcf69;border-radius:50%;box-shadow:0 0 0 3px #ffcf6921}
+@media(prefers-reduced-motion:no-preference){#loadStatus:before{animation:loadBreathe 1.25s ease-in-out infinite alternate}}
+@keyframes loadBreathe{from{opacity:.4;transform:scale(.78)}to{opacity:1;transform:scale(1)}}
+#loader[data-error] #loadStatus:before{display:none}
+#loadFigure{white-space:nowrap;color:#ffe19b;font-weight:600}
+#loadRail progress{display:block;width:100%;border:0;border-radius:5px;height:5px;overflow:hidden;appearance:none;background:#ffffff43;accent-color:#ffd477;margin:11px 0 0}
+#loadRail progress::-webkit-progress-bar{background:transparent}
+#loadRail progress::-webkit-progress-value{background:#ffcf69;border-radius:4px;transition:width .22s}
+#loadRail progress::-moz-progress-bar{background:#ffcf69}
+#loadRail progress:indeterminate{background:linear-gradient(100deg,#fff2 30%,#ffd477 49%,#fff2 68%) 100% 0/260% 100%;animation:gatePulse 1.45s infinite}
+#loadInfo{font-size:13px;color:#e7e5ee;min-height:19px;margin-top:10px;display:flex;align-items:center;gap:10px}
+#gateRetry{background:#ffcf69;color:#21122c;font:600 14px/1.4 'Segoe UI',sans-serif;border:none;border-radius:24px;cursor:pointer;padding:8px 18px;flex:none;pointer-events:auto}
+#loadRail.compact{width:365px;max-width:calc(100vw - 48px);font-size:14px;margin:0 0 18px;padding:10px 15px 13px;border-radius:13px;background:#160f29cf;box-sizing:border-box}
+#loadRail.compact #loadInfo{font-size:12px;margin-top:7px;min-height:0}
+#loadRail.compact progress{height:4px;margin-top:7px}
+#loader.done{opacity:0;pointer-events:none}#loader.done :is(#gateLogo,#gateBase){visibility:hidden}
+@keyframes gatePulse{to{background-position:0 0}}
+@keyframes gateIn{from{opacity:0}to{opacity:1}}
+@media(max-width:880px){
+ #gateBase{flex-direction:column;align-items:start;gap:16px}
+ #gateTip{font-size:13px}
+ #gateTitle{font-size:clamp(40px,10.4vw,72px);margin:10px 0 22px}
+ #gateLogo small{font-size:11px}
+ #gateCopy{max-width:100%}
+ #gateCopy #loadRail{font-size:14px}
+}
+@media(max-height:480px){#loader{padding-block:20px}#gateTitle{font-size:36px;margin:5px 0 12px}#gateTip,#gateWhere{display:none}#gateBase{margin-top:15px}#loadRail.compact{margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){#loader,#loader img,#progress,#progress::-webkit-progress-value{animation:none!important;transition:none!important}}
+#previewSlot{margin-bottom:auto}
+#previewSlot:has([hidden]){display:none}
+#previewNav{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin:12px 0 auto;z-index:1;position:relative;pointer-events:auto}
+#scenes{display:flex;align-items:center;flex-wrap:wrap;gap:3px;background:#201629c7;backdrop-filter:blur(16px);border-radius:18px;padding:4px}
+#previewNav button{appearance:none;background:transparent;color:#fff;border:0;cursor:pointer;font:600 15px/1.25 'Segoe UI',sans-serif;padding:10px 15px;border-radius:14px;pointer-events:auto}
+#scenes button[aria-pressed=true],#previewNav button:hover{color:#261432;background:#ffdb90}
+#previewNav #previewGo{background:#fffdf1;color:#311b45}
+#loader[data-pictures] #gateTip{color:#fff}
+#loader[data-pictures] #gateTitle{max-width:92vw}
+#loader[data-pictures] #gateCopy{width:auto}
+@media(max-width:660px){#previewNav{gap:8px;margin:16px 0 auto}#scenes{display:grid;grid-template-columns:1fr 1fr}#previewNav button{font-size:13px;padding:9px}#loader[data-pictures] #gateTitle{font-size:min(9vw,52px)}}
+</style>
+  <script type="module" crossorigin src="./assets/index-o3Po3dQj.js"></script>
+  
+</head>
+<body>
+<canvas id="view" aria-label="3D campus"></canvas>
+<div id="hud" inert></div>
+<div id="loader">
+<img id="gatePhoto" alt="" src="./campus/arrival-main.jpg" fetchpriority="high">
+<div id="gateLogo"><svg viewBox="0 0 46 49" aria-hidden="true"><path d="M0 0h46v39l-23 10L0 39Z" fill="#552b7b"/><path stroke="#ffd47a" stroke-width="3.3" d="M0 2H46"/><path fill="none" stroke="#fff" stroke-width="2.2" d="M6 19 23 10l17 9H6Zm2 4h30M12 25v10m7-10v10m8-10v10m7-10v10M6 38h34"/></svg>Virtua<small>University of<br>Central Arkansas</small></div>
+<div id="previewSlot"></div><div id="gateBase">
+<div id="gateCopy">
+<div id="gateWhere">CONWAY, ARKANSAS</div>
+<div id="gateTitle">Explore UCA</div>
+<section id="loadRail">
+<div><span id="loadStatus" role="status">Opening campus…</span><span id="loadFigure"></span></div>
+<progress id="progress" aria-labelledby="loadStatus" max="100"></progress>
+<div id="loadInfo"><span id="loadAmount"></span><button id="gateRetry" hidden>Retry</button></div>
+</section>
+</div>
+<div id="gateTip"></div>
+</div>
+</div>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id),q=new URLSearchParams(location.search);
+ let lang=q.get('lang');
+ try{lang=lang||localStorage.getItem('virtua-lang')}catch{}
+ const zh=lang==='zh',bike=q.get('ride')==='1',touch=matchMedia('(pointer:coarse)').matches;
+ document.documentElement.lang=zh?'zh-CN':'en';
+ const t=(a,b)=>zh?b:a;
+ el('gateTitle').textContent=bike?t('Ride UCA','骑行 UCA'):t('Explore UCA','探索 UCA');
+ el('loadStatus').textContent=t('Opening campus…','正在打开校园…');
+ el('gateTip').textContent=touch?t('Drag to look around. Use the joystick to move.','拖动画面环顾，使用摇杆移动'):bike?t('W to pedal · A / D to steer · S to brake','W 踩踏 · A / D 转向 · S 刹车'):t('M for the map · N to find a building','M 切换鸟瞰 · N 找楼导航');
+ el('loadAmount').textContent=t('Starting the 3D viewer','启动 3D 场景');
+ el('gateRetry').textContent=t('Retry','重新加载');
+ el('gateRetry').onclick=()=>location.reload();
+ window.arrivalError=(webgl=false)=>{
+   const root=el('loader'),rail=el('loadRail');
+   if(!root||!rail)return;
+   root.dataset.error='true';root.classList.remove('done');el('gateCopy').append(rail);rail.classList.remove('compact');
+   el('loadStatus').textContent=webgl?t('3D graphics unavailable','无法启动 3D 画面'):t('Campus could not load','校园加载失败');
+   el('loadFigure').textContent='';el('progress').hidden=true;
+   el('loadAmount').textContent=webgl?t('Enable WebGL 2 or try another browser.','请启用 WebGL 2 或换用其他浏览器。'):t('Check your connection and retry.','请检查网络连接后重试。');
+   el('gateRetry').hidden=false;
+ };
+ window.addEventListener('error',e=>{
+  if(e.target?.matches?.('script[type=module],link[rel=stylesheet]'))window.arrivalError();
+ },true);
+ window.arrivalTimer=setTimeout(()=>{
+  if(el('loader')&&!el('loader').dataset.error){
+   el('loadAmount').textContent=t('Still connecting. You can retry.','仍在连接，可以重试。');el('gateRetry').hidden=false;
+  }
+ },10000);
+ if(!q.has('gallery')&&q.get('quality')!=='pictures'&&(location.protocol==='https:'||location.protocol==='http:')){
+  let arrived=0;
+  for(const name of ['site.json','grade.json','visits.json']){
+   const link=document.createElement('link');
+   link.rel='preload';link.as='fetch';link.crossOrigin='anonymous';link.href='./campus/'+name+'?v=0190';
+   link.onload=()=>{
+    const meter=el('progress');
+    if(!meter||meter.value>=4||el('loader')?.dataset.error)return;
+    meter.value=++arrived;el('loadFigure').textContent=arrived+'%';
+    el('loadAmount').textContent=t('Map files ready','已载入地图文件')+'  '+arrived+' / 3';
+   };
+   document.head.append(link);
+  }
+ }
+})();
+</script>
+<nav id="previewNav" aria-label="Campus views" hidden>
+  <div id="scenes"></div>
+  <button id="previewGo">Explore in 3D →</button>
+</nav>
+<script>
+(()=>{
+ document.getElementById('previewSlot').append(document.getElementById('previewNav'));
+ const params=new URLSearchParams(location.search);
+ const gallery=params.has('gallery')||params.get('quality')==='pictures';
+ const loader=document.getElementById('loader'),nav=document.getElementById('previewNav');
+ if(document.documentElement.lang.startsWith('zh'))return;
+ const direct=!gallery&&['ride','meet','crossing','scene','resume','firstday','visit','stop','ground','to'].some(k=>params.has(k));
+ const titles=['Old Main','Torreyson Library','Student Center','MCST'];
+ let committed=false;
+ const previewFiles=['./campus/preview-main.webp','./campus/preview-library.webp','./campus/preview-student.webp','./campus/preview-mcst.webp'];
+ const go=document.getElementById('previewGo'),strip=document.getElementById('scenes');
+ const photo=document.getElementById('gatePhoto'),title=document.getElementById('gateTitle');
+ let choice=-1;
+ function select(i){
+    choice=(i+4)%4;
+    if(committed&&!loader.dataset.pictures){
+      const link=new URL(location.href);
+      link.search='?lang=en&'+(choice===3?'visit=MCS':'stop='+(choice+1));
+      location.replace(link.href);return;
+    }
+    title.textContent=titles[choice];
+    photo.src=previewFiles[choice];
+    for(const b of strip.children)b.setAttribute('aria-pressed',String(+b.dataset.i===choice));
+ }
+ for(let i=0;i<4;i++){
+    const b=document.createElement('button');b.dataset.i=i;b.textContent=titles[i];b.onclick=()=>select(i);strip.appendChild(b)
+ }
+ function keyboard(e){
+   if(nav.hidden||!loader.isConnected||loader.classList.contains('done'))return;
+   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){select(Math.max(choice,0)+(e.key==='ArrowRight'?1:-1));e.preventDefault()}
+ }
+ addEventListener('keydown',keyboard);
+ let touchX=0,touchY=0;
+ loader.addEventListener('touchstart',e=>{
+   if(e.touches.length===1){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY}
+   else touchX=NaN;
+ },{passive:true});
+ loader.addEventListener('touchend',e=>{
+   if(nav.hidden||!loader.dataset.pictures||e.touches.length)return;
+   const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;
+   if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.4)select(choice+(dx<0?1:-1));
+ },{passive:true});
+ function pictures(){
+   loader.dataset.pictures='yes';nav.hidden=false;
+   loader.removeAttribute('data-error');
+   document.getElementById('loadRail').hidden=true;
+   document.getElementById('gateTip').textContent=matchMedia('(pointer:coarse),(max-width:660px)').matches
+     ?'Swipe to browse the four campus views':'Browse four campus views · Use ← and →';
+   select(Math.max(0,choice));
+ }
+ nav.hidden=false;
+ go.onclick=()=>{
+   const link=new URL(location.href);
+   link.search='?lang=en&'+(choice===3?'visit=MCS':'stop='+(Math.max(choice,0)+1));
+   location.replace(link.href)
+ };
+ nav.hidden=direct;
+ if(gallery){clearTimeout(window.arrivalTimer);pictures()}
+ else{
+   go.textContent='Photo tour';
+   go.onclick=()=>{const link=new URL(location.href);link.search='?lang=en&gallery=1';location.replace(link.href)};
+ }
+ window.campusPreview=()=>{committed=true;return choice};
+ window.keepPictures=()=>{pictures();go.textContent='Try 3D again';go.onclick=()=>location.reload();document.getElementById('gateTip').textContent='3D graphics unavailable. Browse the photo tour instead.'};
+})();
+</script>
+<link rel="stylesheet" crossorigin href="./assets/index-BMWTGN-Z.css"></body></html>
