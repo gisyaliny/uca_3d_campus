@@ -1,0 +1,287 @@
+{
+ "id": "UCA-0542B1CC",
+ "name": "State Hall",
+ "origin": [
+  -92.4599921779593,
+  35.07885522428122
+ ],
+ "groundNAVD88": 93.0,
+ "geoid": -27.96,
+ "along": [
+  0.999297405174485,
+  -0.03747927442655826
+ ],
+ "scale": [
+  91100.04328096642,
+  110940.0
+ ],
+ "lidarOffset": [
+  0.0,
+  0.0
+ ],
+ "dimensions": {
+  "volumes": {
+   "stem": [
+    [
+     1.4,
+     13.5,
+     -25.0,
+     34.5
+    ],
+    10.1
+   ],
+   "stem_s": [
+    [
+     1.4,
+     9.8,
+     34.5,
+     37.3
+    ],
+    10.1
+   ],
+   "bar": [
+    [
+     -26.3,
+     25.9,
+     -36.5,
+     -25.0
+    ],
+    10.1
+   ],
+   "bar_w": [
+    [
+     -29.0,
+     -26.3,
+     -36.5,
+     -28.6
+    ],
+    10.1
+   ],
+   "bar_e": [
+    [
+     25.9,
+     29.0,
+     -36.5,
+     -29.3
+    ],
+    10.1
+   ],
+   "low_w": [
+    [
+     -2.1,
+     1.4,
+     -17.1,
+     -1.7
+    ],
+    4.1
+   ],
+   "low_nw": [
+    [
+     -6.4,
+     1.4,
+     -25.0,
+     -17.1
+    ],
+    4.1
+   ],
+   "low_e": [
+    [
+     13.5,
+     18.7,
+     -25.0,
+     -5.2
+    ],
+    4.1
+   ]
+  },
+  "windows": {
+   "w": 1.0,
+   "pitch": 2.6,
+   "base": 0.6,
+   "rows": [
+    [
+     1.2,
+     2.6
+    ],
+    [
+     4.4,
+     5.8
+    ],
+    [
+     7.5,
+     8.9
+    ]
+   ],
+   "low": [
+    [
+     1.2,
+     2.8
+    ]
+   ]
+  },
+  "blockers": [
+   [
+    1.4,
+    13.5,
+    -25.0,
+    34.5
+   ],
+   [
+    1.4,
+    9.8,
+    34.5,
+    37.3
+   ],
+   [
+    -26.3,
+    25.9,
+    -36.5,
+    -25.0
+   ],
+   [
+    -29.0,
+    -26.3,
+    -36.5,
+    -28.6
+   ],
+   [
+    25.9,
+    29.0,
+    -36.5,
+    -29.3
+   ],
+   [
+    -2.1,
+    1.4,
+    -17.1,
+    -1.7
+   ],
+   [
+    -6.4,
+    1.4,
+    -25.0,
+    -17.1
+   ],
+   [
+    13.5,
+    18.7,
+    -25.0,
+    -5.2
+   ]
+  ]
+ },
+ "frontConstraints": [
+  {
+   "layer": "hard",
+   "check": "LiDAR median inside the stem, the bar and the east low wing within 0.6 m of its roof",
+   "pass": true,
+   "value": {
+    "stem": 10.15,
+    "bar": 10.12,
+    "low_e": 4.11
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "volumes vs city footprint IoU >= 0.85",
+   "pass": true,
+   "value": 0.996
+  },
+  {
+   "layer": "regularity",
+   "check": "bar end pieces mirror within 0.7 m of the bar centre; window runs centred per face",
+   "pass": true,
+   "value": -0.20000000000000107
+  },
+  {
+   "layer": "structural",
+   "check": "window rows above the base and under the coping",
+   "pass": true,
+   "value": {
+    "w": 1.0,
+    "pitch": 2.6,
+    "base": 0.6,
+    "rows": [
+     [
+      1.2,
+      2.6
+     ],
+     [
+      4.4,
+      5.8
+     ],
+     [
+      7.5,
+      8.9
+     ]
+    ],
+    "low": [
+     [
+      1.2,
+      2.8
+     ]
+    ]
+   }
+  }
+ ],
+ "vertices": 65652,
+ "ao": true,
+ "blockers": [
+  [
+   1.4,
+   13.5,
+   -25.0,
+   34.5
+  ],
+  [
+   1.4,
+   9.8,
+   34.5,
+   37.3
+  ],
+  [
+   -26.3,
+   25.9,
+   -36.5,
+   -25.0
+  ],
+  [
+   -29.0,
+   -26.3,
+   -36.5,
+   -28.6
+  ],
+  [
+   25.9,
+   29.0,
+   -36.5,
+   -29.3
+  ],
+  [
+   -2.1,
+   1.4,
+   -17.1,
+   -1.7
+  ],
+  [
+   -6.4,
+   1.4,
+   -25.0,
+   -17.1
+  ],
+  [
+   13.5,
+   18.7,
+   -25.0,
+   -5.2
+  ]
+ ],
+ "interpretation": "Volumes from the city footprint (a T with the stem east of the bar's centre) and flat roof heights from USGS 3DEP LiDAR; the generalized massing is lowered below grade. Red brick, the even row of single windows, the pale base and the south entrance are read from Mapillary panoramas south and south-west of the building (layout references only), so opening sizes and the window pitch are approximate. The bar's north face is not photographed and repeats the south rows.",
+ "credits": [
+  "Brick texture: Poly Haven red_brick_03, CC0",
+  "Footprint: City of Conway GIS",
+  "Heights: USGS 3DEP LiDAR",
+  "Roof photograph: Arkansas GIS Office / The Sanborn Map Company, ADOP 2023",
+  "Layout reference: Mapillary contributors, CC BY-SA 4.0"
+ ]
+}

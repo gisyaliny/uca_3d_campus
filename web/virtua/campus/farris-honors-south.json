@@ -1,0 +1,316 @@
+{
+ "id": "UCA-4058A04B",
+ "name": "Farris Honors Hall",
+ "origin": [
+  -92.46243682482634,
+  35.07809153040439
+ ],
+ "groundNAVD88": 92.6,
+ "geoid": -27.96,
+ "along": [
+  0.9993864651066224,
+  -0.035024182527072435
+ ],
+ "scale": [
+  91100.88543413769,
+  110940.0
+ ],
+ "lidarOffset": [
+  2.0,
+  -1.0
+ ],
+ "dimensions": {
+  "gables": {
+   "arm_w": {
+    "rect": [
+     -33.3,
+     -13.8,
+     -25.0,
+     28.6
+    ],
+    "axis": "d",
+    "vr": -23.549999999999997,
+    "ze": [
+     13.1,
+     13.1
+    ],
+    "zr": 18.3,
+    "hips": [
+     4.0,
+     9.949999999999996
+    ],
+    "vline": null,
+    "cu": [
+     -20.0,
+     10.0
+    ]
+   },
+   "arm_e": {
+    "rect": [
+     13.8,
+     33.3,
+     -15.0,
+     28.6
+    ],
+    "axis": "d",
+    "vr": 23.549999999999997,
+    "ze": [
+     13.1,
+     13.1
+    ],
+    "zr": 18.3,
+    "hips": [
+     7.0,
+     9.949999999999996
+    ],
+    "vline": null,
+    "cu": [
+     -8.0,
+     10.0
+    ]
+   },
+   "bar": {
+    "rect": [
+     -13.8,
+     13.8,
+     11.3,
+     28.6
+    ],
+    "axis": "s",
+    "vr": 18.0,
+    "ze": [
+     13.1,
+     13.1
+    ],
+    "zr": 18.4,
+    "hips": [
+     0.0,
+     0.0
+    ],
+    "vline": null,
+    "cu": [
+     -12.0,
+     12.0
+    ]
+   },
+   "cross": {
+    "rect": [
+     -5.5,
+     5.5,
+     21.0,
+     28.900000000000002
+    ],
+    "axis": "d",
+    "vr": 0.0,
+    "ze": [
+     13.1,
+     13.1
+    ],
+    "zr": 16.7,
+    "hips": [
+     0.0,
+     0.0
+    ],
+    "vline": null
+   }
+  },
+  "porch": {
+   "rect": [
+    -5.0,
+    5.0,
+    28.900000000000002,
+    31.900000000000002
+   ],
+   "top": 4.4
+  },
+  "windows": {
+   "w": 1.7,
+   "pitch": 3.6,
+   "base": 0.7,
+   "rows": [
+    [
+     1.0,
+     2.8
+    ],
+    [
+     4.4,
+     6.2
+    ],
+    [
+     7.6,
+     9.4
+    ],
+    [
+     10.6,
+     12.2
+    ]
+   ],
+   "bands": [
+    [
+     3.4,
+     3.7
+    ],
+    [
+     12.5,
+     12.8
+    ]
+   ]
+  },
+  "blockers": [
+   [
+    -33.3,
+    -13.8,
+    -25.0,
+    28.6
+   ],
+   [
+    13.8,
+    33.3,
+    -15.0,
+    28.6
+   ],
+   [
+    -13.8,
+    13.8,
+    11.3,
+    28.6
+   ],
+   [
+    -5.5,
+    5.5,
+    21.0,
+    28.9
+   ],
+   [
+    -5.0,
+    5.0,
+    28.9,
+    31.9
+   ]
+  ]
+ },
+ "frontConstraints": [
+  {
+   "layer": "hard",
+   "check": "east arm LiDAR returns under 25 % of the west arm's (coverage gap on the plan map), so it mirrors the west arm",
+   "pass": true,
+   "value": {
+    "returns_e": 1594,
+    "returns_w": 12475
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "LiDAR median in 2 m strips across each roof within 0.8 m of the roof line (mean)",
+   "pass": true,
+   "value": {
+    "mean_abs_error_m": {
+     "arm_w": 0.34,
+     "bar": 0.37
+    },
+    "strips": {
+     "arm_w": 9,
+     "bar": 8
+    }
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "LiDAR p90 at the cross gable ridge near the front within 0.8 m of its apex",
+   "pass": true,
+   "value": 16.59
+  },
+  {
+   "layer": "hard",
+   "check": "volumes vs city footprint IoU >= 0.85",
+   "pass": true,
+   "value": 0.925
+  },
+  {
+   "layer": "regularity",
+   "check": "arms mirrored about s = 0 (lengths from the footprint); bar, cross gable and porch centred",
+   "pass": true,
+   "value": "s = 0"
+  },
+  {
+   "layer": "structural",
+   "check": "window rows above the base and under the eave band",
+   "pass": true,
+   "value": {
+    "w": 1.7,
+    "pitch": 3.6,
+    "base": 0.7,
+    "rows": [
+     [
+      1.0,
+      2.8
+     ],
+     [
+      4.4,
+      6.2
+     ],
+     [
+      7.6,
+      9.4
+     ],
+     [
+      10.6,
+      12.2
+     ]
+    ],
+    "bands": [
+     [
+      3.4,
+      3.7
+     ],
+     [
+      12.5,
+      12.8
+     ]
+    ]
+   }
+  }
+ ],
+ "vertices": 82824,
+ "ao": true,
+ "blockers": [
+  [
+   -33.3,
+   -13.8,
+   -25.0,
+   28.6
+  ],
+  [
+   13.8,
+   33.3,
+   -15.0,
+   28.6
+  ],
+  [
+   -13.8,
+   13.8,
+   11.3,
+   28.6
+  ],
+  [
+   -5.5,
+   5.5,
+   21.0,
+   28.9
+  ],
+  [
+   -5.0,
+   5.0,
+   28.9,
+   31.9
+  ]
+ ],
+ "interpretation": "Volumes and roof slopes from USGS 3DEP LiDAR in 2 m cells inside the city footprint (manifest offset); the generalized massing is lowered below grade. Red brick with cream bands and spandrel panels between paired windows, the hipped roof, the central gable and the one-storey entrance are read from Mapillary panoramas south of the building (layout references only), so opening sizes and the window pitch are approximate. The court and north faces repeat the south rows.",
+ "credits": [
+  "Brick texture: Poly Haven red_brick_03, CC0",
+  "Footprint: City of Conway GIS",
+  "Heights: USGS 3DEP LiDAR",
+  "Roof photograph: Arkansas GIS Office / The Sanborn Map Company, ADOP 2023",
+  "Layout reference: Mapillary contributors, CC BY-SA 4.0"
+ ]
+}
