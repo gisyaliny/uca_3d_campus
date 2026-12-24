@@ -69,7 +69,7 @@
      8.0
     ],
     "axis": "s",
-    "vr": 0.75,
+    "vr": 0.25,
     "ze": [
      9.3,
      9.3
@@ -83,13 +83,13 @@
    },
    "entrance": {
     "rect": [
-     -4.5,
-     2.5,
+     -3.5,
+     3.5,
      8.0,
      9.5
     ],
     "axis": "d",
-    "vr": -1.0,
+    "vr": 0.0,
     "ze": [
      9.6,
      9.6
@@ -124,8 +124,8 @@
   },
   "portico": {
    "rect": [
-    -4.5,
-    2.5,
+    -3.5,
+    3.5,
     9.5,
     12.0
    ],
@@ -177,7 +177,7 @@
     "mean_abs_error_m": {
      "wing_e": 0.16,
      "wing_w": 0.42,
-     "bar": 0.18,
+     "bar": 0.27,
      "annex": 0.41
     },
     "strips": {
@@ -192,7 +192,7 @@
    "layer": "hard",
    "check": "LiDAR median over the entrance block and portico between cornice - 0.8 and apex + 0.8 m",
    "pass": true,
-   "value": 11.9
+   "value": 11.87
   },
   {
    "layer": "hard",
@@ -247,7 +247,7 @@
    ]
   }
  ],
- "vertices": 42132,
+ "vertices": 42128,
  "ao": true,
  "blockers": [
   [
@@ -269,8 +269,8 @@
    8.0
   ],
   [
-   -4.5,
-   2.5,
+   -3.5,
+   3.5,
    8.0,
    9.5
   ],
@@ -281,8 +281,8 @@
    -7.5
   ],
   [
-   -4.5,
-   2.5,
+   -3.5,
+   3.5,
    9.5,
    9.8
   ]

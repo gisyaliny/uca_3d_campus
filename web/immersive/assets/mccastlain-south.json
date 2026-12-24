@@ -189,8 +189,8 @@
   },
   "portico": {
    "rect": [
-    7.3,
-    17.2,
+    7.65,
+    17.55,
     24.3,
     27.4
    ],
@@ -313,8 +313,8 @@
    "check": "portico columns inside its front and under the entablature",
    "pass": true,
    "value": [
-    7.3,
-    17.2,
+    7.65,
+    17.55,
     24.3,
     27.4
    ]
@@ -396,8 +396,8 @@
    -5.0
   ],
   [
-   7.3,
-   17.2,
+   7.65,
+   17.55,
    24.3,
    24.6
   ]
