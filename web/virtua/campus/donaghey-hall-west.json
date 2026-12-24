@@ -29,7 +29,7 @@
      23.6
     ],
     "axis": "s",
-    "vr": 15.9,
+    "vr": 15.6,
     "ze": [
      16.0,
      16.0
@@ -110,7 +110,7 @@
    "pass": true,
    "value": {
     "mean_abs_error_m": {
-     "west": 0.27,
+     "west": 0.29,
      "north": 0.47
     },
     "strips": {
@@ -163,7 +163,7 @@
    }
   }
  ],
- "vertices": 70216,
+ "vertices": 70212,
  "ao": true,
  "blockers": [
   [
