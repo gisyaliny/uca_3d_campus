@@ -1,0 +1,420 @@
+{
+ "id": "UCA-1C5E2213",
+ "name": "Baridon Hall",
+ "origin": [
+  -92.45864409903021,
+  35.07712077447023
+ ],
+ "groundNAVD88": 92.6,
+ "geoid": -27.96,
+ "along": [
+  -0.9995740922895261,
+  0.029182769292341367
+ ],
+ "scale": [
+  91101.9794565515,
+  110940.0
+ ],
+ "lidarOffset": [
+  0.35,
+  0.0
+ ],
+ "dimensions": {
+  "gables": {
+   "wing_e": {
+    "rect": [
+     -33.4,
+     -14.05,
+     -27.0,
+     28.6
+    ],
+    "axis": "d",
+    "vr": -23.725,
+    "ze": [
+     11.2,
+     11.2
+    ],
+    "zr": 16.9,
+    "hips": [
+     9.7,
+     9.7
+    ],
+    "vline": null
+   },
+   "wing_w": {
+    "rect": [
+     14.05,
+     33.4,
+     -27.0,
+     28.6
+    ],
+    "axis": "d",
+    "vr": 23.725,
+    "ze": [
+     11.2,
+     11.2
+    ],
+    "zr": 16.9,
+    "hips": [
+     9.7,
+     9.7
+    ],
+    "vline": null
+   },
+   "cross": {
+    "rect": [
+     -14.05,
+     14.05,
+     9.7,
+     21.0
+    ],
+    "axis": "s",
+    "vr": 15.35,
+    "ze": [
+     11.5,
+     11.5
+    ],
+    "zr": 14.2,
+    "hips": [
+     0.0,
+     0.0
+    ],
+    "vline": null,
+    "cu": [
+     -12.0,
+     12.0
+    ]
+   },
+   "entry": {
+    "rect": [
+     -4.65,
+     4.65,
+     21.0,
+     23.4
+    ],
+    "axis": "d",
+    "vr": 0.0,
+    "ze": [
+     11.5,
+     11.5
+    ],
+    "zr": 14.0,
+    "hips": [
+     0.0,
+     0.0
+    ],
+    "vline": null
+   },
+   "bay_ne": {
+    "rect": [
+     -26.525000000000002,
+     -20.925,
+     28.6,
+     29.8
+    ],
+    "axis": "d",
+    "vr": -23.725,
+    "ze": [
+     11.2,
+     11.2
+    ],
+    "zr": 12.9,
+    "hips": [
+     0.0,
+     0.0
+    ],
+    "vline": null
+   },
+   "bay_se": {
+    "rect": [
+     -26.525000000000002,
+     -20.925,
+     -28.2,
+     -27.0
+    ],
+    "axis": "d",
+    "vr": -23.725,
+    "ze": [
+     11.2,
+     11.2
+    ],
+    "zr": 12.9,
+    "hips": [
+     0.0,
+     0.0
+    ],
+    "vline": null
+   },
+   "bay_nw": {
+    "rect": [
+     20.925,
+     26.525000000000002,
+     28.6,
+     29.8
+    ],
+    "axis": "d",
+    "vr": 23.725,
+    "ze": [
+     11.2,
+     11.2
+    ],
+    "zr": 12.9,
+    "hips": [
+     0.0,
+     0.0
+    ],
+    "vline": null
+   },
+   "bay_sw": {
+    "rect": [
+     20.925,
+     26.525000000000002,
+     -28.2,
+     -27.0
+    ],
+    "axis": "d",
+    "vr": 23.725,
+    "ze": [
+     11.2,
+     11.2
+    ],
+    "zr": 12.9,
+    "hips": [
+     0.0,
+     0.0
+    ],
+    "vline": null
+   }
+  },
+  "bay": {
+   "w": 5.6,
+   "deep": 1.2,
+   "apex": 12.9
+  },
+  "windows": {
+   "w": 1.1,
+   "base": 0.9,
+   "rows": [
+    [
+     1.0,
+     2.6
+    ],
+    [
+     4.3,
+     5.9
+    ],
+    [
+     7.6,
+     9.2
+    ]
+   ],
+   "bands": [
+    [
+     3.4,
+     3.6
+    ],
+    [
+     6.7,
+     6.9
+    ]
+   ],
+   "pitch": 3.2
+  },
+  "blockers": [
+   [
+    -33.4,
+    -14.05,
+    -27.0,
+    28.6
+   ],
+   [
+    14.05,
+    33.4,
+    -27.0,
+    28.6
+   ],
+   [
+    -14.05,
+    14.05,
+    9.7,
+    21.0
+   ],
+   [
+    -4.65,
+    4.65,
+    21.0,
+    23.4
+   ],
+   [
+    -26.53,
+    -20.93,
+    28.6,
+    29.8
+   ],
+   [
+    -26.53,
+    -20.93,
+    -28.2,
+    -27.0
+   ],
+   [
+    20.93,
+    26.53,
+    28.6,
+    29.8
+   ],
+   [
+    20.93,
+    26.53,
+    -28.2,
+    -27.0
+   ]
+  ]
+ },
+ "frontConstraints": [
+  {
+   "layer": "hard",
+   "check": "LiDAR median in 2 m strips across each roof within 0.8 m of the roof line (mean)",
+   "pass": true,
+   "value": {
+    "mean_abs_error_m": {
+     "wing_e": 0.1,
+     "wing_w": 0.15,
+     "cross": 0.16
+    },
+    "strips": {
+     "wing_e": 9,
+     "wing_w": 9,
+     "cross": 5
+    }
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "north-east bay LiDAR returns under 25 % of the north-west bay's (coverage gap), so it mirrors the north-west bay",
+   "pass": true,
+   "value": {
+    "returns_ne": 19,
+    "returns_nw": 79
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "LiDAR p90 over the entrance pavilion and the covered end bays between eave and apex (+-0.8 m)",
+   "pass": true,
+   "value": {
+    "entry": 13.81,
+    "bay_ne": null,
+    "bay_nw": 12.82,
+    "bay_se": 12.86,
+    "bay_sw": 12.79
+   }
+  },
+  {
+   "layer": "hard",
+   "check": "volumes vs city footprint IoU >= 0.85",
+   "pass": true,
+   "value": 0.98
+  },
+  {
+   "layer": "regularity",
+   "check": "east and west volumes mirrored about s = 0; cross block and entrance centred",
+   "pass": true,
+   "value": "s = 0"
+  },
+  {
+   "layer": "structural",
+   "check": "window rows above the base, between the bands and under the eave",
+   "pass": true,
+   "value": {
+    "w": 1.1,
+    "base": 0.9,
+    "rows": [
+     [
+      1.0,
+      2.6
+     ],
+     [
+      4.3,
+      5.9
+     ],
+     [
+      7.6,
+      9.2
+     ]
+    ],
+    "bands": [
+     [
+      3.4,
+      3.6
+     ],
+     [
+      6.7,
+      6.9
+     ]
+    ],
+    "pitch": 3.2
+   }
+  }
+ ],
+ "vertices": 122072,
+ "ao": true,
+ "blockers": [
+  [
+   -33.4,
+   -14.05,
+   -27.0,
+   28.6
+  ],
+  [
+   14.05,
+   33.4,
+   -27.0,
+   28.6
+  ],
+  [
+   -14.05,
+   14.05,
+   9.7,
+   21.0
+  ],
+  [
+   -4.65,
+   4.65,
+   21.0,
+   23.4
+  ],
+  [
+   -26.53,
+   -20.93,
+   28.6,
+   29.8
+  ],
+  [
+   -26.53,
+   -20.93,
+   -28.2,
+   -27.0
+  ],
+  [
+   20.93,
+   26.53,
+   28.6,
+   29.8
+  ],
+  [
+   20.93,
+   26.53,
+   -28.2,
+   -27.0
+  ]
+ ],
+ "interpretation": "Volumes and roof slopes from USGS 3DEP LiDAR in 2 m cells, moved 0.35 m onto the city footprint; the generalized massing is lowered below grade. Red brick with white quoins, stone bands, pedimented end bays with canopied doors and the pilastered central entrance are read from Mapillary panoramas north of the building (layout references only), so opening sizes are approximate. The south and court faces are not photographed; they repeat the north window rows and pitch.",
+ "credits": [
+  "Brick texture: Poly Haven red_brick_03, CC0",
+  "Footprint: City of Conway GIS",
+  "Heights: USGS 3DEP LiDAR",
+  "Roof photograph: Arkansas GIS Office / The Sanborn Map Company, ADOP 2023",
+  "Layout reference: Mapillary contributors, CC BY-SA 4.0"
+ ]
+}
