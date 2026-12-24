@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#281a40">
-<title>Virtua 0.9.9 · University of Central Arkansas</title>
+<title>Virtua 0.15.0 · University of Central Arkansas</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23582c83'/%3E%3Cpath d='M5 8h8v2h-2l5 12 5-12h-2V8h8v2h-2l-7 16h-4L7 10H5' fill='white'/%3E%3C/svg%3E">
 <style>
 body{margin:0;background:#29213d}canvas{display:block;width:100%;height:100%}#view{position:fixed;inset:0;touch-action:none}
@@ -54,8 +54,19 @@ body{margin:0;background:#29213d}canvas{display:block;width:100%;height:100%}#vi
 }
 @media(max-height:480px){#loader{padding-block:20px}#gateTitle{font-size:36px;margin:5px 0 12px}#gateTip,#gateWhere{display:none}#gateBase{margin-top:15px}#loadRail.compact{margin-bottom:8px}}
 @media(prefers-reduced-motion:reduce){#loader,#loader img,#progress,#progress::-webkit-progress-value{animation:none!important;transition:none!important}}
+#previewSlot{margin-bottom:auto}
+#previewSlot:has([hidden]){display:none}
+#previewNav{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin:12px 0 auto;z-index:1;position:relative;pointer-events:auto}
+#scenes{display:flex;align-items:center;flex-wrap:wrap;gap:3px;background:#201629c7;backdrop-filter:blur(16px);border-radius:18px;padding:4px}
+#previewNav button{appearance:none;background:transparent;color:#fff;border:0;cursor:pointer;font:600 15px/1.25 'Segoe UI',sans-serif;padding:10px 15px;border-radius:14px;pointer-events:auto}
+#scenes button[aria-pressed=true],#previewNav button:hover{color:#261432;background:#ffdb90}
+#previewNav #previewGo{background:#fffdf1;color:#311b45}
+#loader[data-pictures] #gateTip{color:#fff}
+#loader[data-pictures] #gateTitle{max-width:92vw}
+#loader[data-pictures] #gateCopy{width:auto}
+@media(max-width:660px){#previewNav{gap:8px;margin:16px 0 auto}#scenes{display:grid;grid-template-columns:1fr 1fr}#previewNav button{font-size:13px;padding:9px}#loader[data-pictures] #gateTitle{font-size:min(9vw,52px)}}
 </style>
-  <script type="module" crossorigin src="./assets/index-C_wWhi4k.js"></script>
+  <script type="module" crossorigin src="./assets/index-48rrkd-Z.js"></script>
   
 </head>
 <body>
@@ -64,7 +75,7 @@ body{margin:0;background:#29213d}canvas{display:block;width:100%;height:100%}#vi
 <div id="loader">
 <img id="gatePhoto" alt="" src="./campus/arrival-main.jpg" fetchpriority="high">
 <div id="gateLogo"><svg viewBox="0 0 46 49" aria-hidden="true"><path d="M0 0h46v39l-23 10L0 39Z" fill="#552b7b"/><path stroke="#ffd47a" stroke-width="3.3" d="M0 2H46"/><path fill="none" stroke="#fff" stroke-width="2.2" d="M6 19 23 10l17 9H6Zm2 4h30M12 25v10m7-10v10m8-10v10m7-10v10M6 38h34"/></svg>Virtua<small>University of<br>Central Arkansas</small></div>
-<div id="gateBase">
+<div id="previewSlot"></div><div id="gateBase">
 <div id="gateCopy">
 <div id="gateWhere">CONWAY, ARKANSAS</div>
 <div id="gateTitle">Explore UCA</div>
@@ -108,11 +119,11 @@ body{margin:0;background:#29213d}canvas{display:block;width:100%;height:100%}#vi
    el('loadAmount').textContent=t('Still connecting. You can retry.','仍在连接，可以重试。');el('gateRetry').hidden=false;
   }
  },10000);
- if(location.protocol==='https:'||location.protocol==='http:'){
+ if(!q.has('gallery')&&q.get('quality')!=='pictures'&&(location.protocol==='https:'||location.protocol==='http:')){
   let arrived=0;
   for(const name of ['site.json','grade.json','visits.json']){
    const link=document.createElement('link');
-   link.rel='preload';link.as='fetch';link.crossOrigin='anonymous';link.href='./campus/'+name+'?v=099';
+   link.rel='preload';link.as='fetch';link.crossOrigin='anonymous';link.href='./campus/'+name+'?v=0150';
    link.onload=()=>{
     const meter=el('progress');
     if(!meter||meter.value>=4||el('loader')?.dataset.error)return;
@@ -123,5 +134,76 @@ body{margin:0;background:#29213d}canvas{display:block;width:100%;height:100%}#vi
   }
  }
 })();
+</script>
+<nav id="previewNav" aria-label="Campus views" hidden>
+  <div id="scenes"></div>
+  <button id="previewGo">Explore in 3D →</button>
+</nav>
+<script>
+(()=>{
+ document.getElementById('previewSlot').append(document.getElementById('previewNav'));
+ const params=new URLSearchParams(location.search);
+ const gallery=params.has('gallery')||params.get('quality')==='pictures';
+ const loader=document.getElementById('loader'),nav=document.getElementById('previewNav');
+ if(document.documentElement.lang.startsWith('zh'))return;
+ const direct=!gallery&&['ride','meet','crossing','scene','resume','firstday','visit','stop','ground','to'].some(k=>params.has(k));
+ const titles=['Old Main','Torreyson Library','Student Center','MCST'];
+ let committed=false;
+ const previewFiles=['./campus/preview-main.webp','./campus/preview-library.webp','./campus/preview-student.webp','./campus/preview-mcst.webp'];
+ const go=document.getElementById('previewGo'),strip=document.getElementById('scenes');
+ const photo=document.getElementById('gatePhoto'),title=document.getElementById('gateTitle');
+ let choice=-1;
+ function select(i){
+    choice=(i+4)%4;
+    if(committed&&!loader.dataset.pictures){
+      const link=new URL(location.href);
+      link.search='?lang=en&'+(choice===3?'visit=MCS':'stop='+(choice+1));
+      location.replace(link.href);return;
+    }
+    title.textContent=titles[choice];
+    photo.src=previewFiles[choice];
+    for(const b of strip.children)b.setAttribute('aria-pressed',String(+b.dataset.i===choice));
+ }
+ for(let i=0;i<4;i++){
+    const b=document.createElement('button');b.dataset.i=i;b.textContent=titles[i];b.onclick=()=>select(i);strip.appendChild(b)
+ }
+ function keyboard(e){
+   if(nav.hidden||!loader.isConnected||loader.classList.contains('done'))return;
+   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){select(Math.max(choice,0)+(e.key==='ArrowRight'?1:-1));e.preventDefault()}
+ }
+ addEventListener('keydown',keyboard);
+ let touchX=0,touchY=0;
+ loader.addEventListener('touchstart',e=>{
+   if(e.touches.length===1){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY}
+   else touchX=NaN;
+ },{passive:true});
+ loader.addEventListener('touchend',e=>{
+   if(nav.hidden||!loader.dataset.pictures||e.touches.length)return;
+   const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;
+   if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.4)select(choice+(dx<0?1:-1));
+ },{passive:true});
+ function pictures(){
+   loader.dataset.pictures='yes';nav.hidden=false;
+   loader.removeAttribute('data-error');
+   document.getElementById('loadRail').hidden=true;
+   document.getElementById('gateTip').textContent=matchMedia('(pointer:coarse),(max-width:660px)').matches
+     ?'Swipe to browse the four campus views':'Browse four campus views · Use ← and →';
+   select(Math.max(0,choice));
+ }
+ nav.hidden=false;
+ go.onclick=()=>{
+   const link=new URL(location.href);
+   link.search='?lang=en&'+(choice===3?'visit=MCS':'stop='+(Math.max(choice,0)+1));
+   location.replace(link.href)
+ };
+ nav.hidden=direct;
+ if(gallery){clearTimeout(window.arrivalTimer);pictures()}
+ else{
+   go.textContent='Photo tour';
+   go.onclick=()=>{const link=new URL(location.href);link.search='?lang=en&gallery=1';location.replace(link.href)};
+ }
+ window.campusPreview=()=>{committed=true;return choice};
+ window.keepPictures=()=>{pictures();go.textContent='Try 3D again';go.onclick=()=>location.reload();document.getElementById('gateTip').textContent='3D graphics unavailable. Browse the photo tour instead.'};
+})();
 </script>
-<link rel="stylesheet" crossorigin href="./assets/index-DfEwgfCO.css"></body></html>
+<link rel="stylesheet" crossorigin href="./assets/index-BMWTGN-Z.css"></body></html>
