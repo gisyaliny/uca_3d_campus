@@ -39,7 +39,11 @@
      0.0,
      0.0
     ],
-    "vline": null
+    "vline": null,
+    "end_mats": [
+     "Brick",
+     "Trim white"
+    ]
    },
    "hall": {
     "rect": [
@@ -320,7 +324,7 @@
    ]
   }
  ],
- "vertices": 53264,
+ "vertices": 47824,
  "ao": true,
  "blockers": [
   [
