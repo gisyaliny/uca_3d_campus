@@ -1,6 +1,8 @@
-Virtual visitors are fictional. No affiliation with UCA is implied.
+Student, visitor and staff names and stories are fictional. The virtual Dr. Yanan Wu is an educational character based on a supplied faculty portrait. Dialogue is illustrative. No university endorsement is implied.
 Source: Microsoft Rocketbox Avatar Library, Microsoft Corporation, MIT License (see ROCKETBOX.txt).
 https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets
-Adults: Male 17, 06, 01, 12 and Female 08, 13, 17. Original meshes, rigs, textures and animation clips re-encoded by Virtua.
+Adults: Male 17, 06, 01, 12, 04, 10, 18 and Female 08, 13, 17, 07, 14, 04. Female 07 is also the basis of the archived realistic faculty study with custom facial and clothing geometry, skinned hair, glasses, UV textures, a modified idle pose and animated eyelids. Original meshes, rigs, textures and animation clips re-encoded by Virtua.
 Locomotion: m_walk_neutral, m_run_neutral_02, f_walk_neutral_02. Idle: m/f_idle_breathe_01. Conversations: m/f_gestic_talk_neutral_01.
-See tools/get-actors.py and tools/bake-actors.mjs for source paths and processing.
+See tools/get-actors.py, tools/bake-actors.mjs and tools/faculty-rig.mjs. The custom portrait, hair and frames are separate from the Microsoft license.
+Dr. Wu in the campus uses the original Mini character (fwu-mini.glb), a dedicated 23-joint rig with vertex colours, glasses, a GIS notebook and four animation clips. This model was created for Virtua, independently of the Rocketbox meshes and motions.
+Teaching references: https://gisynw.github.io/3d-maps.html and https://uca.edu/magazine/then-now/. LiDAR profiles use the local UCA project USGS 3DEP extract, sampled December 2023 to January 2024.

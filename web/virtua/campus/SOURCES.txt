@@ -1,5 +1,10 @@
 UCA Campus Atlas | December 6, 2026 release
 
+Virtua 0.33.0 ground surfaces
+  Additional paving, mulch beds and parking classifications derived from
+  USDA NAIP, June 23, 2023, 0.3 m, with campus LiDAR and City of Conway
+  footprints. Ground cover and elevation details are interpreted estimates.
+
 Buildings and campus boundary
   City of Conway GIS supplied 162 of the 175 published geometries after grouping.
   Thirteen supplemental or replacement shapes and the mapped campus boundary come
