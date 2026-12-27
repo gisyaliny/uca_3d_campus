@@ -378,6 +378,26 @@ Harding Plaza interactive tree comparison
   https://creativecommons.org/publicdomain/zero/1.0/
   Crop and file metadata: immersive/grounds/splats/deciduous.json
 
+Campus vehicle and service library 0.34.6 (fleet346.glb)
+All six source files declared CC0 by the uploader on Blend Swap.
+https://creativecommons.org/publicdomain/zero/1.0/
+Vehicles Asset pt1 — eracoon — https://blendswap.com/blend/13148
+Disposal - Sedan Model — teddydeception — https://blendswap.com/blend/12684
+hot hatch — teddydeception — https://blendswap.com/blend/30776
+Jeep Cherokee with rig — koumis — https://blendswap.com/blend/25471
+Low-Poly Pickup-truck — Sv3nster — https://blendswap.com/blend/9376
+Green Dumpster — pghpete — https://blendswap.com/blend/8069
+Adapted for Virtua. Geometry only, reoriented, simplified, repainted, fitted
+to the existing fleet and compressed with meshoptimizer. No rigs or scripts.
+
+
+a8-3018.glb · Audi A8 2010 by 50Groszy
+https://blendswap.com/blend/3018
+Original and adapted model distributed under CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+Virtua adaptation includes exterior selection, aligned wheel assemblies,
+three mesh detail levels, new vertex finishes, light groups and compression.
+
 
 Surface materials for Virtua 0.9.9
 Poly Haven, CC0 1.0. Albedo detail, normal and roughness channels packed by tools/surfaces.mjs.
