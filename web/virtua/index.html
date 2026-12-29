@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" data-corridor="411">
+<html lang="en" data-corridor="417">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#281a40">
-<title>Virtua 0.40.0-preview.11 · University of Central Arkansas</title>
+<title>Virtua 0.40.0-preview.17 · University of Central Arkansas</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23582c83'/%3E%3Cpath d='M5 8h8v2h-2l5 12 5-12h-2V8h8v2h-2l-7 16h-4L7 10H5' fill='white'/%3E%3C/svg%3E">
 <style>
 body{margin:0;background:#29213d}canvas{display:block;width:100%;height:100%}#view{position:fixed;inset:0;touch-action:none}
@@ -161,11 +161,11 @@ body{margin:0;background:#29213d}canvas{display:block;width:100%;height:100%}#vi
    title.textContent=choice===3?(zh?'伯迪克楼':'Burdick Hall'):titles[choice];
    photo.src=previewFiles[choice];
    for(const b of strip.children)b.setAttribute('aria-pressed',String(+b.dataset.i===choice));
-   if(!gallery&&!loader.dataset.error)window.changeArrival?.(choice);
+   if(!gallery&&!loader.dataset.error&&!loader.dataset.pictures)window.changeArrival?.(choice);
  }
  for(let i=0;i<titles.length;i++){
    const b=document.createElement('button');
-   b.dataset.i=i;b.textContent=titles[i];b.onclick=()=>select(i);strip.append(b);
+   b.dataset.i=i;b.textContent=titles[i];b.onclick=()=>{if(visible())select(i)};strip.append(b);
  }
  const visible=()=>!nav.hidden&&loader.isConnected&&!loader.classList.contains('done');
  addEventListener('keydown',e=>{
@@ -219,7 +219,7 @@ body{margin:0;background:#29213d}canvas{display:block;width:100%;height:100%}#vi
 (()=>{
  const query=new URLSearchParams(location.search);
  if(query.has('gallery')||query.get('quality')==='pictures')return;
- const chunks=["assets/index-coQVHI5Z.js","assets/three-CI5pFpLi.js","assets/surfaces-B_6Mw_7P.js"];
+ const chunks=["assets/index-fnyhgy4l.js","assets/three-B-Ji6_I6.js","assets/surfaces-sbH-bThC.js"];
  for(const name of chunks.slice(1)){
    const link=document.createElement('link');
    link.rel='modulepreload';link.crossOrigin='anonymous';link.href='./'+name;
@@ -239,5 +239,5 @@ body{margin:0;background:#29213d}canvas{display:block;width:100%;height:100%}#vi
  },400);
 })();
 </script>
-<link rel="stylesheet" crossorigin href="./assets/index-DFuFxvb2.css">
+<link rel="stylesheet" crossorigin href="./assets/index-DqCNjFqS.css">
 </body></html>
