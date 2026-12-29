@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" data-corridor="409">
+<html lang="en" data-corridor="411">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#281a40">
-<title>Virtua 0.40.0-preview.9 · University of Central Arkansas</title>
+<title>Virtua 0.40.0-preview.11 · University of Central Arkansas</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23582c83'/%3E%3Cpath d='M5 8h8v2h-2l5 12 5-12h-2V8h8v2h-2l-7 16h-4L7 10H5' fill='white'/%3E%3C/svg%3E">
 <style>
 body{margin:0;background:#29213d}canvas{display:block;width:100%;height:100%}#view{position:fixed;inset:0;touch-action:none}
@@ -56,6 +56,7 @@ body{margin:0;background:#29213d}canvas{display:block;width:100%;height:100%}#vi
 @media(prefers-reduced-motion:reduce){#loader,#loader img,#progress,#progress::-webkit-progress-value{animation:none!important;transition:none!important}}
 #previewSlot{margin-bottom:auto}
 #previewSlot:has([hidden]){display:none}
+#previewNav[hidden]{display:none}
 #previewNav{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin:12px 0 auto;z-index:1;position:relative;pointer-events:auto}
 #scenes{display:flex;align-items:center;flex-wrap:wrap;gap:3px;background:#201629c7;backdrop-filter:blur(16px);border-radius:18px;padding:4px}
 #previewNav button{appearance:none;background:transparent;color:#fff;border:0;cursor:pointer;font:600 15px/1.25 'Segoe UI',sans-serif;padding:10px 15px;border-radius:14px;pointer-events:auto}
@@ -66,7 +67,9 @@ body{margin:0;background:#29213d}canvas{display:block;width:100%;height:100%}#vi
 #loader[data-pictures] #gateCopy{width:auto}
 @media(max-width:660px){#previewNav{gap:8px;margin:16px 0 auto}#scenes{display:grid;grid-template-columns:1fr 1fr}#previewNav button{font-size:13px;padding:9px}#loader[data-pictures] #gateTitle{font-size:min(9vw,52px)}}
 </style>
-  <script type="module" crossorigin src="./assets/index-f00ef3a2ae72.js"></script>
+
+
+
 
 </head>
 <body>
@@ -105,7 +108,7 @@ body{margin:0;background:#29213d}canvas{display:block;width:100%;height:100%}#vi
  window.arrivalError=(webgl=false)=>{
    const root=el('loader'),rail=el('loadRail');
    if(!root||!rail)return;
-   root.dataset.error='true';root.classList.remove('done');el('gateCopy').append(rail);rail.classList.remove('compact');
+   document.getElementById('previewNav').hidden=false;root.dataset.error='true';root.classList.remove('done');el('gateCopy').append(rail);rail.classList.remove('compact');
    el('loadStatus').textContent=webgl?t('3D graphics unavailable','无法启动 3D 画面'):t('Campus could not load','校园加载失败');
    el('loadFigure').textContent='';el('progress').hidden=true;
    el('loadAmount').textContent=webgl?t('Enable WebGL 2 or try another browser.','请启用 WebGL 2 或换用其他浏览器。'):t('Check your connection and retry.','请检查网络连接后重试。');
@@ -116,7 +119,7 @@ body{margin:0;background:#29213d}canvas{display:block;width:100%;height:100%}#vi
  },true);
  window.arrivalTimer=setTimeout(()=>{
   if(el('loader')&&!el('loader').dataset.error){
-   el('loadAmount').textContent=t('Still connecting. You can retry.','仍在连接，可以重试。');el('gateRetry').hidden=false;
+   document.getElementById('previewNav').hidden=false;el('loadAmount').textContent=t('Still connecting. You can retry.','仍在连接，可以重试。');el('gateRetry').hidden=false;
   }
  },10000);
  if(!q.has('gallery')&&q.get('quality')!=='pictures'&&(location.protocol==='https:'||location.protocol==='http:')){
@@ -141,69 +144,100 @@ body{margin:0;background:#29213d}canvas{display:block;width:100%;height:100%}#vi
 </nav>
 <script>
 (()=>{
- document.getElementById('previewSlot').append(document.getElementById('previewNav'));
+ const $=id=>document.getElementById(id);
  const params=new URLSearchParams(location.search);
  const gallery=params.has('gallery')||params.get('quality')==='pictures';
- const loader=document.getElementById('loader'),nav=document.getElementById('previewNav');
- if(document.documentElement.lang.startsWith('zh'))return;
- const direct=!gallery&&(params.get('mission')==='courier'||document.documentElement.hasAttribute('data-courier')||['ride','meet','crossing','scene','resume','firstday','visit','stop','ground','to'].some(k=>params.has(k)));
- const titles=['Old Main','Torreyson Library','Student Center','MCST'];
- let committed=false;
- const previewFiles=['./campus/preview-main.webp','./campus/preview-library.webp','./campus/preview-student.webp','./campus/preview-mcst.webp'];
- const go=document.getElementById('previewGo'),strip=document.getElementById('scenes');
- const photo=document.getElementById('gatePhoto'),title=document.getElementById('gateTitle');
+ const loader=$('loader'),nav=$('previewNav'),strip=$('scenes'),go=$('previewGo');
+ $('previewSlot').append(nav);
+ const zh=document.documentElement.lang.startsWith('zh');
+ const home=[...params.keys()].every(k=>['lang','v','qa','quality'].includes(k));
+ const titles=zh?['主楼','图书馆','学生中心','地理系']:['Old Main','Library','Student Center','Geography'];
+ const locations=['old-main','torreyson','student-center','north'];
+ const previewFiles=['./campus/preview-main.webp','./campus/preview-library.webp','./campus/preview-student.webp','./campus/preview-burdick411.webp'];
+ const photo=$('gatePhoto'),title=$('gateTitle');
  let choice=-1;
  function select(i){
-    choice=(i+4)%4;
-    if(committed&&!loader.dataset.pictures){
-      const link=new URL(location.href);
-      link.search='?lang=en&'+(choice===3?'visit=MCS':'stop='+(choice+1));
-      location.replace(link.href);return;
-    }
-    title.textContent=titles[choice];
-    photo.src=previewFiles[choice];
-    for(const b of strip.children)b.setAttribute('aria-pressed',String(+b.dataset.i===choice));
+   choice=(i+titles.length)%titles.length;
+   title.textContent=choice===3?(zh?'伯迪克楼':'Burdick Hall'):titles[choice];
+   photo.src=previewFiles[choice];
+   for(const b of strip.children)b.setAttribute('aria-pressed',String(+b.dataset.i===choice));
+   if(!gallery&&!loader.dataset.error)window.changeArrival?.(choice);
  }
- for(let i=0;i<4;i++){
-    const b=document.createElement('button');b.dataset.i=i;b.textContent=titles[i];b.onclick=()=>select(i);strip.appendChild(b)
+ for(let i=0;i<titles.length;i++){
+   const b=document.createElement('button');
+   b.dataset.i=i;b.textContent=titles[i];b.onclick=()=>select(i);strip.append(b);
  }
- function keyboard(e){
-   if(nav.hidden||!loader.isConnected||loader.classList.contains('done'))return;
-   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){select(Math.max(choice,0)+(e.key==='ArrowRight'?1:-1));e.preventDefault()}
- }
- addEventListener('keydown',keyboard);
- let touchX=0,touchY=0;
+ const visible=()=>!nav.hidden&&loader.isConnected&&!loader.classList.contains('done');
+ addEventListener('keydown',e=>{
+   if(!visible()||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+   select(Math.max(0,choice)+(e.key==='ArrowRight'?1:-1));e.preventDefault();
+ });
+ let x,y;
  loader.addEventListener('touchstart',e=>{
-   if(e.touches.length===1){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY}
-   else touchX=NaN;
+   x=e.touches[0].clientX;y=e.touches[0].clientY;
  },{passive:true});
  loader.addEventListener('touchend',e=>{
-   if(nav.hidden||!loader.dataset.pictures||e.touches.length)return;
-   const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;
-   if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.4)select(choice+(dx<0?1:-1));
+   if(!visible()||e.touches.length)return;
+   const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;
+   if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.4)select(Math.max(choice,0)+(dx<0?1:-1));
  },{passive:true});
+ function enter(){
+   const link=new URL(location.href);
+   link.search='?lang='+(zh?'zh':'en')+'&tripod='+locations[Math.max(0,choice)];
+   location.replace(link.href);
+ }
  function pictures(){
    loader.dataset.pictures='yes';nav.hidden=false;
    loader.removeAttribute('data-error');
-   document.getElementById('loadRail').hidden=true;
-   document.getElementById('gateTip').textContent=matchMedia('(pointer:coarse),(max-width:660px)').matches
-     ?'Swipe to browse the four campus views':'Browse four campus views · Use ← and →';
+   $('loadRail').hidden=true;
+   $('gateTip').textContent=zh?'滑动或使用方向键切换校园画面':'Swipe or use ← and → to explore';
    select(Math.max(0,choice));
+   go.textContent=zh?'进入 3D →':'Explore in 3D →';go.onclick=enter;
  }
- nav.hidden=false;
+ window.campusPreview=()=>choice;
+ window.keepPictures=()=>{pictures();go.textContent=zh?'重试 3D':'Retry 3D';go.onclick=()=>location.reload()};
+ go.textContent=zh?'看校园图集':'Photo tour';
  go.onclick=()=>{
    const link=new URL(location.href);
-   link.search='?lang=en&'+(choice===3?'visit=MCS':'stop='+(Math.max(choice,0)+1));
-   location.replace(link.href)
+   link.search='?lang='+(zh?'zh':'en')+'&gallery=1&view='+Math.max(0,choice);
+   location.replace(link.href);
  };
- nav.hidden=direct;
- if(gallery){clearTimeout(window.arrivalTimer);pictures()}
- else{
-   go.textContent='Photo tour';
-   go.onclick=()=>{const link=new URL(location.href);link.search='?lang=en&gallery=1';location.replace(link.href)};
+ nav.hidden=!home;
+ if(home&&zh){
+   $('gateTip').textContent='可先选地点，加载完自动进入 3D';
+   strip.firstChild.setAttribute('aria-pressed','true');
  }
- window.campusPreview=()=>{committed=true;return choice};
- window.keepPictures=()=>{pictures();go.textContent='Try 3D again';go.onclick=()=>location.reload();document.getElementById('gateTip').textContent='3D graphics unavailable. Browse the photo tour instead.'};
+ if(gallery){
+   clearTimeout(window.arrivalTimer);
+   const i=Number(params.get('view'));
+   choice=Number.isInteger(i)&&i>=0&&i<4?i:0;
+   pictures();
+ }
 })();
 </script>
-<link rel="stylesheet" crossorigin href="./assets/index-DFuFxvb2.css"></body></html>
+<script>
+(()=>{
+ const query=new URLSearchParams(location.search);
+ if(query.has('gallery')||query.get('quality')==='pictures')return;
+ const chunks=["assets/index-coQVHI5Z.js","assets/three-CI5pFpLi.js","assets/surfaces-B_6Mw_7P.js"];
+ for(const name of chunks.slice(1)){
+   const link=document.createElement('link');
+   link.rel='modulepreload';link.crossOrigin='anonymous';link.href='./'+name;
+   document.head.append(link);
+ }
+ const entry=document.createElement('script');
+ entry.type='module';entry.crossOrigin='anonymous';entry.src='./'+chunks[0];
+ document.head.append(entry);
+ const boot=performance.now();
+ const tick=setInterval(()=>{
+   const root=document.getElementById('loader'),bar=document.getElementById('progress');
+   if(!root||root.dataset.error||root.dataset.pictures||bar.value>=4){clearInterval(tick);return}
+   if(performance.now()-boot>45000){clearInterval(tick);window.arrivalError();return}
+   const count=chunks.filter(path=>performance.getEntriesByName(new URL('./'+path,location.href).href).length).length;
+   if(count&&performance.now()-boot<9500)document.getElementById('loadAmount').textContent=
+     (document.documentElement.lang.startsWith('zh')?'载入场景文件  ':'Loading scene files  ')+count+' / '+chunks.length;
+ },400);
+})();
+</script>
+<link rel="stylesheet" crossorigin href="./assets/index-DFuFxvb2.css">
+</body></html>
