@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Virtua · 校园街道对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f2;color:#252134;font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1580px;margin:auto;padding:0 clamp(16px,4vw,66px) 40px}
+header,nav,.tools,.line,.go{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;padding:19px 0;border-bottom:1px solid #d6d4de;font-size:13px}
+header b{letter-spacing:.12em;color:#4f2d76;font-size:19px}header b:before{content:"";display:inline-block;border:4px solid #694098;border-top:0;width:12px;height:15px;transform:translateY(2px);border-radius:0 0 9px 9px;margin-right:9px}
+.line{justify-content:space-between;align-items:flex-end;margin:25px 0 22px}
+h1{font-size:clamp(25px,2.6vw,42px);margin:2px 0;line-height:1.28;letter-spacing:-.025em}
+small,#num{font-variant-numeric:tabular-nums;font-size:13px;color:#655c73}
+button,select,.go a{font:inherit;border:1px solid #d4cfd9;background:#fff;padding:9px 14px;border-radius:7px;color:inherit;cursor:pointer;text-decoration:none}
+.go a{background:#4f2d76;color:white;font-weight:650;padding:11px 21px;border-color:#4f2d76}
+.go a:hover{background:#381e56}button:hover{border-color:#4f2d76}
+.go a.secondary{background:transparent;color:#4f2d76}
+nav{gap:6px;border-bottom:1px solid #d6d4de;margin-bottom:16px}
+nav button{border:none;border-bottom:3px solid transparent;background:none;border-radius:0;color:#615971;font-size:15px}
+nav [aria-pressed=true]{color:#4f2d76;border-color:#4f2d76;font-weight:bold}
+.tools{margin-left:auto;margin-bottom:7px;gap:6px}.tools button{font-size:22px;line-height:1;padding:8px 12px}
+select{max-width:100%;font-size:15px;padding:6px 10px}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+figure{position:relative;margin:0}img{width:100%;display:block;aspect-ratio:1440/865;object-fit:cover;background:#d9d5d3;border-radius:9px}
+figcaption{position:absolute;top:12px;left:12px;padding:5px 10px;background:#1c1925da;color:white;border-radius:5px;font:600 13px system-ui;pointer-events:none}
+#new figcaption{background:#492669ed}#ref{grid-column:1/-1;width:min(100%,950px);margin:16px auto 0}
+p{max-width:78ch;margin:12px 0 4px}footer{color:#645e70;font-size:14px;line-height:1.7;margin-top:20px;border-top:1px solid #d6d4de;padding-top:15px}
+#compare[aria-pressed=true]{color:#fff;background:#4f2d76}
+.slider #before,.slider #new{grid-row:1;grid-column:1/-1}
+.slider #new{clip-path:inset(0 0 0 var(--cut))}.slider #new figcaption{left:auto;right:12px}
+.slider #before{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#drag{grid-row:1;grid-column:1/-1;position:relative;display:none}
+.slider #drag{display:block}#drag:before{content:"";position:absolute;top:0;bottom:0;left:var(--cut);width:2px;background:white;box-shadow:0 0 5px #0007}
+input{position:absolute;inset:0;margin:0;width:100%;height:100%;background:none;appearance:none;cursor:ew-resize}
+input::-webkit-slider-thumb{appearance:none;height:38px;width:24px;background:white;border-radius:17px;border:6px solid #62378b;box-shadow:0 1px 4px #0006}
+input::-moz-range-thumb{background:#fff;border:5px solid #62378b}
+input::-moz-range-track{background:transparent}
+@media(max-width:850px){section{grid-template-columns:1fr}.tools{margin:0 0 8px;width:100%}select{flex:1;min-width:0;width:38%}nav button,.tools button{padding:7px;font-size:14px}nav{gap:3px}header{padding:12px 0}.line{margin:14px 0;gap:8px}.go a{padding:8px 12px;font-size:14px}#ref{margin-top:0}figcaption{top:8px;left:8px;font-size:12px}}
+</style>
+<main>
+<header><b>VIRTUA</b><span>UCA　 /　0.40.0　·　Preview 4 + 5</span></header>
+<div class="line"><div><span id="num"></span><h1 id="place" aria-live="polite"></h1></div>
+<div class="go"><a class="secondary" id="also">试玩 Preview 4</a><a id="play">从这里进入游戏　↗</a></div></div>
+<nav aria-label="区域">
+<button data-area="mc">McAlister</button><button data-area="wingo">Wingo</button><button data-area="student">学生中心</button><button data-area="old">Old Main</button>
+<div class="tools"><button id="prev" aria-label="上一视角">←</button><select id="scene" aria-label="对比机位"></select><button id="next" aria-label="下一视角">→</button><button id="compare" aria-pressed="false">滑动对比</button></div>
+</nav>
+<section id="frames" style="--cut:50%">
+<figure id="before"><a target="_blank" rel="noopener"><img alt="修正前的游戏画面"></a><figcaption>Preview 3</figcaption></figure>
+<figure id="new"><a target="_blank" rel="noopener"><img alt="修正后的游戏画面"></a><figcaption id="after"></figcaption></figure>
+<div id="drag"><input aria-label="调整前后画面分界" type="range" value="50" min="0" max="100"></div>
+</section>
+<p id="note"></p><small id="info"></small>
+<footer>两版游戏按同一位置、方向、视野和晴天正午设置拍摄。点击图片可看大图。进入游戏后按 N 找楼或传送，按 M 鸟瞰，按 B 切换骑行。<span id="local"></span></footer>
+</main>
+<script>
+const {data,local}={"data":[{"id":"mc-stop","label":"McAlister Hall","note":"观察候车亭与路口之间的距离、过街坡口和沿街步道。","title":"候车亭与横道","ver":4,"plan":false,"before":"corridors/403-mc-stop.webp","after":"corridors/404-mc-stop.webp","play":"./preview5.html?lang=zh&v=0405&hour=12&weather=clear&coreview=mc-stop","four":"./preview4.html?lang=zh&v=0404&hour=12&weather=clear&coreview=mc-stop"},{"id":"mc-walk","label":"McAlister Hall","note":"观察候车亭与路口之间的距离、过街坡口和沿街步道。","title":"林荫步道","ver":4,"plan":false,"before":"corridors/403-mc-walk.webp","after":"corridors/404-mc-walk.webp","play":"./preview5.html?lang=zh&v=0405&hour=12&weather=clear&coreview=mc-walk","four":"./preview4.html?lang=zh&v=0404&hour=12&weather=clear&coreview=mc-walk"},{"id":"mc-east","label":"McAlister Hall","note":"观察候车亭与路口之间的距离、过街坡口和沿街步道。","title":"无障碍停车区","ver":4,"plan":false,"before":"corridors/403-mc-east.webp","after":"corridors/404-mc-east.webp","play":"./preview5.html?lang=zh&v=0405&hour=12&weather=clear&coreview=mc-east","four":"./preview4.html?lang=zh&v=0404&hour=12&weather=clear&coreview=mc-east"},{"id":"mc-plan","label":"McAlister Hall","note":"观察候车亭与路口之间的距离、过街坡口和沿街步道。","title":"北侧道路俯瞰","ver":4,"plan":true,"before":"corridors/403-mc-plan.webp","after":"corridors/404-mc-plan.webp","play":"./preview5.html?lang=zh&v=0405&hour=12&weather=clear&coreview=mc-stop","four":"./preview4.html?lang=zh&v=0404&hour=12&weather=clear&coreview=mc-stop"},{"id":"wingo-entry","label":"Wingo Hall","note":"入口前保留环形草坪，步行导航从侧面横道进楼。沿路向东可到 Donaghey Ave。","title":"正门环岛","ver":4,"plan":false,"before":"corridors/403-wingo-entry.webp","after":"corridors/404-wingo-entry.webp","play":"./preview5.html?lang=zh&v=0405&hour=12&weather=clear&coreview=wingo-entry","four":"./preview4.html?lang=zh&v=0404&hour=12&weather=clear&coreview=wingo-entry"},{"id":"wingo-stripes","label":"Wingo Hall","note":"入口前保留环形草坪，步行导航从侧面横道进楼。沿路向东可到 Donaghey Ave。","title":"东侧横道","ver":4,"plan":false,"before":"corridors/403-wingo-stripes.webp","after":"corridors/404-wingo-stripes.webp","play":"./preview5.html?lang=zh&v=0405&hour=12&weather=clear&coreview=wingo-stripes","four":"./preview4.html?lang=zh&v=0404&hour=12&weather=clear&coreview=wingo-stripes"},{"id":"wingo-west","label":"Wingo Hall","note":"入口前保留环形草坪，步行导航从侧面横道进楼。沿路向东可到 Donaghey Ave。","title":"西侧车位","ver":4,"plan":false,"before":"corridors/403-wingo-west.webp","after":"corridors/404-wingo-west.webp","play":"./preview5.html?lang=zh&v=0405&hour=12&weather=clear&coreview=wingo-west","four":"./preview4.html?lang=zh&v=0404&hour=12&weather=clear&coreview=wingo-west"},{"id":"wingo-plan","label":"Wingo Hall","note":"入口前保留环形草坪，步行导航从侧面横道进楼。沿路向东可到 Donaghey Ave。","title":"入口俯瞰","ver":4,"plan":true,"before":"corridors/403-wingo-plan.webp","after":"corridors/404-wingo-plan.webp","play":"./preview5.html?lang=zh&v=0405&hour=12&weather=clear&coreview=wingo-entry","four":"./preview4.html?lang=zh&v=0404&hour=12&weather=clear&coreview=wingo-entry"},{"id":"student-corner","label":"学生中心","note":"对照车道边缘、砖道和车架的位置。沿西侧步道走到门前，可看到移回草地的树木。","title":"西门转角","ver":5,"plan":false,"before":"corridors/403-student-corner.webp","after":"corridors/405-student-corner.webp","play":"./preview5.html?lang=zh&v=0405&hour=12&weather=clear&coreview=student-corner"},{"id":"student-junction","label":"学生中心","note":"对照车道边缘、砖道和车架的位置。沿西侧步道走到门前，可看到移回草地的树木。","title":"北侧路口","ver":5,"plan":false,"before":"corridors/403-student-junction.webp","after":"corridors/405-student-junction.webp","play":"./preview5.html?lang=zh&v=0405&hour=12&weather=clear&coreview=student-junction"},{"id":"student-approach","label":"学生中心","note":"对照车道边缘、砖道和车架的位置。沿西侧步道走到门前，可看到移回草地的树木。","title":"从停车场向东","ver":5,"plan":false,"before":"corridors/403-student-approach.webp","after":"corridors/405-student-approach.webp","play":"./preview5.html?lang=zh&v=0405&hour=12&weather=clear&coreview=student-approach"},{"id":"student-plan","label":"学生中心","note":"对照车道边缘、砖道和车架的位置。沿西侧步道走到门前，可看到移回草地的树木。","title":"西侧入口俯瞰","ver":5,"plan":true,"before":"corridors/403-student-plan.webp","after":"corridors/405-student-plan.webp","play":"./preview5.html?lang=zh&v=0405&hour=12&weather=clear&coreview=student-corner"},{"id":"old-turn","label":"Old Main","note":"留意路缘的红色斜线、东侧斑马线和通往图书馆的砖道。原有五块活动标牌保留。","title":"面向草坪","ver":5,"plan":false,"before":"corridors/403-old-turn.webp","after":"corridors/405-old-turn.webp","play":"./preview5.html?lang=zh&v=0405&hour=12&weather=clear&coreview=old-turn"},{"id":"old-east","label":"Old Main","note":"留意路缘的红色斜线、东侧斑马线和通往图书馆的砖道。原有五块活动标牌保留。","title":"东侧过街","ver":5,"plan":false,"before":"corridors/403-old-east.webp","after":"corridors/405-old-east.webp","play":"./preview5.html?lang=zh&v=0405&hour=12&weather=clear&coreview=old-east"},{"id":"old-link","label":"Old Main","note":"留意路缘的红色斜线、东侧斑马线和通往图书馆的砖道。原有五块活动标牌保留。","title":"通往图书馆","ver":5,"plan":false,"before":"corridors/403-old-link.webp","after":"corridors/405-old-link.webp","play":"./preview5.html?lang=zh&v=0405&hour=12&weather=clear&coreview=old-link"},{"id":"old-drive","label":"Old Main","note":"留意路缘的红色斜线、东侧斑马线和通往图书馆的砖道。原有五块活动标牌保留。","title":"北侧转角","ver":5,"plan":false,"before":"corridors/403-old-drive.webp","after":"corridors/405-old-drive.webp","play":"./preview5.html?lang=zh&v=0405&hour=12&weather=clear&coreview=old-drive"},{"id":"old-plan","label":"Old Main","note":"留意路缘的红色斜线、东侧斑马线和通往图书馆的砖道。原有五块活动标牌保留。","title":"草坪与车道俯瞰","ver":5,"plan":true,"before":"corridors/403-old-plan.webp","after":"corridors/405-old-plan.webp","play":"./preview5.html?lang=zh&v=0405&hour=12&weather=clear&coreview=old-turn"}],"local":false}
+const $=id=>document.getElementById(id),menu=$('scene'),area=document.querySelectorAll('[data-area]')
+const ref=document.createElement('figure')
+if(local){
+ ref.id='ref'
+ ref.innerHTML='<a target="_blank" rel="noopener"><img alt="当地街景参考"></a><figcaption>当地街景 · 2024 年 8 月</figcaption>'
+ $('frames').append(ref)
+ $('local').textContent=' 本机版附 11 个方向的街景参考。车载相机高度与玩家视高不同，树下边界为估算。'
+}
+for(const [i,row] of data.entries())menu.add(new Option(String(i+1).padStart(2,'0')+'　'+row.title,row.id))
+function show(id){
+ let i=data.findIndex(row=>row.id===id)
+ if(i<0)i=0
+ const d=data[i],zone=d.id.split('-')[0]
+ menu.selectedIndex=i
+ for(const b of area)b.setAttribute('aria-pressed',String(b.dataset.area===zone))
+ $('place').textContent=d.label+' · '+d.title
+ $('num').textContent='视角 '+String(i+1).padStart(2,'0')+' / '+data.length
+ $('note').textContent=d.note
+ $('info').textContent=d.plan?'垂直俯视，北朝上。试玩入口设在本段步道附近。':'玩家视高 1.68 米。试玩可自由转动视角。'
+ $('after').textContent='Preview '+d.ver
+ function photo(f,path){f.querySelector('a').href=path;f.querySelector('img').src=path}
+ photo($('before'),d.before);photo($('new'),d.after)
+ if(local){
+  ref.hidden=!d.ref
+  if(d.ref)photo(ref,d.ref)
+  else ref.querySelector('img').removeAttribute('src')
+ }
+ $('play').href=d.play
+ $('also').hidden=d.ver!==4
+ $('also').href=d.four||d.play
+}
+function go(id){if(location.hash.slice(1)===id)show(id);else location.hash=id}
+for(const b of area)b.onclick=()=>go(data.find(d=>d.id.startsWith(b.dataset.area+'-')).id)
+menu.onchange=()=>go(menu.value)
+$('prev').onclick=()=>go(data[(menu.selectedIndex+data.length-1)%data.length].id)
+$('next').onclick=()=>go(data[(menu.selectedIndex+1)%data.length].id)
+$('compare').onclick=()=>{
+ const active=$('frames').classList.toggle('slider')
+ $('compare').setAttribute('aria-pressed',String(active))
+ $('compare').textContent=active?'并排对比':'滑动对比'
+}
+document.querySelector('input').oninput=e=>$('frames').style.setProperty('--cut',e.target.value+'%')
+window.onhashchange=()=>show(location.hash.slice(1))
+window.onhashchange()
+</script></html>
