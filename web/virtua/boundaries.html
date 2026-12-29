@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtua · 停车场与溪桥复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#292432;background:#f6f5f2;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(96%,1460px);padding:0 12px 32px;margin:auto}
+header,nav,.heading,.links,.foot{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,.heading,.foot{justify-content:space-between}
+header{font-size:13px;border-bottom:1px solid #d9d6da;padding:14px 0;color:#62596a}
+header b{letter-spacing:.14em;color:#4f2d76;font-size:18px}
+header b:before{content:"";display:inline-block;border:4px solid #694098;border-top:0;width:11px;height:14px;transform:translateY(2px);border-radius:0 0 9px 9px;margin-right:8px}
+.heading{margin:16px 0}
+h1{margin:0;font-size:clamp(23px,2.1vw,34px);line-height:1.32}small,#num{color:#766a7d;font-size:14px;font-variant-numeric:tabular-nums}
+button,select,.links a{cursor:pointer;color:inherit;background:#fff;padding:8px 15px;border:1px solid #d2ced9;border-radius:7px;text-decoration:none;font:inherit}
+.links #play{background:#512c7c;color:white;border-color:#512c7c;font-weight:600}
+.links #play:hover{background:#391557}
+button[aria-pressed=true]{color:#fff;background:#562d80}
+button:hover,.links a:hover,select:hover{border-color:#512c7c}
+#mode{margin-left:auto}
+nav button{padding:6px 13px}nav{margin-bottom:14px}
+#frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:auto;--cut:50%}
+figure{position:relative;margin:0}img{width:100%;max-height:min(66vh,780px);aspect-ratio:1170/1043;display:block;object-fit:contain;border-radius:9px;background:#e7e4e0}
+figcaption{position:absolute;top:12px;left:12px;padding:5px 11px;border-radius:6px;background:#1b1723df;color:white;font-size:14px;pointer-events:none}
+#after figcaption{background:#4f2d76}
+.slider #frames{max-width:min(83vh,100%)}.slider figure,.slider #scrub{grid-area:1/1/2/3}
+.slider img{max-height:none}
+.slider #before{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}.slider #after{clip-path:inset(0 0 0 var(--cut))}.slider #after figcaption{left:auto;right:12px}
+#scrub{position:relative;display:none}.slider #scrub{display:block}
+#scrub:before{content:"";left:var(--cut);width:2px;position:absolute;top:0;bottom:0;background:white;box-shadow:0 0 6px #0007}input{position:absolute;inset:0;width:100%;height:100%;cursor:ew-resize;appearance:none;background:none;margin:0}
+input::-webkit-slider-thumb{appearance:none;height:36px;width:24px;border-radius:15px;background:white;border:6px solid #5e378c}
+input::-moz-range-track{background:transparent}
+#note{margin:0 0 14px}
+.foot{margin-top:12px}
+footer{font-size:14px;border-top:1px solid #d6d2dc;padding-top:14px;color:#5e5264;margin-top:18px}
+@media(max-width:780px){#frames{grid-template-columns:1fr}main{padding:0 7px}nav{gap:5px}.links a,nav button,select{font-size:14px;padding:6px 9px}select{flex:1;width:40%;min-width:0}#note{font-size:15px}.heading{margin:12px 0}figcaption{top:7px;left:7px}header{padding:10px 0}img{max-height:none}}
+</style>
+<main>
+<header><b>VIRTUA</b><span>UCA　/　0.40.0　·　Preview 6</span></header>
+<div class="heading"><div><div id="num"></div><h1 id="title" aria-live="polite"></h1></div>
+<div class="links"><a id="prevGame" target="_blank" rel="noopener">回到旧版起点</a><a id="play" target="_blank" rel="noopener">从这里试玩新版本　↗</a></div></div>
+<nav><button id="prev" aria-label="上一视角">←</button><select id="scene" aria-label="选择视角"></select><button id="next" aria-label="下一视角">→</button><button id="mode" aria-pressed="false">滑动对比</button></nav>
+<p id="note"></p>
+<div id="frames">
+<figure id="before"><a target="_blank" rel="noopener"><img alt="修正前实机截图"></a><figcaption>Preview 5</figcaption></figure>
+<figure id="after"><a target="_blank" rel="noopener"><img alt="修正后实机截图"></a><figcaption>Preview 6</figcaption></figure>
+<div id="scrub"><input aria-label="调整前后画面分界" type="range" min="0" max="100" value="50"></div></div>
+<div class="foot"><small id="info"></small><small>晴天　·　正午　·　相同镜头参数</small></div>
+<footer>前五个视角按反馈截图的顺序排列。两版游戏均使用复现机位，非原始截图。按左右方向键切换，点图片可看大图。进入游戏后按 B 骑行，N 找楼或传送，M 鸟瞰。</footer>
+</main>
+<script>
+const scenes=[{"id":"lot-lines","num":"01","title":"红线穿过车位","note":"车位与红色禁停区共用边界。保留西端斜角的红漆，车身下和普通车位里都不再画红线。","play":"lot-lines","plan":false},{"id":"lot-posts","num":"02","title":"停车位里的反光柱","note":"撤掉误放的 7 根柱子。街景中的临时施工桶位于施工围挡附近。","play":"lot-posts","plan":false},{"id":"lawn-east","num":"03","title":"草坪上的浅色碎片","note":"移除错认成混凝土的航片补面，恢复草叶，保留横道和步道的硬质铺装。","play":"lawn-east","plan":false},{"id":"lawn-road","num":"04","title":"桥面与路缘接缝","note":"车道边缘和路缘采用同一组转折点。实景可见的双黄线、混凝土护墙和金属栏杆按桥面位置重建。","play":"lawn-road","plan":false},{"id":"parking-row","num":"05","title":"挡块跟着车出现","note":"中间的双排车位保留分隔线，移除按停车位置生成的挡块。北侧整排挡块可在下一张查看。","play":"parking-row","plan":false},{"id":"front-row","num":"06","title":"北侧固定挡块","note":"19 个车位均设置挡块，空车位也保留。蓝色车位的车辆中心避开共享通道。","play":"front-row","plan":false},{"id":"ada-row","num":"07","title":"共享通道","note":"蓝色斜线留给相邻车位共用。挡块和标志按每格扣除通道后的净宽居中。","play":"ada-row","plan":false},{"id":"posts-alt","num":"08","title":"停车场内侧","note":"从另一排核对车位方向、路灯位置和行车通道。","play":"posts-alt","plan":false},{"id":"parking-alt","num":"09","title":"其他停车场抽查","note":"检查移除按车辆单独生成的挡块后，停车场的标线是否仍然可见。该处未按整排重测。","play":"parking-alt","plan":false},{"id":"lot-plan","num":"10","title":"网球场旁停车区","note":"检查红色楔形禁停区和车格分隔线，南侧混凝土步道通向入口。","play":"lot-lines","plan":true},{"id":"lawn-plan","num":"11","title":"溪桥两岸","note":"两侧草地、弯道和停车场的边缘可在同一画面核对。桥下水道与溪床高差留待后续复测。","play":"lawn-road","plan":true},{"id":"parking-plan","num":"12","title":"艺术楼旁停车区","note":"停车位的分隔线和车辆中心取自同一排数据。观察两排之间共用的端线。","play":"parking-row","plan":true}], $=id=>document.getElementById(id),select=$('scene')
+for(const s of scenes)select.add(new Option(s.num+'　'+s.title,s.id))
+function show(){
+ const i=Math.max(0,scenes.findIndex(s=>s.id===location.hash.slice(1))),s=scenes[i]
+ select.selectedIndex=i
+ $('num').textContent=(i<5?'反馈图 '+(i+1):s.plan?'路线俯瞰':'补充核查')+'　·　'+s.num+' / '+scenes.length
+ $('title').textContent=s.title;$('note').textContent=s.note
+ $('info').textContent=s.plan?'北朝上，试玩入口在附近地面。':'玩家视高 1.68 米。'
+ for(const [id,v] of [['before',405],['after',406]]){
+   const url='seams/'+v+'/'+s.id+'.webp'
+   $(id).querySelector('img').src=url;$(id).querySelector('a').href=url
+ }
+ $('play').href='preview6.html?v=0406&lang=zh&hour=12&weather=clear&coreview='+s.play
+ // Preview 5 has no new survey anchors. The old version opens at its original start.
+ $('prevGame').href='preview5.html'
+}
+function step(n){location.hash=scenes[(select.selectedIndex+n+scenes.length)%scenes.length].id}
+select.onchange=()=>location.hash=select.value
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1)
+$('mode').onclick=()=>{
+ const slider=document.body.classList.toggle('slider')
+ $('mode').setAttribute('aria-pressed',String(slider));$('mode').textContent=slider?'并排对比':'滑动对比'
+}
+document.querySelector('input').oninput=e=>$('frames').style.setProperty('--cut',e.target.value+'%')
+window.onkeydown=e=>{if(!['INPUT','SELECT'].includes(e.target.tagName)){
+ if(e.key==='ArrowRight')step(1)
+ if(e.key==='ArrowLeft')step(-1)
+}}
+window.onhashchange=show
+show()
+</script>
+</html>
