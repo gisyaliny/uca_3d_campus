@@ -1,0 +1,35 @@
+#campus-engine,#campus-orbit,#campus-engine iframe,#campus-orbit canvas{position:absolute;inset:0;width:100%;height:100%;border:0}
+#campus-engine{z-index:3;overflow:hidden;background:#ecf2f5;color:#302145;font-family:var(--campus-sans)}
+#campus-orbit canvas{touch-action:none;cursor:grab}
+#campus-orbit canvas:active{cursor:grabbing}
+body:is([data-mode=walk],[data-mode=orbit]) .maparea>:not(#campus-engine,.panel-toggle){visibility:hidden;pointer-events:none}
+#campus-engine [hidden],#campus-engine[hidden],#field-location[hidden]{display:none}
+.orbit-controls,.orbit-hint,#campus-progress,#orbit-tag{position:absolute;z-index:1;border-radius:7px;background:#fffffff5;box-shadow:0 2px 12px #20232b28}
+.orbit-controls{display:flex;top:18px;right:18px;overflow:hidden}
+.orbit-controls button{border:none;border-radius:0;background:transparent;color:inherit;padding:10px 13px;font:600 14px var(--campus-sans);cursor:pointer;min-height:40px}
+.orbit-controls button+button{border-left:1px solid #32204524}
+.orbit-controls [data-zoom]{font-size:20px;line-height:1}
+.orbit-controls button:hover{background:var(--uca-purple);color:white}
+#campus-progress,.orbit-hint,#orbit-tag{pointer-events:none;font-weight:600;font-size:13px;padding:9px 14px;left:50%;transform:translateX(-50%);white-space:nowrap}
+#campus-progress{top:45%}
+.orbit-hint{bottom:19px}
+#orbit-tag{background:var(--uca-purple);color:white;transform:translate(-50%,-115%);max-width:90%;overflow:hidden;text-overflow:ellipsis}
+#field-location,.orbit-walker{position:absolute;z-index:2;pointer-events:none;width:13px;height:13px;transform:translate(-50%,-50%);border:3px solid white;box-shadow:0 0 0 7px #2884e43d,0 2px 6px #23203e66;border-radius:50%;background:#1f78d8}
+@media(max-width:760px){
+ .orbit-controls{top:10px;right:10px}
+ .orbit-hint{display:none}
+ body[data-mode=walk] #sidebar{display:none}
+ body[data-mode=walk] .workspace .maparea{inset:0!important;height:100%!important}
+}
+
+@media(min-width:761px){
+  #campus-engine{left:var(--panel-offset);width:calc(100% - var(--panel-offset))}
+}
+.campus-mast .campus-modes a[aria-current=page]:hover{background:white;color:var(--uca-purple)}
+
+@media(max-width:760px){
+  body[data-mode=orbit] #campus-engine{height:calc(100% - 156px)}
+}
+
+#campus-progress:has(button){pointer-events:auto;white-space:normal;width:max-content;max-width:90%}
+#campus-progress button{background:#542581;color:white;border:none;border-radius:6px;padding:9px 14px;cursor:pointer}

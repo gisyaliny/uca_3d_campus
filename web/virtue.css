@@ -1,0 +1,131 @@
+/* The university identity and the independent Virtue mark stay separate. */
+.campus-mast .campus-modes svg,.campus-mast #wardrobe svg{display:block;width:18px;height:18px;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;fill:none;flex:none}
+.campus-mast .campus-title{display:flex;gap:8px;align-items:center}
+.campus-mast .campus-title:before{content:'';background:url(assets/virtue/star.svg) center/contain no-repeat;width:29px;height:29px}
+.campus-mast .campus-modes a>span{display:inline;min-height:0;padding:0;flex:none;font:inherit;color:inherit}
+.campus-mast .campus-modes a{padding-inline:13px}
+.campus-mast #wardrobe{background:#fff2;border:1px solid #fff6;border-radius:50%;width:36px;height:36px;min-width:0;display:grid;place-items:center;padding:0;color:white}
+.campus-mast #wardrobe:hover{background:#fff4}
+@media(min-width:721px) and (max-width:1090px){
+ .campus-mast .campus-modes a{font-size:14px;padding-inline:9px;gap:4px}
+ .campus-mast .campus-actions .mast-guide span,.campus-mast .campus-actions .mast-about span{display:none}
+ .campus-mast .campus-title:before{display:none}
+}
+@media(max-width:720px){
+ .campus-mast .campus-title:before{width:23px;height:23px}
+ .campus-mast #wardrobe{width:31px;height:31px}
+ .campus-mast .campus-modes a{gap:5px;padding-inline:4px;font-size:14px}
+}
+@media(max-width:380px){.campus-mast .campus-title:before{display:none}.campus-mast .campus-brand{gap:6px}}
+.virtue-curtain,#virtue{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;box-sizing:border-box;background:#221433;color:#fffaf0;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;overscroll-behavior:none}
+.virtue-curtain{z-index:5000;display:grid;place-items:center;font:600 clamp(58px,9vw,128px)/1 var(--campus-serif);letter-spacing:-.06em}
+#virtue{--gold:#ffd385;--space:clamp(38px,6.5vw,130px);--deck:min(42vw,650px);--floor:clamp(62px,9vh,100px);--anchor:calc(var(--floor) + clamp(24px,5vh,74px));font:16px/1.4 var(--campus-sans);text-align:left;isolation:isolate;user-select:none}
+#virtue *{box-sizing:border-box}
+#virtue [hidden]{display:none!important}
+#virtue::backdrop{background:#21162f}
+#virtue button{font:600 16px/1.2 var(--campus-sans);appearance:none;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0;color:inherit;letter-spacing:.005em;cursor:pointer;min-height:0;box-shadow:none}
+#virtue button:hover{color:var(--gold)}
+#virtue :focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+#virtue svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.vVista,.vShade{position:absolute;inset:0;pointer-events:none}
+.vVista{background:linear-gradient(180deg,rgba(24,10,40,.68),transparent 23%),linear-gradient(70deg,rgba(28,11,48,.88),rgba(35,13,49,.37) 35%,transparent 60%),url(assets/virtue/quad.png) 50% 48%/cover no-repeat}
+.vLive{position:absolute;width:var(--deck);right:var(--space);top:1%;height:87%;overflow:hidden;filter:drop-shadow(0 7px 22px #2d112d40);mask-image:linear-gradient(#000 0% 85%,transparent 100%)}
+#virtue .vLive canvas,#virtue .vLive img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;object-position:50% bottom;cursor:grab;touch-action:none}
+#virtue .vLive img{pointer-events:none}
+#virtue .vLive canvas:active{cursor:grabbing}
+#virtue .vShade{background:linear-gradient(to top,#1b102e 0%,#1b102ef5 10%,#1b102eab 29%,transparent 52%)}
+#virtue[data-edit=true] .vVista{filter:brightness(.68)}
+#virtue .vTop,#virtue .vBase{position:absolute;display:flex;align-items:center;justify-content:space-between;left:var(--space);right:var(--space)}
+.vTop{top:clamp(18px,4vh,50px);height:57px}
+.vUca{width:155px;height:64px;background:url(assets/uca-brand/university.png) left center/contain no-repeat;filter:drop-shadow(0 2px 4px #31143244)}
+.vNav,.vName,.vFoot,.vHeading,.vByline,.vRail{display:flex;align-items:center}
+.vNav{gap:28px;text-shadow:1px 2px 5px #18102595}
+#virtue .vNav button{font-size:17px;text-shadow:0 1px 5px #181025aa}
+#virtue .vNav #vLang,#virtue #vClose{border:1px solid #fff9;border-radius:22px;padding:9px 16px;font-size:14px;background:#27173544}
+.vIntro,.vPicker{position:absolute;bottom:var(--anchor)}
+.vIntro{left:var(--space);width:min(40vw,550px)}
+.vByline{gap:7px;font-size:19px;letter-spacing:.02em;color:#ffe8bd;font-weight:600}
+#virtue h1{position:relative;display:inline-block;font:600 clamp(96px,min(11.7vw,19vh),209px)/1 var(--campus-serif);margin:0 0 19px -.04em;letter-spacing:-.052em;color:#fff9ee;text-shadow:0 5px 40px #1e153630}
+#virtue h1 span{position:absolute;right:-.93em;top:.33em;font:normal .29em/1 Georgia,serif;color:var(--gold)}
+#virtue .vIntro p{font:400 clamp(17px,1.48vw,23px)/1.44 var(--campus-sans);color:#fff4ed;margin:0 0 clamp(20px,4vh,44px);max-width:21em;text-wrap:balance}
+#virtue #vPlay,#virtue #vDone{background:var(--gold);color:#281633;padding:0 27px;height:60px;border-radius:6px;font-size:19px;gap:46px;transition:background .17s}
+#virtue #vPlay:hover,#virtue #vDone:hover{background:#ffe3ae}
+#virtue #vPlay svg{width:24px;height:24px}
+#virtue .vPicker{right:var(--space);width:var(--deck);bottom:calc(var(--anchor) - 28px)}
+.vName,.vFoot,.vHeading{justify-content:space-between}
+.vName{margin-bottom:14px;text-shadow:0 2px 6px #160e21cc}
+.vName>div{min-width:0}
+.vName strong,.vName span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vName strong{font:600 clamp(24px,2.15vw,37px)/1.22 var(--campus-serif);letter-spacing:-.03em}
+.vName span{font-size:16px;color:#fff1df}
+#virtue #vEdit{border-radius:5px;background:#20163764;backdrop-filter:blur(12px);border:1px solid #fff8;padding:11px 15px;flex-shrink:0}
+.vRail{gap:10px}
+#virtue #vPrev,#virtue #vNext{width:27px;height:54px;flex:none}
+#virtue .vRail svg{width:25px;height:25px}
+.vFaces{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));flex:1;gap:9px}
+#virtue .vFaces button{position:relative;aspect-ratio:1/1.12;max-height:13vh;display:block;width:100%;overflow:hidden;border-radius:6px;background:linear-gradient(163deg,#e9ddd4,#978da2);border:2px solid #ffffff12;transition:transform .2s}
+#virtue .vFaces img{position:absolute;width:162%;max-width:none;left:-31%;top:-30%;pointer-events:none}
+#virtue .vFaces button[aria-pressed=true]{background:linear-gradient(#ffe2af,#d19966);border-color:var(--gold);box-shadow:0 0 0 2px #261630,0 0 0 4px var(--gold);transform:translateY(-4px)}
+#virtue .vFaces button:hover{transform:translateY(-4px);border-color:white}
+.vFoot{color:#e5d6eb;font-size:14px;margin-top:11px}
+#virtue #vTurn{font-size:14px;font-weight:400}
+.vBase{bottom:0;height:var(--floor);border-top:1px solid #fff3;font-size:14px;color:#dfd3e5}
+.vBase kbd{font:600 13px var(--campus-sans);color:#fff;border-radius:4px;padding:1px 6px;background:#ffffff14;border:1px solid #fff5;margin-right:5px}
+.vBase kbd:not(:first-child){margin-left:18px}
+#virtue[data-edit=true] .vIntro{bottom:auto;top:50%;transform:translateY(-46%);max-height:calc(100dvh - 198px);overflow:auto;border-radius:13px}
+.vEditor{background:#21142eef;border:1px solid #ffffff33;padding:clamp(20px,2.2vw,38px);border-radius:13px}
+#virtue .vHeading h2{margin:0;font:600 clamp(22px,2.4vw,34px) var(--campus-serif);color:#fff}
+#virtue #vDone{height:39px;font-size:15px;padding:0 14px;gap:12px}
+.vForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0 25px}
+#virtue .vForm label{display:flex;flex-direction:column;align-items:stretch;min-width:0;font:500 14px var(--campus-sans);gap:5px;color:#eadff2}
+#virtue .vForm :is(select,input){width:100%;min-width:0;font:400 16px var(--campus-sans);border-radius:5px;border:1px solid #fff4;background:#37284a;color:#fff;padding:6px 9px;height:40px;appearance:auto}
+.vChips,.vChips>div{display:flex;align-items:center;gap:11px;font-size:14px}
+.vChips{justify-content:space-between;flex-wrap:wrap;margin-top:16px}
+#virtue .vChips button{width:27px;height:27px;border:1px solid #ffffff54;border-radius:50%;background:var(--shade)}
+#virtue .vChips button[aria-pressed=true]{box-shadow:0 0 0 2px #21142e,0 0 0 4px var(--gold)}
+#virtue .vChips button:first-child{background:linear-gradient(135deg,#fff 46%,#ca6871 46% 54%,#fff 54%)}
+@media(max-width:940px){#virtue{--space:4vw;--deck:46vw}.vNav{gap:16px}#virtue h1{font-size:12vw}.vFaces{gap:6px}.vRail{gap:5px}.vEditor{padding:17px}.vChips>div{gap:8px}}
+@media(max-width:700px) and (orientation:portrait){
+ #virtue{--space:6vw;--deck:88vw;--floor:0px;--anchor:0px}
+ #virtue .vTop{top:max(14px,env(safe-area-inset-top));height:43px}
+ .vUca{width:103px;height:45px}
+ #virtue .vNav{gap:13px}
+ #virtue .vNav button{font-size:14px;gap:6px}
+ #virtue .vNav #vLang{font-size:13px;padding:7px 11px}
+ #virtue .vNav svg{display:none}
+ #virtue #vClose svg{display:block}
+ #virtue .vBase{display:none}
+ #virtue .vIntro{left:6vw;top:13%;bottom:auto;width:88vw}
+ #virtue h1{font-size:min(19vw,10vh);margin:0}
+ .vByline{font-size:14px}
+ #virtue .vIntro p{display:none}
+ #virtue .vVista{background-position:43% 47%}
+ #virtue .vLive{width:92vw;top:8%;right:-17vw;height:65%}
+ #virtue .vShade{background:linear-gradient(0deg,#1a102d 0%,#251336f0 27%,#1e0c3020 53%),linear-gradient(115deg,#22132b80,transparent 52%)}
+ #virtue .vPicker{bottom:calc(max(24px,env(safe-area-inset-bottom)) + 72px)}
+ .vName{margin-bottom:11px}
+ .vName strong{font-size:23px}.vName span{font-size:14px}
+ #virtue #vEdit{font-size:14px;padding:10px 12px}
+ #virtue .vRail button:is(#vNext,#vPrev){width:20px}
+ #virtue #vPlay{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:6vw;width:88vw;height:54px;font-size:17px}
+ #virtue[data-edit=true] .vIntro{top:auto;bottom:0;transform:none;width:100%;left:0;max-height:55dvh;border-radius:20px 20px 0 0}
+ #virtue[data-edit=true] .vPicker{display:none}
+ #virtue[data-edit=true] .vLive{right:4vw;top:4%;height:51%}
+ .vHeading{position:sticky;top:-17px;background:#22152f;padding:8px 0;z-index:1}
+ .vEditor{padding:16px 22px 26px;border-radius:20px 20px 0 0}
+ .vForm{margin:8px 0 14px;gap:10px}
+}
+@media(max-height:610px) and (orientation:landscape){
+ #virtue{--floor:0px;--anchor:42px;--space:4vw}
+ #virtue .vBase,.vByline{display:none}
+ #virtue .vTop{top:6px}.vUca{width:102px;height:44px}
+ #virtue h1{font-size:min(12vw,20vh);margin:0 0 7px}
+ #virtue .vIntro p{font-size:15px;margin-bottom:14px}
+ #virtue #vPlay{height:44px;font-size:16px}
+ #virtue[data-edit=true] .vIntro{top:58%;max-height:75vh}
+ #virtue .vLive{height:74%;top:0}
+ .vName strong{font-size:20px}.vName span{font-size:13px}
+ #virtue #vEdit{font-size:14px;padding:8px}
+ .vForm{margin:8px 0}.vHeading{position:sticky;top:-17px;background:#21142e;z-index:1}
+}
+@media(prefers-reduced-motion:reduce){#virtue *{transition:none!important}}

@@ -45,8 +45,8 @@
       text: 'Building use narrows the directory to one category. The sliders button opens a minimum-height filter in metres; buildings outside the query turn into grey outlines.', shot: 'filter' },
     { targets: ['#details:not([hidden])', '#results'], title: 'Open a building record',
       text: 'Click a row here or a roof on the map. The record shows the estimated height, footprint area, photographs and data sources, and the building’s model edges glow purple.', shot: 'details' },
-    { targets: ['.campus-modes'], title: 'Map, Orbit and Walk',
-      text: 'Map is this atlas. Orbit circles the selected building in 3D; Walk drops you at eye level on campus paths. All three keep the same selected building.', shot: 'orbit' },
+    { targets: ['.campus-modes'], title: 'Atlas, Skyline and Stride',
+      text: 'Atlas shows the map. Skyline orbits the selected building. Stride places your character at the entrance. All three keep the same selected building.', shot: 'orbit' },
     { targets: ['#walk-open:not([hidden])', '#walk-map-open'], title: 'Guided campus walk',
       text: 'Follow the 236 m route from Old Main to the Student Center, with dated site photographs and an elevation profile at each stop.', shot: 'walk' },
     { targets: ['.view-switch'], title: '3D view or Plan',
@@ -158,12 +158,18 @@
     toggle.title = label;
     toggle.firstElementChild.textContent = open ? '‹' : '›';
   }
+  // Stride opens into the view. Keep the separate directory preference
+  // intact when the player returns to either overhead mode.
+  const syncPanel=()=>{
+    if(!phone.matches)setPanel(document.body.dataset.mode!=='walk'&&store.get(PANEL_KEY)!=='collapsed');
+  };
+  new MutationObserver(syncPanel).observe(document.body,{attributes:true,attributeFilter:['data-mode']});
   toggle.onclick = () => {
     const open = document.body.classList.contains('panel-collapsed');
     setPanel(open);
-    store.set(PANEL_KEY, open ? null : 'collapsed');
+    if(document.body.dataset.mode!=='walk')store.set(PANEL_KEY, open ? null : 'collapsed');
   };
-  setPanel(store.get(PANEL_KEY) !== 'collapsed');
+  syncPanel();
 
   // ---- Phone: draggable bottom sheet with three snap positions ----
   const workspace = document.querySelector('.workspace'), footer = document.querySelector('body > footer');
@@ -209,8 +215,11 @@
   handle.addEventListener('click', e => { if (e.detail === 0) setSnap(cycle[snap]); });
   $('search').addEventListener('focus', () => { if (phone.matches && snap !== 'full' && tour.hidden) setSnap('full'); });
   // Selecting a building shows its record at half height so the map stays visible.
-  new MutationObserver(() => { if (phone.matches && !$('details').hidden) setSnap('half'); })
+  new MutationObserver(() => { if (phone.matches && !$('details').hidden) setSnap(document.body.dataset.mode==='orbit'?'peek':'half'); })
     .observe($('details'), { attributes: true, attributeFilter: ['hidden'] });
+  new MutationObserver(()=>{
+    if(phone.matches && document.body.dataset.mode==='orbit') setSnap('peek');
+  }).observe(document.body,{attributes:true,attributeFilter:['data-mode']});
   const layout = () => {
     // The footer (copyright, credits, authors) rides at the end of the sheet on phones.
     if (phone.matches) { sidebar.append(footer); sidebar.inert = false; place(snaps()[snap]); }
@@ -220,7 +229,6 @@
   new ResizeObserver(() => { if (phone.matches && !drag) place(snaps()[snap]); }).observe(workspace);
   layout();
 
-  // Automated browsers (QA scripts) skip the first-visit notice so it cannot
-  // block their clicks; real visitors always get it until they opt out.
-  if (store.get(NOTICE_KEY) !== 'hidden' && !navigator.webdriver) openWelcome();
+  // Keep the guide available on demand so deep links enter their requested mode.
+  if (new URLSearchParams(location.search).has('welcome')) openWelcome();
 }

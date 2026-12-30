@@ -1,12 +1,12 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const walkPage=window.CAMPUS_DATA?'UCA-Campus-Walk.html':'immersive/';
+  let campusRuntime;
   const studioPage=window.CAMPUS_DATA?'UCA-Studio-Map.html':'studio/';
   $('studio-open').href=studioPage;
   let atlasSite=null;
   function modeLink(mode,id) {
-    const url=new URL(mode==='studio'?studioPage:walkPage,location.href);
+    const url=new URL(mode==='studio'?studioPage:location.pathname,location.href);
     if(mode!=='studio')url.searchParams.set('mode',mode);
     if(id)url.searchParams.set('building',id);
     else if(atlasSite && mode!=='studio')url.searchParams.set('site',atlasSite.site);
@@ -74,6 +74,7 @@
       if(id){tip.textContent=state.byID.get(id)?.name || id;tip.style.left=Math.max(3,Math.min(x+12,scene.w-tip.offsetWidth-6))+'px';tip.style.top=Math.max(3,Math.min(y+14,scene.h-tip.offsetHeight-5))+'px';}
     },
     camera(cam,length,pixels) {
+      campusRuntime?.locate();
       const north=Math.atan2(Math.sin(cam.angle),Math.cos(cam.angle)*Math.cos(cam.tilt));
       $('north-arrow').style.transform='rotate('+(north*180/Math.PI)+'deg)';
       navNorth=north;navWheel?.north(north);
@@ -116,15 +117,27 @@
     const [x,y]=project(walkSample);g.beginPath();g.arc(x,y,5.5,0,2*Math.PI);
     g.fillStyle='#ffcf64';g.fill();g.strokeStyle='#473342';g.lineWidth=2;g.stroke();g.restore();
   };
+  async function readAtlasJSON(name) {
+    for(let attempt=0;;attempt++){
+      const controller=new AbortController();
+      const timer=setTimeout(()=>controller.abort(),12000);
+      try{
+        const response=await fetch(name,{signal:controller.signal,cache:attempt?'reload':'default'});
+        if(!response.ok)throw Error(response.statusText);
+        return await response.json();
+      }catch(error){
+        if(attempt>=2)throw error;
+      }finally{clearTimeout(timer)}
+      await new Promise(resolve=>setTimeout(resolve,400*(attempt+1)));
+    }
+  }
   async function loadData(name,required=false) {
     try {
       if(window.CAMPUS_DATA) {
         if(window.CAMPUS_DATA[name]==null) throw Error('Missing embedded data');
         return window.CAMPUS_DATA[name];
       }
-      const response=await fetch('data/'+name);
-      if(!response.ok) throw Error(response.statusText);
-      return await response.json();
+      return await readAtlasJSON('data/'+name);
     } catch(error) {
       if(required) throw Error('The building layer could not be opened. Start the local atlas server or use the standalone edition.');
       state.missing.push(name);return null;
@@ -159,7 +172,7 @@
   }
   function clearSelection() {
     linkModes(null);
-    state.selected=null;scene.selected=null;$('directory').hidden=false;$('details').hidden=true;scene.drawSoon();
+    state.selected=null;campusRuntime?.select(null);scene.selected=null;$('directory').hidden=false;$('details').hidden=true;scene.drawSoon();
   }
   const directoryRows=new Map();
   const directoryImages=new IntersectionObserver(entries=>{
@@ -203,7 +216,7 @@
     const r=state.byID.get(id);if(!r)return;
     atlasSite=null;
     linkModes(id);
-    state.selected=id;scene.selected=id;scene.hovered=null;$('hover-label').hidden=true;scene.drawSoon();if(fly)scene.fly(id);
+    state.selected=id;campusRuntime?.select(id);scene.selected=id;scene.hovered=null;$('hover-label').hidden=true;scene.drawSoon();if(fly)scene.fly(id);
     const details=$('details');details.hidden=false;$('directory').hidden=true;details.replaceChildren();
     const back=element('button',null,'backlink');back.append(icon('back'),'Building directory');
     back.addEventListener('click',()=>{clearSelection();const entry=Array.from($('results').children).find(n=>n.dataset.id===id);entry?.focus({preventScroll:true});});
@@ -242,7 +255,7 @@
     }
     details.append(back,heading,use,grid);
     const visits=element('div',null,'building-views');
-    for(const [mode,label] of [['orbit','Orbit building'],['walk',id==='UCA-ABCA284A'?'Walk to north entrance':'Walk here']]){
+    for(const [mode,label] of [['orbit','Skyline · Orbit'],['walk',id==='UCA-ABCA284A'?'Walk to north entrance':'Stride · Walk here']]){
       const link=element('a',label);link.dataset.campusMode=mode;link.href=modeLink(mode,id);visits.append(link);
     }
     details.append(visits);
@@ -329,7 +342,7 @@
     try{history.replaceState(history.state,'',here);}catch{/* Some file viewers restrict history changes. */}
   }
   for(const type of ['pointerdown','click','contextmenu'])document.addEventListener(type,event=>{
-    const link=event.target.closest('a[data-campus-mode]');if(link)rememberMap(link);
+    const link=event.target.closest('a[data-campus-mode]');if(link?.dataset.campusMode==='studio')rememberMap(link);
   },true);
   function restoreMap(params) {
     const saved=params.get('returnMap');
@@ -360,7 +373,7 @@
         loadData('campus-model.geojson',true),loadData('aoi.geojson'),loadData('context.geojson'),loadData('terrain.json')
       ]);
       const gradePath='immersive/grounds/grade.json';
-      const grade=window.CAMPUS_ASSETS?.[gradePath] || await fetch(gradePath).then(r=>{if(!r.ok)throw Error('Campus grade unavailable');return r.json();});
+      const grade=window.CAMPUS_ASSETS?.[gradePath] || await readAtlasJSON(gradePath);
       state.gisLayer=buildings;
       state.terrain=terrain;
       const qualityOrder={'Campus reference':0,'Source label':1,'Address only':2,'Unidentified':3};
@@ -392,6 +405,9 @@
         const [x,y]=scene.local(atlasSite.center);
         Object.assign(scene.camera,{x,y,zoom:4.2});linkModes(null);scene.drawSoon();
       }else if(state.byID.has(start))selectBuilding(start,start!==previous?.selected);
+      campusRuntime=window.mountCampus({state,scene,selectBuilding,clearSelection});
+      campusRuntime.change(params.get('mode')||'map');
+      if(!params.has('mode')&&!params.has('building')&&!params.has('site')&&!params.has('returnMap')&&!params.has('view')&&!params.has('welcome'))campusRuntime.welcome(true);
       if(previous)requestAnimationFrame(()=>{$('results').scrollTop=previous.scroll||0;});
       // Make the building directory usable before preparing its roof materials.
       requestAnimationFrame(()=>requestAnimationFrame(async ()=>{
