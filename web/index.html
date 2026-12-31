@@ -10,24 +10,24 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="walk.css">
   <link rel="stylesheet" href="building-photos.css">
-  <link rel="stylesheet" href="brand.css?v=1004">
+  <link rel="stylesheet" href="brand.css?v=1005">
   <link rel="stylesheet" href="atlas-layout.css">
   <link rel="stylesheet" href="walk-explore.css">
   <link rel="stylesheet" href="map-references.css">
-  <link rel="stylesheet" href="atlas-shell.css">
+  <link rel="stylesheet" href="atlas-shell.css?v=1005">
   <script src="building-photos.js" defer></script>
   <script src="atlas-aerial.js" defer></script>
   <script src="walk.js" defer></script>
-  <script src="campus-appearance.js" defer></script><script src="runtime/signs.js?v=1004" defer></script>
-  <script src="scene.js?v=1004" defer></script>
+  <script src="runtime/signs.js?v=1005" defer></script>
+  <script src="scene.js?v=1005" defer></script>
   <script src="walk-network.js" defer></script><script src="walk-explore.js" defer></script><script src="walk-navigation.js" defer></script>
   <script src="nav-wheel.js" defer></script>
-  <link rel="stylesheet" href="campus-runtime.css">
-  <link rel="stylesheet" href="virtue.css?v=1004">
-  <script src="campus-runtime.js?v=1004" defer></script>
-  <script src="app.js?v=1004" defer></script>
+  <link rel="stylesheet" href="campus-runtime.css?v=1005">
+  <link rel="stylesheet" href="virtue.css?v=1005">
+  <script src="campus-runtime.js?v=1005" defer></script>
+  <script src="app.js?v=1005" defer></script>
   <script src="map-references.js" defer></script>
-  <script src="atlas-shell.js?v=1004" defer></script>
+  <script src="atlas-shell.js?v=1005" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -74,8 +74,6 @@
       <button type="button" id="zoom-reset" class="zoom-reset" hidden><svg><use href="#i-home"/></svg>Zoom out to campus</button>
       <canvas id="scene" tabindex="0" aria-label="3D campus map. Drag to pan, shift-drag to orbit and tilt, and scroll to zoom. Arrow keys pan, Q and E rotate, and T changes tilt. Buildings can also be selected in the directory."></canvas>
       <div class="map-top">
-        <div class="view-switch" role="group" aria-label="Map view"><button id="view-3d" aria-pressed="true">3D view</button><button id="view-plan" aria-pressed="false">Plan</button></div>
-        <select id="basemap" class="basemap-select" aria-label="Basemap"><option value="map" selected>Campus Model</option><option value="guide">Illustrated campus</option><option value="aerial">Aerial · 20 cm</option></select>
         <div class="layers-wrap"><button id="layers-open" class="map-button" aria-expanded="false" aria-controls="map-layers"><svg><use href="#i-layers"/></svg>Layers</button>
           <section id="map-layers" class="floating-panel" hidden><h2>Map layers</h2><label class="control-label">Color buildings by<select id="theme"><option value="use">Building use</option><option value="height">Estimated height</option><option value="area">Footprint area</option><option value="rank">Footprint rank</option></select></label><div id="layer-options"></div></section></div>
       </div>
@@ -90,7 +88,7 @@
       <div class="hover-label" id="hover-label" hidden></div>
     </section>
   </main>
-  <footer><span class="unofficial">Not an official University of Central Arkansas website</span><span id="coverage" aria-live="polite">Campus study area</span><span class="source-credits"><span id="basemap-notice" role="status"></span> <a id="aerial-credit" hidden href="https://www.arcgis.com/home/item.html?id=d6f9216a30814a9f8075a96a9c11d9ff" target="_blank" rel="noopener noreferrer">2023 aerial · Arkansas GIS Office / Sanborn</a> <a class="attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></span><span class="map-help">Drag to pan <b>·</b> Shift-drag to orbit <b>·</b> Scroll to zoom</span><button id="help-open">Map controls</button><span class="authors"><a href="https://github.com/gisyaliny" target="_blank" rel="noopener noreferrer">Yalin Yang</a><a href="https://gisynw.github.io/" target="_blank" rel="noopener noreferrer">Yanan Wu</a></span></footer>
+  <footer><span class="unofficial">Not an official University of Central Arkansas website</span><span id="coverage" aria-live="polite">Campus study area</span><span class="source-credits"><a class="attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></span><span class="map-help">Drag to pan <b>·</b> Shift-drag to orbit <b>·</b> Scroll to zoom</span><button id="help-open">Map controls</button><span class="authors"><a href="https://github.com/gisyaliny" target="_blank" rel="noopener noreferrer">Yalin Yang</a><a href="https://gisynw.github.io/" target="_blank" rel="noopener noreferrer">Yanan Wu</a></span></footer>
   <dialog id="info-dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><button class="icon-button" id="dialog-close" aria-label="Close dialog"><svg><use href="#i-close"/></svg></button></div><div id="dialog-body"></div></dialog>
   <dialog id="photo-dialog" aria-label="Building photo models"><button id="photo-close" autofocus>← Return to campus atlas</button><iframe id="photo-frame" title="Interactive building photo model"></iframe></dialog>
 

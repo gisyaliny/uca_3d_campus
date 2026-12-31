@@ -14,7 +14,7 @@ class CampusScene {
     this.animation = 0;
     this.groundRevision = 0;
     this.visible = null;
-    this.basemap = 'map';
+    this.basemap = 'guide';
     this.guideLandmarks=new Set(['UCA-064A2FAB','UCA-5719F8C2','UCA-01AB91D8','UCA-F169D2CF','UCA-ABCA284A','UCA-764BF050']);
     this.detailAerial = new AtlasAerial(this);
     this.camera = {x: 0, y: 0, angle: -.26, tilt: .72, zoom: 1};
@@ -152,7 +152,6 @@ class CampusScene {
     if (!this.bounds) return;
     this.animation++;
     Object.assign(this.camera,{x:0,y:0,angle:-.26,tilt:.72,zoom:1});
-    if(this.basemap==='guide')Object.assign(this.camera,{angle:0,tilt:0});
     this.drawSoon();
   }
   baseScale() {

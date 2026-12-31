@@ -4,14 +4,13 @@
 #campus-orbit canvas:active{cursor:grabbing}
 body:is([data-mode=walk],[data-mode=orbit]) .maparea>:not(#campus-engine,.panel-toggle){visibility:hidden;pointer-events:none}
 #campus-engine [hidden],#campus-engine[hidden],#field-location[hidden]{display:none}
-.orbit-controls,.orbit-hint,#campus-progress,#orbit-tag{position:absolute;z-index:1;border-radius:7px;background:#fffffff5;box-shadow:0 2px 12px #20232b28}
+.orbit-controls,.orbit-hint,#orbit-tag{position:absolute;z-index:1;border-radius:7px;background:#fffffff5;box-shadow:0 2px 12px #20232b28}
 .orbit-controls{display:flex;top:18px;right:18px;overflow:hidden}
 .orbit-controls button{border:none;border-radius:0;background:transparent;color:inherit;padding:10px 13px;font:600 14px var(--campus-sans);cursor:pointer;min-height:40px}
 .orbit-controls button+button{border-left:1px solid #32204524}
 .orbit-controls [data-zoom]{font-size:20px;line-height:1}
 .orbit-controls button:hover{background:var(--uca-purple);color:white}
-#campus-progress,.orbit-hint,#orbit-tag{pointer-events:none;font-weight:600;font-size:13px;padding:9px 14px;left:50%;transform:translateX(-50%);white-space:nowrap}
-#campus-progress{top:45%}
+.orbit-hint,#orbit-tag{pointer-events:none;font-weight:600;font-size:13px;padding:9px 14px;left:50%;transform:translateX(-50%);white-space:nowrap}
 .orbit-hint{bottom:19px}
 #orbit-tag{background:var(--uca-purple);color:white;transform:translate(-50%,-115%);max-width:90%;overflow:hidden;text-overflow:ellipsis}
 #field-location,.orbit-walker{position:absolute;z-index:2;pointer-events:none;width:13px;height:13px;transform:translate(-50%,-50%);border:3px solid white;box-shadow:0 0 0 7px #2884e43d,0 2px 6px #23203e66;border-radius:50%;background:#1f78d8}
@@ -31,5 +30,24 @@ body:is([data-mode=walk],[data-mode=orbit]) .maparea>:not(#campus-engine,.panel-
   body[data-mode=orbit] #campus-engine{height:calc(100% - 156px)}
 }
 
-#campus-progress:has(button){pointer-events:auto;white-space:normal;width:max-content;max-width:90%}
-#campus-progress button{background:#542581;color:white;border:none;border-radius:6px;padding:9px 14px;cursor:pointer}
+/* Loading screen of Skyline, drawn like the Stride gate (virtua/index.html #loader). */
+#campus-progress{position:absolute;inset:0;z-index:4;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:24px;overflow:auto;padding:max(5vh,20px) clamp(24px,5vw,94px) 8vh;color:#fff;font:500 15px/1.4 'Segoe UI','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums;
+ background:linear-gradient(0deg,#100c23ed 0%,#130f2687 25%,#18152c0d 66%,#19132766),linear-gradient(70deg,#13112d91,transparent 66%),#291d39 url(virtua/campus/arrival-main.jpg) center/cover}
+#campus-progress .load-logo{width:clamp(210px,21vw,300px);height:auto;padding:12px 18px;border-radius:10px;background:#582c83}
+#campus-progress .load-copy{width:min(500px,100%)}
+#campus-progress p{display:flex;align-items:center;gap:12px;margin:0;color:#ffe3a0;letter-spacing:.22em;font:bold 12px/1.5 Arial,sans-serif}
+#campus-progress p:before{content:"";height:2px;width:34px;background:currentColor}
+#campus-progress h2{margin:12px 0 32px;color:#fff;font:600 clamp(45px,5.8vw,95px)/1.08 Georgia,'Microsoft YaHei',serif;letter-spacing:-.046em}
+#campus-progress .load-copy>div{display:flex;justify-content:space-between;gap:12px}
+#campus-progress [role=status]{display:flex;align-items:center;gap:9px;font-weight:600}
+#campus-progress [role=status]:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#ffcf69;box-shadow:0 0 0 3px #ffcf6921}
+#campus-progress b{color:#ffe19b;font-weight:600}
+#campus-progress progress{display:block;appearance:none;width:100%;height:5px;margin:11px 0 0;border:0;border-radius:5px;overflow:hidden;background:#ffffff43}
+#campus-progress progress::-webkit-progress-bar{background:transparent}
+#campus-progress progress::-webkit-progress-value{background:#ffcf69;border-radius:4px;transition:width .22s}
+#campus-progress progress::-moz-progress-bar{background:#ffcf69}
+#campus-progress small{display:block;min-height:19px;margin-top:10px;font-size:13px;color:#e7e5ee}
+#campus-progress.failed :is(progress,b,small){display:none}
+#campus-progress button{margin-top:14px;padding:8px 18px;border:0;border-radius:24px;background:#ffcf69;color:#21122c;font:600 14px/1.4 'Segoe UI',sans-serif;cursor:pointer}
+@media(max-height:480px){#campus-progress p{display:none}#campus-progress h2{margin:5px 0 12px;font-size:36px}}
+@media(prefers-reduced-motion:reduce){#campus-progress progress::-webkit-progress-value{transition:none}}

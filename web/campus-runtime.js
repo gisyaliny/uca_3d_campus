@@ -5,7 +5,7 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
   const assets=window.CAMPUS_DATA?'web/runtime/':'runtime/';
   const host=document.createElement('div');
   host.id='campus-engine';
-  host.innerHTML='<section id="campus-orbit" aria-label="Orbit"><div class="orbit-controls"><button data-home>Full campus</button><button data-north>North up</button><button aria-label="Zoom in" data-zoom="0.7">+</button><button aria-label="Zoom out" data-zoom="1.4">−</button></div><div id="orbit-tag" hidden></div><div class="orbit-hint">Drag to orbit &nbsp; · &nbsp; Right drag to pan &nbsp; · &nbsp; Scroll to zoom</div></section><div id="campus-progress" role="status" hidden></div>';
+  host.innerHTML='<section id="campus-orbit" aria-label="Orbit"><div class="orbit-controls"><button data-home>Full campus</button><button data-north>North up</button><button aria-label="Zoom in" data-zoom="0.7">+</button><button aria-label="Zoom out" data-zoom="1.4">−</button></div><div id="orbit-tag" hidden></div><div class="orbit-hint">Drag to orbit &nbsp; · &nbsp; Right drag to pan &nbsp; · &nbsp; Scroll to zoom</div></section><div id="campus-progress" hidden><img class="load-logo" alt="University of Central Arkansas Geography" src="'+(window.CAMPUS_DATA?'web/':'')+'assets/uca-brand/geography.png"><div class="load-copy"><p>CONWAY, ARKANSAS</p><h2></h2><div><span role="status"></span><b></b></div><progress max="100" aria-label="Loading"></progress><small></small></div></div>';
   const marker=document.createElement('span');
   marker.id='field-location';marker.title='Walking position';marker.hidden=true;
   root.append(host,marker);
@@ -42,7 +42,7 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
     curtain.className='virtue-curtain';curtain.textContent='UCA Virtue'
     document.body.append(curtain)
     try{
-      setup??=Promise.all(['studio.js','cast.js'].map(load))
+      setup??=Promise.all(['studio.js','cast.js'].map(name=>load(name)))
       await setup
       picker??=window.virtueStudio()
       const result=await picker.open({person,locale,initial,mode,onPaint:()=>curtain.remove()})
@@ -64,15 +64,34 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
   }
   profile.onclick=()=>welcome()
   const scripts=new Map()
-  function load(name){
+  // The four Skyline files, in bytes (written by virtua/tools/release100/pages.py).
+  const sizes={"viewer.js": 6512474, "orbit.js": 12945087, "live.js": 18427314, "skin.js": 17501370}
+  // Same readout as the Stride gate: what is happening, percent, megabytes.
+  const readout=status.querySelector('[role=status]'),figure=status.querySelector('b'),meter=status.querySelector('progress'),detail=status.querySelector('small')
+  function progress(n,label){
+    n=Math.round(n);meter.value=n;figure.textContent=n+'%'
+    if(readout.textContent!==label)readout.textContent=label
+  }
+  async function stream(name,received){
+    const reply=await fetch(assets+name+'?v=1005')
+    if(!reply.ok)throw new Error('Missing '+name)
+    const reader=reply.body.getReader(),parts=[]
+    for(;;){
+      const {done,value}=await reader.read()
+      if(done)return URL.createObjectURL(new Blob(parts,{type:'text/javascript'}))
+      parts.push(value);received(value.length)
+    }
+  }
+  // received: report bytes as they arrive. A file:// copy has no fetch and takes the script tag.
+  function load(name,received){
     if(!scripts.has(name)){
-      scripts.set(name,new Promise((ok,no)=>{
+      scripts.set(name,(typeof received==='function'&&!window.CAMPUS_DATA?stream(name,received).catch(error=>{scripts.delete(name);throw error}):Promise.resolve()).then(url=>new Promise((ok,no)=>{
         const script=document.createElement('script')
         script.onload=()=>ok()
         script.onerror=()=>{scripts.delete(name);script.remove();no(new Error('Missing '+name))}
-        script.src=assets+name+(window.CAMPUS_DATA?'':'?v=1004')
+        script.src=url||assets+name+(window.CAMPUS_DATA?'':'?v=1005')
         document.head.append(script)
-      }))
+      }).finally(()=>url&&URL.revokeObjectURL(url))))
     }
     return scripts.get(name)
   }
@@ -89,12 +108,14 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
     const zh=locale==='zh'
     if(kind==='gpu-lost')low=true
     console.warn('[Virtue]',mode,kind)
-    status.hidden=false
-    status.textContent=kind==='gpu-lost'?(zh?'图形渲染中断。':'Graphics interrupted. '):(zh?'校园加载中断。':'Campus loading interrupted. ')
+    status.hidden=false;status.classList.add('failed')
+    status.querySelector('h2').textContent=mode==='walk'?'Stride':'Skyline'
+    status.querySelector('button')?.remove()
+    readout.textContent=kind==='gpu-lost'?(zh?'图形渲染中断。':'Graphics interrupted. '):(zh?'校园加载中断。':'Campus loading interrupted. ')
     const retry=document.createElement('button')
     retry.textContent=low?(zh?'低画质重试':'Retry in low quality'):(zh?'重新加载':'Retry')
     retry.onclick=()=>change(mode,true)
-    status.append(retry)
+    status.querySelector('.load-copy').append(retry)
   }
   function locate(){
     marker.hidden=!pose||mode!=='map';
@@ -189,22 +210,35 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
       return
     }
     closeWalk()
-    status.hidden=false;status.textContent=locale==='zh'?'正在加载三维校园…':'Loading 3D campus…'
+    const zh=locale==='zh',names=['viewer.js','orbit.js','live.js','skin.js']
+    status.querySelector('button')?.remove();status.classList.remove('failed')
+    status.querySelector('h2').textContent='Skyline';status.hidden=false
+    const total=names.reduce((sum,name)=>sum+(sizes[name]||0),0),fetching=zh?'正在下载校园模型':'Downloading the campus model'
+    let bytes=0
+    detail.textContent='';progress(0,fetching)
+    const received=n=>{
+      bytes+=n
+      if(ticket!==generation)return
+      detail.textContent=(bytes/1e6).toFixed(1)+(total?' / '+(total/1e6).toFixed(1):'')+' MB'
+      if(total)progress(Math.min(70,70*bytes/total),fetching)
+    }
+    const steps=zh?['展开建筑与地面','贴上建筑立面','种植树木','停放车辆','绘制首帧']:['Unpacking buildings and grounds','Applying facades','Planting trees','Parking cars','Drawing the first view']
     if(loading)await loading.catch(()=>{})
     if(ticket!==generation)return
     orbitRequest=new AbortController()
     const {signal}=orbitRequest
     try{
-      const started=Promise.all(['viewer.js','orbit.js','live.js','skin.js'].map(load)).then(()=>{
+      const started=Promise.all(names.map(name=>load(name,received))).then(()=>{
         signal.throwIfAborted()
         return window.createOrbit(stage,tag,id=>selectBuilding(id),id=>state.byID.get(id)?.name,signal,
-          ()=>{if(ticket===generation)failed('gpu-lost')},low)
+          ()=>{if(ticket===generation)failed('gpu-lost')},low,
+          i=>{if(ticket===generation){detail.textContent='';progress(70+6*i,steps[i])}})
       })
       loading=started
       const result=await started
       if(ticket!==generation||signal.aborted){result.dispose();return}
       orbit=result
-      status.hidden=true;orbit.focus(state.selected,pose)
+      orbit.focus(state.selected,pose);status.hidden=true
     }catch(error){
       if(ticket===generation&&!signal.aborted){
         console.error(error);failed(/webgl|context/i.test(String(error))?'gpu-lost':'load-error')

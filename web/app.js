@@ -45,7 +45,7 @@
     area:{title:'Footprint area',keys:[500,2000,5000],labels:['Under 500 m²','500–<2k m²','2k–<5k m²','5k m² and up']},
     rank:{title:'Footprint rank',keys:[11,26,51],labels:['1–10','11–25','26–50','51 and above']}
   };
-  const state={records:[],byID:new Map(),theme:'materials',selected:null,missing:[],terrain:null,useNames:[]};
+  const state={records:[],byID:new Map(),theme:'guide',selected:null,missing:[],terrain:null,useNames:[]};
   const num=v=>typeof v==='number' && Number.isFinite(v) ? v : null;
   const formatNumber=n=>n.toLocaleString('en-US',{maximumFractionDigits:0});
   const normalized=s=>String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -54,12 +54,12 @@
   function dot(color) {const d=element('i',null,'dot');d.style.background=color;d.setAttribute('aria-hidden','true');return d;}
   function dataLink(text,href) {const a=element('a',text);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;}
   function themeColor(r) {
-    if(scene.basemap==='guide' && state.theme==='materials'){
+    if(state.theme==='guide'){
       if(r.use==='Residential')return guideColors.housing;
       if(['Administration','Operations','Other'].includes(r.use))return guideColors.support;
       return r.use==='Unknown'?guideColors.unknown:guideColors.public;
     }
-    if(state.theme==='use' || state.theme==='materials') return cats[r.use] || cats.Other;
+    if(state.theme==='use') return cats[r.use] || cats.Other;
     const value=state.theme==='height' ? r.height_m : state.theme==='area' ? r.footprint_area_m2 : r.rank;
     if(value===null) return missing;
     const idx=bands[state.theme].keys.filter(c=>value>=c).length;
@@ -80,8 +80,6 @@
       navNorth=north;navWheel?.north(north);
       $('scale-label').textContent=length>=1000 ? length/1000+' km' : length+' m';
       $('scale-line').style.width=pixels+'px';
-      $('view-plan').setAttribute('aria-pressed',String(cam.tilt===0));
-      $('view-3d').setAttribute('aria-pressed',String(cam.tilt!==0));
       // Past ~3x the opening zoom the campus no longer fits; offer the way back.
       $('zoom-reset').hidden=cam.zoom<3;
     }
@@ -155,12 +153,11 @@
       searchText:normalized([name,id,...aliases].join(' '))};
   }
   function renderLegend() {
-    const guide=scene.basemap==='guide' && state.theme==='materials';
-    const title=guide?'Illustrated campus':state.theme==='materials'?'Campus materials':state.theme==='use'?'Building use':bands[state.theme].title;
+    const guide=state.theme==='guide';
+    const title=guide?'Illustrated campus':state.theme==='use'?'Building use':bands[state.theme].title;
     $('legend-title').textContent=title;$('legend-items').replaceChildren();
     let items;
     if(guide)items=[['Academic, student life & athletics',guideColors.public],['Housing',guideColors.housing],['Administration & other',guideColors.support],['Unclassified',guideColors.unknown],['Playing fields','#79b96e'],['Campus landmark','#f6c349']];
-    else if(state.theme==='materials') items=[['Architectural roofs','#c5c4bc'],['Façade materials','#996f58'],['Tree crowns','#7a955d']];
     else if(state.theme==='use') items=state.useNames.map(c=>[c,cats[c] || cats.Other]);
     else {
       items=bands[state.theme].labels.map((label,i)=>[label,colors[state.theme==='rank'?3-i:i]]);
@@ -293,46 +290,18 @@
   }
   function initLayers(context) {
     const kinds=new Set((context?.features||[]).map(f=>f.properties.kind));
-    for(const [key,label] of [['signs','Building type icons'],['trees','LiDAR-derived tree crowns'],['facades','Façade materials'],['labels','Building & street labels'],['boundary','Study boundary'],['terrain','Terrain relief'],['road','Roads'],['path','Walkways'],['parking','Parking'],['green','Green space & fields'],['water','Water']]) {
+    for(const [key,label] of [['signs','Building type icons'],['labels','Building & street labels'],['boundary','Study boundary'],['road','Roads'],['path','Walkways'],['parking','Parking'],['green','Green space & fields'],['water','Water']]) {
       const row=element('label',null,'check-row'),box=document.createElement('input');box.type='checkbox';box.value=key;
-      box.disabled=key==='terrain' ? !scene.terrain : key==='boundary' ? !scene.aoi.length : ['signs','labels','trees','facades'].includes(key)?false:!kinds.has(key);
+      box.disabled=key==='boundary' ? !scene.aoi.length : ['signs','labels'].includes(key)?false:!kinds.has(key);
       box.checked=!box.disabled;if(box.disabled)scene.layers.delete(key);
       box.addEventListener('change',()=>{if(box.checked)scene.layers.add(key);else scene.layers.delete(key);if(key==='signs')renderLegend();scene.drawSoon();});
       row.append(box,label);$('layer-options').append(row);
     }
   }
-  let aerialLoading;
-  function useBasemap(value) {
-    value=value==='guide'?'guide':value==='aerial'||value==='hybrid'?'aerial':'map';
-    scene.basemap=value;$('basemap').value=value;
-    const notice=$('basemap-notice');
-    notice.textContent='';
-    if(value==='aerial' && !aerialLoading){
-      if(!scene.aerial)notice.textContent='Loading campus aerial…';
-      aerialLoading=scene.detailAerial.load().then(()=>{
-        $('scene').dataset.aerials='ready';notice.textContent='';
-      }).catch(()=>{
-        $('scene').dataset.aerials='unavailable';
-        if(scene.basemap==='aerial'){
-          useBasemap('map');
-          notice.textContent='Campus aerial unavailable. Select Aerial to retry.';
-        }
-      }).finally(()=>{aerialLoading=null;});
-    }
-    $('aerial-credit').hidden=value!=='aerial';
-    const materials=$('theme').querySelector('[value="materials"]');
-    if(materials)materials.textContent=value==='guide'?'Guide colors':'Architectural materials';
-    for(const box of $('layer-options').querySelectorAll('input[value="trees"], input[value="facades"]')){
-      box.disabled=value==='guide';
-      box.checked=!box.disabled && scene.layers.has(box.value);
-    }
-    renderLegend();
-    scene.drawSoon();
-  }
   function rememberMap(link) {
     if(!state.records.length)return;
     const snapshot=JSON.stringify({selected:state.selected,search:$('search').value.slice(0,180),
-      use:$('use-filter').value,min:$('min-height').value,theme:state.theme,basemap:scene.basemap,
+      use:$('use-filter').value,min:$('min-height').value,theme:state.theme,
       layers:[...scene.layers],camera:{...scene.camera},scroll:$('results').scrollTop});
     const target=modeLink(link.dataset.campusMode,state.selected);
     target.searchParams.set('returnMap',snapshot);
@@ -355,7 +324,7 @@
     if(data.min!==''&&Number.isFinite(Number(data.min))&&Number(data.min)>=0){
       $('min-height').value=String(data.min);$('height-filters').hidden=false;$('more-filters').setAttribute('aria-expanded','true');
     }
-    if([...$('theme').options].some(o=>o.value===data.theme)){state.theme=data.theme;$('theme').value=data.theme;scene.materialView=data.theme==='materials';}
+    if([...$('theme').options].some(o=>o.value===data.theme)){state.theme=data.theme;$('theme').value=data.theme;}
     if(Array.isArray(data.layers))for(const box of $('layer-options').querySelectorAll('input')){
       box.checked=!box.disabled&&data.layers.includes(box.value);
       if(box.checked)scene.layers.add(box.value);else scene.layers.delete(box.value);
@@ -384,18 +353,13 @@
       state.byID=new Map(state.records.map(r=>[r.id,r]));state.useNames=[...new Set(state.records.map(r=>r.use))].sort();
       for(const use of state.useNames) $('use-filter').add(new Option(use,use));
       scene.load(state.records,aoi,context,grade);
-      $('theme').add(new Option('Architectural materials','materials',true,true),0);
+      $('theme').add(new Option('Illustrated campus','guide',true,true),0);
       initLayers(context);
       CampusWalkSetup.attach({button:$('walk-map-open'),records:state.records,
         initial:[-92.4568682,35.0794625],activeBuilding:()=>state.selected});
       const params=new URLSearchParams(location.search);
-      if(params.get('view')==='streets' || params.get('view')==='guide' || params.get('basemap')==='guide'){
-        $('basemap').value='map';
-        scene.rotate(-scene.camera.angle);
-        scene.setTilt(0);
-      }
       const previous=restoreMap(params);
-      useBasemap(previous?.basemap ?? params.get('basemap') ?? params.get('view'));
+      renderLegend();
       filterRecords();$('search').disabled=false;$('map-status').hidden=true;$('walk-open').disabled=false;
       const count=state.records.filter(r=>r.height_m!==null).length;
       const coverage=state.records.length+' buildings · '+count+' with estimated heights';
@@ -410,19 +374,7 @@
       campusRuntime.change(params.get('mode')||'map');
       if(!params.has('mode')&&!params.has('building')&&!params.has('site')&&!params.has('returnMap')&&!params.has('view')&&!params.has('welcome'))campusRuntime.welcome(true);
       if(previous)requestAnimationFrame(()=>{$('results').scrollTop=previous.scroll||0;});
-      // Make the building directory usable before preparing its roof materials.
-      requestAnimationFrame(()=>requestAnimationFrame(async ()=>{
-        try {
-          const appearance=await CampusAppearance.load();
-          appearance.attach(scene);scene.appearance=appearance;
-          scene.materialView=state.theme==='materials';scene.drawSoon();
-          $('coverage').textContent=coverage+' · '+appearance.trees.length.toLocaleString()+' tree crowns';
-          $('scene').dataset.materials='ready';
-        } catch(error) {
-          state.missing.push('building materials');$('coverage').textContent=coverage+' · building materials unavailable';
-          $('scene').dataset.materials='unavailable';
-        }
-      }));
+      $('scene').dataset.materials='ready';
     }catch(err){$('map-status').textContent=err.message;$('results').replaceChildren(element('p',err.message,'empty'));}
   }
   function showDialog(type) {
@@ -435,12 +387,11 @@
         ' · ',dataLink('CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/'),' · displayed as a cropped detail.');
       body.append(credit);
       body.append(element('p','The directory covers the UCA main campus study area in Conway. Each campus ID links a mapped building to its source footprint and campus references. Footprint area measures horizontal plan area.'));
-      body.append(element('p','Aerial uses 2023 Arkansas Digital Ortho Program nine-inch imagery, exported at approximately 20 cm per pixel across all 175 mapped buildings. Zoom in to see the full campus survey in both the web and offline Atlas. Beyond the survey boundary, the campus map supplies the ground context.'));
       body.append(element('p','The campus model includes Bear Village. Flat, stepped and hipped display roofs follow the mapped footprints. The photo gallery and two roof studies retain aerial and survey references. Most building walls use templates. Old Main’s east entrance and Torreyson Library’s repeating window bay use 2016 photographs by Ronny Willhite.'));
       body.append(element('p',valid+' of '+state.records.length+' buildings have an estimated representative height. Height filters exclude unknown values. Tree locations, heights and crown sizes are inferred from airborne LiDAR. Roads and green spaces follow mapped OpenStreetMap features.'));
       body.append(dataLink('Torreyson Library photograph · Ronny Willhite','https://commons.wikimedia.org/wiki/File:TorrLib.jpg'),document.createTextNode(' · '),dataLink('Cropped and resampled under CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/'));
       if(state.terrain?.period)body.append(element('p','Height estimates use roof returns and surrounding ground from the '+state.terrain.period.replace('/',' to ')+' airborne survey. The quality field flags uncertainty from coverage, roof geometry and nearby terrain.'));
-      body.append(element('p',state.terrain ? 'The scene samples a local elevation grid in metres. The plan view looks vertically down on the same footprints.' : 'The current scene uses a level ground surface.'));
+      body.append(element('p',state.terrain ? 'The scene samples a local elevation grid in metres. ' : 'The current scene uses a level ground surface.'));
       body.append(element('p','Footprint rank joins an external table by campus ID. Rank 1 marks the largest mapped footprint. Buildings outside a query appear as muted outlines.'));
       const sources=element('ul');
       for(const [label,url] of [['City of Conway GIS building footprints','https://data.conwayarkansas.gov/arcgis/rest/services/webmaps/Basic/MapServer/2'],['UCA campus maps and building names','https://uca.edu/maps/'],['USGS 3D Elevation Program','https://www.usgs.gov/3d-elevation-program'],['Arkansas Digital Ortho Program 2023','https://www.arcgis.com/home/item.html?id=d6f9216a30814a9f8075a96a9c11d9ff'],['UCA Geography LiDAR project and point-cloud viewer','https://gisynw.github.io/UCA-Lidar-Project/'],['© OpenStreetMap contributors · ODbL','https://www.openstreetmap.org/copyright']]) {
@@ -490,9 +441,7 @@
     if(e.key==='Escape' && !$('map-layers').hidden) {togglePanel('layers-open','map-layers');$('layers-open').focus();}
     if(e.key==='/' && !document.querySelector('dialog[open]') && !['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)) {e.preventDefault();$('search').focus();}
   });
-  $('theme').onchange=()=>{state.theme=$('theme').value;scene.materialView=state.theme==='materials';renderLegend();scene.drawSoon();};
-  // Switching basemaps only redraws content; the camera stays where the user put it.
-  $('basemap').onchange=()=>useBasemap($('basemap').value);
+  $('theme').onchange=()=>{state.theme=$('theme').value;renderLegend();scene.drawSoon();};
   $('zoom-in').onclick=()=>scene.zoom(1.32);$('zoom-out').onclick=()=>scene.zoom(1/1.32);
   $('north').onclick=()=>scene.rotate(-scene.camera.angle);$('orbit').onclick=()=>scene.rotate(Math.PI/8);
   $('tilt').onclick=()=>scene.stepTilt();$('home').onclick=$('zoom-reset').onclick=()=>scene.home();
@@ -503,7 +452,6 @@
     keys:{ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}
   });
   navWheel.north(navNorth);
-  $('view-plan').onclick=()=>scene.setTilt(0);$('view-3d').onclick=()=>scene.setTilt(.72);
   $('about-open').onclick=()=>showDialog('about');$('help-open').onclick=()=>showDialog('help');
   $('dialog-close').onclick=()=>$('info-dialog').close();
   $('info-dialog').addEventListener('click',e=>{if(e.target===$('info-dialog')){const b=e.target.getBoundingClientRect();if(e.clientX<b.left || e.clientX>b.right || e.clientY<b.top || e.clientY>b.bottom)e.target.close();}});
