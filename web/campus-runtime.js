@@ -39,7 +39,7 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
     selecting=true;sync()
     document.body.classList.add('opening-virtue')
     const curtain=document.createElement('div')
-    curtain.className='virtue-curtain';curtain.textContent='Virtue'
+    curtain.className='virtue-curtain';curtain.textContent='UCA Virtue'
     document.body.append(curtain)
     try{
       setup??=Promise.all(['studio.js','cast.js'].map(load))
@@ -70,7 +70,7 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
         const script=document.createElement('script')
         script.onload=()=>ok()
         script.onerror=()=>{scripts.delete(name);script.remove();no(new Error('Missing '+name))}
-        script.src=assets+name+(window.CAMPUS_DATA?'':'?v=1000')
+        script.src=assets+name+(window.CAMPUS_DATA?'':'?v=1001')
         document.head.append(script)
       }))
     }

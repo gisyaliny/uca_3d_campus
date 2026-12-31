@@ -46,7 +46,8 @@
 .vIntro{left:var(--space);width:min(40vw,550px)}
 .vByline{gap:7px;font-size:19px;letter-spacing:.02em;color:#ffe8bd;font-weight:600}
 #virtue h1{position:relative;display:inline-block;font:600 clamp(96px,min(11.7vw,19vh),209px)/1 var(--campus-serif);margin:0 0 19px -.04em;letter-spacing:-.052em;color:#fff9ee;text-shadow:0 5px 40px #1e153630}
-#virtue h1 span{position:absolute;right:-.93em;top:.33em;font:normal .29em/1 Georgia,serif;color:var(--gold)}
+#virtue h1 small{display:block;margin-top:.22em;font-size:.4em;line-height:.9;letter-spacing:.04em;margin-left:.1em}
+#virtue h1 span{position:absolute;right:-.93em;bottom:.95em;font:normal .29em/1 Georgia,serif;color:var(--gold)}
 #virtue .vIntro p{font:400 clamp(17px,1.48vw,23px)/1.44 var(--campus-sans);color:#fff4ed;margin:0 0 clamp(20px,4vh,44px);max-width:21em;text-wrap:balance}
 #virtue #vPlay,#virtue #vDone{background:var(--gold);color:#281633;padding:0 27px;height:60px;border-radius:6px;font-size:19px;gap:46px;transition:background .17s}
 #virtue #vPlay:hover,#virtue #vDone:hover{background:#ffe3ae}
