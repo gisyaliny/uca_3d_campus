@@ -6,7 +6,7 @@ class CampusScene {
     this.ctx = canvas.getContext('2d', {alpha:false, willReadFrequently:true});
     this.canvas.style.willChange='transform';
     this.callbacks = callbacks;
-    this.layers = new Set(['road', 'path', 'parking', 'green', 'water', 'labels', 'boundary', 'terrain','trees','facades']);
+    this.layers = new Set(['road', 'path', 'parking', 'green', 'water', 'labels', 'boundary', 'terrain','trees','facades','signs']);
     this.features = [];
     this.context = [];
     this.aoi = [];
@@ -356,10 +356,12 @@ class CampusScene {
     else for(const f of visible) this.drawBuilding(f);
     this.drawSelection();
     this.callbacks.drawWalk?.();
+    let occupied=[];
     if(this.layers.has('labels')) {
-      const occupied=this.drawLabels(visible);
+      occupied=this.drawLabels(visible);
       if(this.layers.has('road')) this.drawStreetLabels(occupied);
     }
+    if(this.layers.has('signs')) this.drawSigns(visible,occupied);
     const possible=[1,2,5,10,20,50,100,200,500,1000,2000];
     const bar=possible.filter(n=>n*this.scale<Math.min(92,this.w*.16)).pop() || 1;
     this.callbacks.camera(this.camera,bar,bar*this.scale);
@@ -433,7 +435,20 @@ class CampusScene {
     const n=parseInt(hex.slice(1),16);
     return 'rgb('+[n>>16,(n>>8)&255,n&255].map(c=>Math.round(c*multiplier)).join(',')+')';
   }
+  signRadius() {return Math.max(8.5,Math.min(13,6.5+this.camera.zoom*1.5));}
+  // What each building is for (runtime/signs.js), on its roof. Those with a name have theirs from drawLabels.
+  drawSigns(visible,occupied) {
+    const r=this.signRadius(),spots=[];
+    for(const f of visible) {
+      if(this.signed?.has(f.record.id)) continue;
+      const [x,y]=this.project([f.x,f.y],(this.layers.has('terrain') ? f.ground : 0)+(f.record.height_m ?? 6));
+      if(x>r && x<this.w-r && y>r && y<this.h-r) spots.push({id:f.record.id,x,y,r,rank:f.record.footprint_area_m2 || 0});
+    }
+    for(const s of campusSigns.scatter(this.ctx,spots,occupied)) this.signHit(s.id,s.x,s.y,r);
+  }
+  signHit(id,x,y,r) {const path=new Path2D();path.arc(x,y,r,0,2*Math.PI);this.hits.push({id,paths:[path]});}
   drawLabels(visible) {
+    this.signed=new Set();
     const g=this.ctx;
     const priority=/torreyson library|burdick hall|lewis science|old main|main hall|reynolds performance|farris center|est(e|es)s stadium|windgate|college of business|student center|bear stadium|bear village bldg 1$|conway corp.*science/i;
     const occupied=[];
@@ -451,19 +466,21 @@ class CampusScene {
       }
       if(label.length>35) label=label.slice(0,33)+'…';
       g.font=(selected?'600 13px':'600 11px')+' "Segoe UI", Arial, sans-serif';
-      const pin=guidePin(f),labelY=pin?y+9:y;
-      const w=g.measureText(label).width,h=15,box=[x-w/2-3,pin?y-23:y-h/2-2,x+w/2+3,labelY+h/2+2];
+      const pin=guidePin(f),kind=this.layers.has('signs') && campusSigns.typed(f.record.id) && campusSigns.sign(f.record),r=this.signRadius(),labelY=pin?y+9:kind?y+r+9:y;
+      const w=g.measureText(label).width,h=15,box=[x-w/2-3,pin?y-23:kind?y-r-1:y-h/2-2,x+w/2+3,labelY+h/2+2];
       if(box[0]<4 || box[2]>this.w-4 || box[1]<38 || box[3]>this.h-34) continue;
-      if(occupied.some(b=>box[0]<b[2]+12 && box[2]>b[0]-12 && box[1]<b[3]+9 && box[3]>b[1]-9)) continue;
+      if(occupied.some(b=>box[0]<b[2]+(kind?4:12) && box[2]>b[0]-(kind?4:12) && box[1]<b[3]+(kind?-3:9) && box[3]>b[1]-(kind?-3:9))) continue;
       if(pin){
         const marker=new Path2D();
         marker.moveTo(x,y);marker.bezierCurveTo(x-3,y-5,x-9,y-10,x-9,y-14);
         marker.arc(x,y-14,9,Math.PI,2*Math.PI);marker.bezierCurveTo(x+9,y-10,x+3,y-5,x,y);
         marker.closePath();g.fillStyle='#f6c349';g.fill(marker);
         g.strokeStyle='#765d30';g.lineWidth=.9;g.stroke(marker);
-        g.beginPath();g.arc(x,y-14,4,0,2*Math.PI);g.fillStyle='#56327b';g.fill();
+        if(kind)campusSigns.badge(g,kind,x,y-14,8);
+        else{g.beginPath();g.arc(x,y-14,4,0,2*Math.PI);g.fillStyle='#56327b';g.fill();}
         this.hits.push({id:f.record.id,paths:[marker]});
-      }
+      } else if(kind) {campusSigns.badge(g,kind,x,y,r);this.signHit(f.record.id,x,y,r);}
+      this.signed.add(f.record.id);
       g.textAlign='center';g.textBaseline='middle';g.lineWidth=3.7;g.strokeStyle='rgba(255,254,248,.95)';g.strokeText(label,x,labelY);g.fillStyle='#42394a';g.fillText(label,x,labelY);
       occupied.push(box);if(occupied.length>=15) break;
     }

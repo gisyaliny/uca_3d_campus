@@ -71,7 +71,7 @@
     select:id=>selectBuilding(id,false),
     hover(id,x,y) {
       const tip=$('hover-label');tip.hidden=!id;
-      if(id){tip.textContent=state.byID.get(id)?.name || id;tip.style.left=Math.max(3,Math.min(x+12,scene.w-tip.offsetWidth-6))+'px';tip.style.top=Math.max(3,Math.min(y+14,scene.h-tip.offsetHeight-5))+'px';}
+      if(id){tip.textContent=(state.byID.get(id)?.name || id)+(campusSigns.typed(id)?' · '+campusSigns.signs[campusSigns.sign({id})].en:'');tip.style.left=Math.max(3,Math.min(x+12,scene.w-tip.offsetWidth-6))+'px';tip.style.top=Math.max(3,Math.min(y+14,scene.h-tip.offsetHeight-5))+'px';}
     },
     camera(cam,length,pixels) {
       campusRuntime?.locate();
@@ -169,6 +169,7 @@
     }
     if(scene.visible && scene.visible.size<state.records.length)items.push(['Outside current filter','#c8c3bd']);
     for(const [label,color] of items) {const entry=element('span',null,'legend-item');entry.append(dot(color),label);$('legend-items').append(entry);}
+    if(scene.layers.has('signs') && state.records.length)$('legend-items').append(campusSigns.signKey(state.records.map(r=>r.id)));
   }
   function clearSelection() {
     linkModes(null);
@@ -292,11 +293,11 @@
   }
   function initLayers(context) {
     const kinds=new Set((context?.features||[]).map(f=>f.properties.kind));
-    for(const [key,label] of [['trees','LiDAR-derived tree crowns'],['facades','Façade materials'],['labels','Building & street labels'],['boundary','Study boundary'],['terrain','Terrain relief'],['road','Roads'],['path','Walkways'],['parking','Parking'],['green','Green space & fields'],['water','Water']]) {
+    for(const [key,label] of [['signs','Building type icons'],['trees','LiDAR-derived tree crowns'],['facades','Façade materials'],['labels','Building & street labels'],['boundary','Study boundary'],['terrain','Terrain relief'],['road','Roads'],['path','Walkways'],['parking','Parking'],['green','Green space & fields'],['water','Water']]) {
       const row=element('label',null,'check-row'),box=document.createElement('input');box.type='checkbox';box.value=key;
-      box.disabled=key==='terrain' ? !scene.terrain : key==='boundary' ? !scene.aoi.length : ['labels','trees','facades'].includes(key)?false:!kinds.has(key);
+      box.disabled=key==='terrain' ? !scene.terrain : key==='boundary' ? !scene.aoi.length : ['signs','labels','trees','facades'].includes(key)?false:!kinds.has(key);
       box.checked=!box.disabled;if(box.disabled)scene.layers.delete(key);
-      box.addEventListener('change',()=>{if(box.checked)scene.layers.add(key);else scene.layers.delete(key);scene.drawSoon();});
+      box.addEventListener('change',()=>{if(box.checked)scene.layers.add(key);else scene.layers.delete(key);if(key==='signs')renderLegend();scene.drawSoon();});
       row.append(box,label);$('layer-options').append(row);
     }
   }

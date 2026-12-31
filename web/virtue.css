@@ -130,3 +130,14 @@
  .vForm{margin:8px 0}.vHeading{position:sticky;top:-17px;background:#21142e;z-index:1}
 }
 @media(prefers-reduced-motion:reduce){#virtue *{transition:none!important}}
+/* What the building signs mean, in the legend of the Atlas and in Skyline. */
+.sign-key{display:flex;flex-wrap:wrap;gap:5px 12px;font:500 12px/1.2 var(--campus-sans);color:#42394a}
+.sign-key span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.sign-key i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#0d1929}
+.sign-key svg{width:14px;height:14px}
+#legend-items .sign-key{flex-basis:100%;padding-top:7px;border-top:1px solid #32204524}
+#campus-orbit .orbit-signs{pointer-events:none}
+.orbit-key{position:absolute;z-index:1;left:18px;bottom:19px;width:252px;box-sizing:border-box;padding:9px 13px;border-radius:7px;background:#fffffff5;box-shadow:0 2px 12px #20232b28}
+.orbit-key summary{font:600 13px/1.4 var(--campus-sans);cursor:pointer}
+.orbit-key .sign-key{padding-top:8px}
+@media(max-width:760px){.orbit-key{left:10px;bottom:10px;width:auto;max-width:calc(100% - 20px)}}
