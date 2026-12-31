@@ -136,3 +136,23 @@ Harding Plaza interactive tree comparison
   https://huggingface.co/datasets/promc/reconstruction-scenes/tree/main/lawn-tree
   https://creativecommons.org/publicdomain/zero/1.0/
   Crop and file metadata: immersive/grounds/splats/deciduous.json
+
+Emory Virtual Campus, Xiao Huang (used with the author's permission)
+  Character movement and riding, vehicle models, paving and asphalt surfaces,
+  lawn, fallen leaves, umbrella and the tone curve are taken or adapted from
+  https://github.com/alanhuang116/emory-virtual-campus. The characters that
+  author designed are not used. Ask the author for any further use.
+
+Walking and running recordings
+  C. A. Fukuchi, R. K. Fukuchi and M. Duarte, public data sets (CC BY 4.0), as
+  processed in Emory Virtual Campus. The full references are in
+  virtua/CREDITS.txt.
+  https://creativecommons.org/licenses/by/4.0/
+
+Figures of the students, staff and visitors
+  Microsoft Rocketbox Avatar Library, Microsoft Corporation (MIT License).
+  https://github.com/microsoft/Microsoft-Rocketbox
+
+This project
+  Copyright (c) 2026 Yalin Yang and Yanan Wu. All rights reserved. See LICENSE
+  at https://github.com/gisyaliny/uca_3d_campus.

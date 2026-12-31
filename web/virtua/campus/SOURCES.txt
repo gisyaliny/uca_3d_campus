@@ -142,22 +142,37 @@ Harding Plaza interactive tree comparison
   https://creativecommons.org/publicdomain/zero/1.0/
   Crop and file metadata: immersive/grounds/splats/deciduous.json
 
-Campus vehicle and service library 0.34.6 (fleet346.glb)
-All six source files declared CC0 by the uploader on Blend Swap.
-https://creativecommons.org/publicdomain/zero/1.0/
-Vehicles Asset pt1 — eracoon — https://blendswap.com/blend/13148
-Disposal - Sedan Model — teddydeception — https://blendswap.com/blend/12684
-hot hatch — teddydeception — https://blendswap.com/blend/30776
-Jeep Cherokee with rig — koumis — https://blendswap.com/blend/25471
-Low-Poly Pickup-truck — Sv3nster — https://blendswap.com/blend/9376
-Green Dumpster — pghpete — https://blendswap.com/blend/8069
-Adapted for Virtua. Geometry only, reoriented, simplified, repainted, fitted
-to the existing fleet and compressed with meshoptimizer. No rigs or scripts.
+Vehicles (fleet439.glb, fleet439-0.webp to fleet439-2.webp)
+  Models, surface maps and paint shader from Emory Virtual Campus by Xiao Huang,
+  used with permission: https://github.com/alanhuang116/emory-virtual-campus
+  Converted, scaled to the surveyed parking slots and compressed for Virtua.
 
+Picture grading and autumn leaf colours (campus runtime)
+  Film curve, grading and the colours of the tree species in autumn from Emory
+  Virtual Campus by Xiao Huang, used with permission:
+  https://github.com/alanhuang116/emory-virtual-campus
 
-a8-3018.glb · Audi A8 2010 by 50Groszy
-https://blendswap.com/blend/3018
-Original and adapted model distributed under CC BY-SA 4.0
-https://creativecommons.org/licenses/by-sa/4.0/
-Virtua adaptation includes exterior selection, aligned wheel assemblies,
-three mesh detail levels, new vertex finishes, light groups and compression.
+Service container (bin439.glb)
+  Green Dumpster by pghpete, CC0: https://blendswap.com/blend/8069
+  Geometry only, simplified and repainted.
+
+Movements of people (src/emory, motion439.bin, motion439-yoga.bin, motion439-ball.bin)
+  Animation code and prepared recordings from Emory Virtual Campus by Xiao Huang,
+  used with permission. None of its characters are included. Adapted to the
+  Rocketbox figures of this campus. The recordings go back to:
+  Microsoft Rocketbox Avatar Library, Microsoft Corporation, MIT (ROCKETBOX.txt).
+  Walking: C. A. Fukuchi, R. K. Fukuchi, M. Duarte, CC BY 4.0, changed:
+  https://doi.org/10.6084/m9.figshare.5722711
+  Running: R. K. Fukuchi, C. A. Fukuchi, M. Duarte, CC BY 4.0, changed:
+  https://doi.org/10.6084/m9.figshare.4543435
+  https://creativecommons.org/licenses/by/4.0/
+  Mesh2Motion, Scott Petrovic and contributors, CC0 1.0:
+  https://github.com/Mesh2Motion/mesh2motion-app
+  Yoga and football: The data used in this project was obtained from
+  mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+
+Fallen leaves (leaves440.webp), lawn, sunlight
+  Leaf pictures from Emory Virtual Campus by Xiao Huang, used with permission,
+  reduced in size. They go back to scans of ambientCG (Lennart Demes), CC0 1.0:
+  LeafSet012, LeafSet013, LeafSet014, LeafSet028, https://ambientcg.com
+  The dense lawn, light shafts and glare follow the same project.

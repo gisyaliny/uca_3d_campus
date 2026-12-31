@@ -37,7 +37,7 @@
 #virtue[data-edit=true] .vVista{filter:brightness(.68)}
 #virtue .vTop,#virtue .vBase{position:absolute;display:flex;align-items:center;justify-content:space-between;left:var(--space);right:var(--space)}
 .vTop{top:clamp(18px,4vh,50px);height:57px}
-.vUca{width:155px;height:64px;background:url(assets/uca-brand/university.png) left center/contain no-repeat;filter:drop-shadow(0 2px 4px #31143244)}
+.vUca{width:244px;height:64px;background:url(assets/uca-brand/geography.png) left center/contain no-repeat;filter:drop-shadow(0 2px 4px #31143244)}
 .vNav,.vName,.vFoot,.vHeading,.vByline,.vRail{display:flex;align-items:center}
 .vNav{gap:28px;text-shadow:1px 2px 5px #18102595}
 #virtue .vNav button{font-size:17px;text-shadow:0 1px 5px #181025aa}

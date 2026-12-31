@@ -1,0 +1,45 @@
+UCA 3D Campus / Virtue and Campus Atlas
+Copyright (c) 2026 Yalin Yang and Yanan Wu. All rights reserved.
+
+1. You may visit and use the published site, and read this repository on
+   GitHub, as GitHub's Terms of Service allow.
+
+2. Everything else needs the authors' written permission first. This includes
+   copying, running, modifying, translating, merging, redistributing, selling
+   or publishing the code, models, parameters, textures or documents of this
+   project, in whole or in part, using them in teaching material, research or
+   another product, and using them to train or evaluate machine learning
+   models.
+
+3. To ask, open an issue at https://github.com/gisyaliny/uca_3d_campus/issues
+   and say who you are, which parts you need and what for. No answer means no
+   permission.
+
+4. Material by others keeps its own terms, which this file neither narrows nor
+   extends. The full list is in web/data/SOURCES.txt and web/virtua/CREDITS.txt,
+   among it:
+   - OpenStreetMap data and the databases derived from it: ODbL 1.0
+   - Character movement, riding, vehicles, surface and interface parts of
+     Emory Virtual Campus by Xiao Huang: used with the author's permission,
+     ask that author
+   - Microsoft Rocketbox figures, Three.js, meshoptimizer: MIT
+   - CesiumJS: Apache 2.0
+   - Photographs by Ronny Willhite and U458625, and textures derived from
+     them: CC BY-SA 4.0. Photograph by Arraz: CC BY 3.0
+   - Splat reference objects by Marcel Padilla and warmarine759: CC BY 4.0
+   - Walking and running recordings by C. A. Fukuchi, R. K. Fukuchi and
+     M. Duarte, adapted: CC BY 4.0
+   - Poly Haven, ambientCG, Blend Swap and lawn-tree (Charin Rungchaowarat):
+     CC0 1.0
+   - Source Sans and Source Serif: SIL Open Font License 1.1
+   - USGS and USDA data: public domain
+
+5. Rights already granted in writing for an earlier version stay with those
+   who received them.
+
+6. University of Central Arkansas names, logos and marks belong to the
+   university. This is an independent project and is not endorsed by it.
+
+THE PROJECT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY ARISING FROM THE PROJECT OR ITS USE.

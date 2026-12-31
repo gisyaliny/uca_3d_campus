@@ -1,3 +1,50 @@
+UCA 3D Campus / Virtue and Campus Atlas
+Copyright (c) 2026 Yalin Yang and Yanan Wu. All rights reserved.
+
+1. You may visit and use the published site, and read this repository on
+   GitHub, as GitHub's Terms of Service allow.
+
+2. Everything else needs the authors' written permission first. This includes
+   copying, running, modifying, translating, merging, redistributing, selling
+   or publishing the code, models, parameters, textures or documents of this
+   project, in whole or in part, using them in teaching material, research or
+   another product, and using them to train or evaluate machine learning
+   models.
+
+3. To ask, open an issue at https://github.com/gisyaliny/uca_3d_campus/issues
+   and say who you are, which parts you need and what for. No answer means no
+   permission.
+
+4. Material by others keeps its own terms, which this file neither narrows nor
+   extends. The full list is in web/data/SOURCES.txt and web/virtua/CREDITS.txt,
+   among it:
+   - OpenStreetMap data and the databases derived from it: ODbL 1.0
+   - Character movement, riding, vehicles, surface and interface parts of
+     Emory Virtual Campus by Xiao Huang: used with the author's permission,
+     ask that author
+   - Microsoft Rocketbox figures, Three.js, meshoptimizer: MIT
+   - CesiumJS: Apache 2.0
+   - Photographs by Ronny Willhite and U458625, and textures derived from
+     them: CC BY-SA 4.0. Photograph by Arraz: CC BY 3.0
+   - Splat reference objects by Marcel Padilla and warmarine759: CC BY 4.0
+   - Walking and running recordings by C. A. Fukuchi, R. K. Fukuchi and
+     M. Duarte, adapted: CC BY 4.0
+   - Poly Haven, ambientCG, Blend Swap and lawn-tree (Charin Rungchaowarat):
+     CC0 1.0
+   - Source Sans and Source Serif: SIL Open Font License 1.1
+   - USGS and USDA data: public domain
+
+5. Rights already granted in writing for an earlier version stay with those
+   who received them.
+
+6. University of Central Arkansas names, logos and marks belong to the
+   university. This is an independent project and is not endorsed by it.
+
+THE PROJECT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY ARISING FROM THE PROJECT OR ITS USE.
+
+
 The MIT License
 
 Copyright © 2010-2025 three.js authors
@@ -378,30 +425,49 @@ Harding Plaza interactive tree comparison
   https://creativecommons.org/publicdomain/zero/1.0/
   Crop and file metadata: immersive/grounds/splats/deciduous.json
 
-Campus vehicle and service library 0.34.6 (fleet346.glb)
-All six source files declared CC0 by the uploader on Blend Swap.
-https://creativecommons.org/publicdomain/zero/1.0/
-Vehicles Asset pt1 — eracoon — https://blendswap.com/blend/13148
-Disposal - Sedan Model — teddydeception — https://blendswap.com/blend/12684
-hot hatch — teddydeception — https://blendswap.com/blend/30776
-Jeep Cherokee with rig — koumis — https://blendswap.com/blend/25471
-Low-Poly Pickup-truck — Sv3nster — https://blendswap.com/blend/9376
-Green Dumpster — pghpete — https://blendswap.com/blend/8069
-Adapted for Virtua. Geometry only, reoriented, simplified, repainted, fitted
-to the existing fleet and compressed with meshoptimizer. No rigs or scripts.
+Vehicles (fleet439.glb, fleet439-0.webp to fleet439-2.webp)
+  Models, surface maps and paint shader from Emory Virtual Campus by Xiao Huang,
+  used with permission: https://github.com/alanhuang116/emory-virtual-campus
+  Converted, scaled to the surveyed parking slots and compressed for Virtua.
 
+Picture grading and autumn leaf colours (campus runtime)
+  Film curve, grading and the colours of the tree species in autumn from Emory
+  Virtual Campus by Xiao Huang, used with permission:
+  https://github.com/alanhuang116/emory-virtual-campus
 
-a8-3018.glb · Audi A8 2010 by 50Groszy
-https://blendswap.com/blend/3018
-Original and adapted model distributed under CC BY-SA 4.0
-https://creativecommons.org/licenses/by-sa/4.0/
-Virtua adaptation includes exterior selection, aligned wheel assemblies,
-three mesh detail levels, new vertex finishes, light groups and compression.
+Service container (bin439.glb)
+  Green Dumpster by pghpete, CC0: https://blendswap.com/blend/8069
+  Geometry only, simplified and repainted.
+
+Movements of people (src/emory, motion439.bin, motion439-yoga.bin, motion439-ball.bin)
+  Animation code and prepared recordings from Emory Virtual Campus by Xiao Huang,
+  used with permission. None of its characters are included. Adapted to the
+  Rocketbox figures of this campus. The recordings go back to:
+  Microsoft Rocketbox Avatar Library, Microsoft Corporation, MIT (ROCKETBOX.txt).
+  Walking: C. A. Fukuchi, R. K. Fukuchi, M. Duarte, CC BY 4.0, changed:
+  https://doi.org/10.6084/m9.figshare.5722711
+  Running: R. K. Fukuchi, C. A. Fukuchi, M. Duarte, CC BY 4.0, changed:
+  https://doi.org/10.6084/m9.figshare.4543435
+  https://creativecommons.org/licenses/by/4.0/
+  Mesh2Motion, Scott Petrovic and contributors, CC0 1.0:
+  https://github.com/Mesh2Motion/mesh2motion-app
+  Yoga and football: The data used in this project was obtained from
+  mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+
+Fallen leaves (leaves440.webp), lawn, sunlight
+  Leaf pictures from Emory Virtual Campus by Xiao Huang, used with permission,
+  reduced in size. They go back to scans of ambientCG (Lennart Demes), CC0 1.0:
+  LeafSet012, LeafSet013, LeafSet014, LeafSet028, https://ambientcg.com
+  The dense lawn, light shafts and glare follow the same project.
 
 
 Surface materials for Virtua 0.9.9
 Poly Haven, CC0 1.0. Albedo detail, normal and roughness channels packed by tools/surfaces.mjs.
 https://polyhaven.com/a/asphalt_02
+  Since Preview 38: the crack-free version sewn from this scan by Emory Virtual Campus (Xiao Huang),
+  used with the author's permission. https://github.com/alanhuang116/emory-virtual-campus docs/credits/ground.md
+  Decoded in tools/ortho438/emory, packed by tools/ortho438/asphalt.mjs. Rerunning surfaces.mjs or
+  preview408/pack.mjs brings the cracked scan back: run asphalt.mjs again after them.
 https://polyhaven.com/a/concrete_floor_02
 https://polyhaven.com/a/concrete_wall_007
 https://polyhaven.com/a/grass_path_2
