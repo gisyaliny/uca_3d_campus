@@ -70,7 +70,7 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
         const script=document.createElement('script')
         script.onload=()=>ok()
         script.onerror=()=>{scripts.delete(name);script.remove();no(new Error('Missing '+name))}
-        script.src=assets+name+(window.CAMPUS_DATA?'':'?v=1001')
+        script.src=assets+name+(window.CAMPUS_DATA?'':'?v=1002')
         document.head.append(script)
       }))
     }
