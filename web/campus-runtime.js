@@ -1,5 +1,6 @@
 // Each view shares Atlas selection. The isolated walking renderer keeps its
-// controls isolated. Release heavy 3D resources when switching renderers.
+// controls isolated. With memory to spare both 3D views stay loaded and the
+// hidden one sleeps; otherwise the one left behind is released.
 window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
   const root=document.querySelector('.maparea');
   const assets=window.CAMPUS_DATA?'web/runtime/':'runtime/';
@@ -65,7 +66,7 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
   profile.onclick=()=>welcome()
   const scripts=new Map()
   // The four Skyline files, in bytes (written by virtua/tools/release100/pages.py).
-  const sizes={"viewer.js": 6512474, "orbit.js": 12945087, "live.js": 18427314, "skin.js": 17501370}
+  const sizes={"viewer.js": 6517490, "orbit.js": 12945087, "live.js": 18427314, "skin.js": 17501370}
   // Same readout as the Stride gate: what is happening, percent, megabytes.
   const readout=status.querySelector('[role=status]'),figure=status.querySelector('b'),meter=status.querySelector('progress'),detail=status.querySelector('small')
   function progress(n,label){
@@ -73,7 +74,7 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
     if(readout.textContent!==label)readout.textContent=label
   }
   async function stream(name,received){
-    const reply=await fetch(assets+name+'?v=1005')
+    const reply=await fetch(assets+name+'?v=1006')
     if(!reply.ok)throw new Error('Missing '+name)
     const reader=reply.body.getReader(),parts=[]
     for(;;){
@@ -89,24 +90,46 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
         const script=document.createElement('script')
         script.onload=()=>ok()
         script.onerror=()=>{scripts.delete(name);script.remove();no(new Error('Missing '+name))}
-        script.src=url||assets+name+(window.CAMPUS_DATA?'':'?v=1005')
+        script.src=url||assets+name+(window.CAMPUS_DATA?'':'?v=1006')
         document.head.append(script)
       }).finally(()=>url&&URL.revokeObjectURL(url))))
     }
     return scripts.get(name)
   }
   let generation=0, orbitRequest, watchdog, low=false
+  // A tab that runs out of memory is reopened by the browser, straight into the view that broke it.
+  // The mark is only there while a 3D view is on screen, so finding it at start means such a crash.
+  const crashKey='virtue.crash'
+  let crashes=0
+  try{
+    const mark=JSON.parse(sessionStorage.getItem(crashKey)||'{}')
+    crashes=(mark.count||0)+(mark.open?1:0)
+    if(mark.open)sessionStorage.setItem(crashKey,JSON.stringify({count:crashes}))
+  }catch{}
+  low=crashes>0
+  const guard=()=>{try{sessionStorage.setItem(crashKey,JSON.stringify({count:crashes,open:mode!=='map'&&!document.hidden}))}catch{}}
+  document.addEventListener('visibilitychange',guard)
+  addEventListener('pagehide',()=>{try{sessionStorage.setItem(crashKey,JSON.stringify({count:crashes}))}catch{}})
+  addEventListener('pageshow',event=>{if(event.persisted)guard()})
+  let keep=!crashes&&matchMedia('(pointer:fine)').matches&&(navigator.deviceMemory?navigator.deviceMemory>=8:navigator.hardwareConcurrency>=8)
   function closeWalk(){
     clearTimeout(watchdog)
     frame?.remove()
     frame=null;ready=false;pendingIdentity=true
+  }
+  // Graphics lost in a view that is out of sight: drop it, and from then on hold one view at a time.
+  function lost(view){
+    if(view===mode)return failed('gpu-lost')
+    keep=false
+    if(view==='walk')closeWalk()
+    else{orbitRequest?.abort();orbit?.dispose();orbit=null}
   }
   function failed(kind){
     if(mode==='map')return
     if(mode==='walk')closeWalk()
     else{orbitRequest?.abort();orbit?.dispose();orbit=null}
     const zh=locale==='zh'
-    if(kind==='gpu-lost')low=true
+    if(kind==='gpu-lost'){low=true;keep=false}
     console.warn('[Virtue]',mode,kind)
     status.hidden=false;status.classList.add('failed')
     status.querySelector('h2').textContent=mode==='walk'?'Stride':'Skyline'
@@ -148,7 +171,8 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
     if(!frame||e.source!==frame.contentWindow||e.data?.atlasKey!==secret)return;
     const data=e.data;
     if(data.type==='identity-error'){pendingIdentity=true;alert('This character could not load. Select another character.');return}
-    if(data.type==='gpu-lost'||data.type==='load-error'){failed(data.type);return}
+    if(data.type==='gpu-lost'){lost('walk');return}
+    if(data.type==='load-error'){mode==='walk'?failed(data.type):closeWalk();return}
     if(data.type==='ready'){clearTimeout(watchdog);ready=true;sync();return}
     if(data.type==='sleep'||mode!=='walk'||!Number.isFinite(data.e)||!Number.isFinite(data.n))return;
     const xy=scene.local([-92.457631+data.e/91150,35.0779143+data.n/110950]);
@@ -161,28 +185,30 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
   });
   async function change(next,retry=false){
     if(!['map','orbit','walk'].includes(next))next='map';
+    // Twice in a row is no accident: open the map and leave the choice to the visitor.
+    if(mode===undefined&&crashes>1&&next!=='map')next='map'
     if(mode===next&&!retry)return;
     const ticket=++generation;
-    mode=next;document.body.dataset.mode=mode;updateUrl();
+    mode=next;document.body.dataset.mode=mode;updateUrl();guard();
     for(const link of document.querySelectorAll('.campus-modes [data-campus-mode]')){
       if(link.dataset.campusMode===mode)link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
     }
     host.hidden=mode==='map';stage.hidden=mode!=='orbit';
     status.hidden=true;locate();
-    if(mode!=='orbit'){
+    if(mode!=='orbit'&&!keep){
       orbitRequest?.abort()
       orbit?.dispose();orbit=null
     }
     if(frame)frame.hidden=mode!=='walk'
     sync()
     if(mode==='map'){
-      if(!ready)closeWalk()
+      if(!ready&&!keep)closeWalk()
       scene.drawSoon();return
     }
     if(mode==='walk'){
       // Wait for any aborted decode to release its GPU context first.
-      if(loading)await loading.catch(()=>{})
+      if(loading&&orbitRequest.signal.aborted)await loading.catch(()=>{})
       if(ticket!==generation||frame)return
       frame=document.createElement('iframe')
       frame.title='Campus walk';frame.allow='fullscreen; autoplay'
@@ -205,20 +231,22 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
       }
       go=null
       frame.src=(window.CAMPUS_DATA?assets+'field.html':'virtua/v1.html')+'?'+query
-      watchdog=setTimeout(()=>{if(!ready&&frame)failed('timeout')},120000)
+      watchdog=setTimeout(()=>{if(!ready&&frame)mode==='walk'?failed('timeout'):closeWalk()},120000)
       host.append(frame)
       return
     }
-    closeWalk()
+    if(!keep)closeWalk()
+    if(orbit){orbit.focus(state.selected,pose);return}
     const zh=locale==='zh',names=['viewer.js','orbit.js','live.js','skin.js']
     status.querySelector('button')?.remove();status.classList.remove('failed')
     status.querySelector('h2').textContent='Skyline';status.hidden=false
+    if(loading&&!orbitRequest.signal.aborted)return // still on its way from an earlier visit
     const total=names.reduce((sum,name)=>sum+(sizes[name]||0),0),fetching=zh?'正在下载校园模型':'Downloading the campus model'
     let bytes=0
     detail.textContent='';progress(0,fetching)
     const received=n=>{
       bytes+=n
-      if(ticket!==generation)return
+      if(mode!=='orbit'||signal.aborted)return
       detail.textContent=(bytes/1e6).toFixed(1)+(total?' / '+(total/1e6).toFixed(1):'')+' MB'
       if(total)progress(Math.min(70,70*bytes/total),fetching)
     }
@@ -227,23 +255,26 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
     if(ticket!==generation)return
     orbitRequest=new AbortController()
     const {signal}=orbitRequest
+    let started
     try{
-      const started=Promise.all(names.map(name=>load(name,received))).then(()=>{
+      started=Promise.all(names.map(name=>load(name,received))).then(()=>{
         signal.throwIfAborted()
         return window.createOrbit(stage,tag,id=>selectBuilding(id),id=>state.byID.get(id)?.name,signal,
-          ()=>{if(ticket===generation)failed('gpu-lost')},low,
-          i=>{if(ticket===generation){detail.textContent='';progress(70+6*i,steps[i])}})
+          ()=>{if(!signal.aborted)lost('orbit')},low,
+          i=>{if(mode==='orbit'&&!signal.aborted){detail.textContent='';progress(70+6*i,steps[i])}})
       })
       loading=started
       const result=await started
-      if(ticket!==generation||signal.aborted){result.dispose();return}
+      if(signal.aborted){result.dispose();return}
       orbit=result
-      orbit.focus(state.selected,pose);status.hidden=true
+      // Unpacked and on the graphics card: let go of the download. A rebuild takes it from the browser cache.
+      if(!window.CAMPUS_DATA)for(const name of names.slice(1))scripts.delete(name)
+      if(mode==='orbit'){orbit.focus(state.selected,pose);status.hidden=true}
     }catch(error){
-      if(ticket===generation&&!signal.aborted){
+      if(mode==='orbit'&&!signal.aborted){
         console.error(error);failed(/webgl|context/i.test(String(error))?'gpu-lost':'load-error')
       }
-    }finally{loading=null}
+    }finally{if(loading===started)loading=null}
   }
   document.addEventListener('click',event=>{
     const link=event.target.closest('a[data-campus-mode]');
