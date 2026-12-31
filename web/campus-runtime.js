@@ -70,7 +70,7 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
         const script=document.createElement('script')
         script.onload=()=>ok()
         script.onerror=()=>{scripts.delete(name);script.remove();no(new Error('Missing '+name))}
-        script.src=assets+name+(window.CAMPUS_DATA?'':'?v=4371')
+        script.src=assets+name+(window.CAMPUS_DATA?'':'?v=4380')
         document.head.append(script)
       }))
     }
@@ -183,7 +183,7 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
         query.set('look',JSON.stringify({model,style,hair,top,tone,kit,shape}))
       }
       go=null
-      frame.src=(window.CAMPUS_DATA?assets+'field.html':'virtua/preview37.html')+'?'+query
+      frame.src=(window.CAMPUS_DATA?assets+'field.html':'virtua/preview38.html')+'?'+query
       watchdog=setTimeout(()=>{if(!ready&&frame)failed('timeout')},120000)
       host.append(frame)
       return
