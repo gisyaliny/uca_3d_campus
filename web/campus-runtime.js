@@ -74,7 +74,7 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
     if(readout.textContent!==label)readout.textContent=label
   }
   async function stream(name,received){
-    const reply=await fetch(assets+name+'?v=1006')
+    const reply=await fetch(assets+name+'?v=1007')
     if(!reply.ok)throw new Error('Missing '+name)
     const reader=reply.body.getReader(),parts=[]
     for(;;){
@@ -90,7 +90,7 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
         const script=document.createElement('script')
         script.onload=()=>ok()
         script.onerror=()=>{scripts.delete(name);script.remove();no(new Error('Missing '+name))}
-        script.src=url||assets+name+(window.CAMPUS_DATA?'':'?v=1006')
+        script.src=url||assets+name+(window.CAMPUS_DATA?'':'?v=1007')
         document.head.append(script)
       }).finally(()=>url&&URL.revokeObjectURL(url))))
     }

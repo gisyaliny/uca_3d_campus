@@ -38,6 +38,7 @@ Material by others keeps its own terms. This list, [LICENSE](../LICENSE), [web/d
 | lawn-tree by Charin Rungchaowarat | Trees | CC0 |
 | [C. A. Fukuchi, R. K. Fukuchi, M. Duarte](https://doi.org/10.6084/m9.figshare.5722711) | Walking and running recordings, adapted | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [CMU Graphics Lab](http://mocap.cs.cmu.edu/), Mesh2Motion | Yoga, ball game and gesture recordings | See CREDITS.txt |
+| Gregor Quendel, [Free Crowd Cheering Sounds](https://opengameart.org/content/free-crowd-cheering-sounds) | Sound of the stadium crowd, cut and looped | CC BY 4.0 |
 | Marcel Padilla, warmarine759 | Splat reference objects | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Three.js, meshoptimizer | Rendering and mesh compression | MIT |
 | CesiumJS | Globe | Apache 2.0 |

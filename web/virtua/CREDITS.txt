@@ -537,4 +537,6 @@ SOFTWARE.
 
 Original English pedestrian dialogue, tyre and braking sound effects generated with OpenAI Sound.
 
+Stadium crowd: from Free Crowd Cheering Sounds by Gregor Quendel (opengameart.org/content/free-crowd-cheering-sounds), CC BY 4.0, cut and looped.
+
 Meshoptimizer decoder and simplifier Copyright (c) 2016-2024 Arseny Kapoulkine. Distributed under the MIT license reproduced above.
