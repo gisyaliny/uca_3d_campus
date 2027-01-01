@@ -1,6 +1,6 @@
 # UCA Virtue
 
-A virtual University of Central Arkansas campus to walk, cycle and fly over in the browser. **[Open UCA Virtue](https://gisyaliny.github.io/uca_3d_campus/)**
+A virtual University of Central Arkansas campus to walk, cycle and fly over in the browser. **[Open UCA Virtue](https://gisyaliny.github.io/uca_3d_campus/)** · [Watch the trailer](https://gisyaliny.github.io/uca_3d_campus/web/UCA-Virtue-trailer.mp4) (52 s)
 
 - **Stride**: walk or ride through the campus, change the hour, weather and season, and join yoga, frisbee, soccer or a meal
 - **Skyline**: orbit the campus from the air
