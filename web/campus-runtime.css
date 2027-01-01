@@ -3,7 +3,7 @@
 #campus-orbit canvas{touch-action:none;cursor:grab}
 #campus-orbit canvas:active{cursor:grabbing}
 body:is([data-mode=walk],[data-mode=orbit]) .maparea>:not(#campus-engine,.panel-toggle){visibility:hidden;pointer-events:none}
-#campus-engine [hidden],#campus-engine[hidden],#field-location[hidden]{display:none}
+#campus-engine [hidden],#campus-engine[hidden]{display:none}
 .orbit-controls,.orbit-hint,#orbit-tag{position:absolute;z-index:1;border-radius:7px;background:#fffffff5;box-shadow:0 2px 12px #20232b28}
 .orbit-controls{display:flex;top:18px;right:18px;overflow:hidden}
 .orbit-controls button{border:none;border-radius:0;background:transparent;color:inherit;padding:10px 13px;font:600 14px var(--campus-sans);cursor:pointer;min-height:40px}
@@ -13,7 +13,7 @@ body:is([data-mode=walk],[data-mode=orbit]) .maparea>:not(#campus-engine,.panel-
 .orbit-hint,#orbit-tag{pointer-events:none;font-weight:600;font-size:13px;padding:9px 14px;left:50%;transform:translateX(-50%);white-space:nowrap}
 .orbit-hint{bottom:19px}
 #orbit-tag{background:var(--uca-purple);color:white;transform:translate(-50%,-115%);max-width:90%;overflow:hidden;text-overflow:ellipsis}
-#field-location,.orbit-walker{position:absolute;z-index:2;pointer-events:none;width:13px;height:13px;transform:translate(-50%,-50%);border:3px solid white;box-shadow:0 0 0 7px #2884e43d,0 2px 6px #23203e66;border-radius:50%;background:#1f78d8}
+.orbit-walker{position:absolute;z-index:2;pointer-events:none;width:13px;height:13px;transform:translate(-50%,-50%);border:3px solid white;box-shadow:0 0 0 7px #2884e43d,0 2px 6px #23203e66;border-radius:50%;background:#1f78d8}
 @media(max-width:760px){
  .orbit-controls{top:10px;right:10px}
  .orbit-hint{display:none}

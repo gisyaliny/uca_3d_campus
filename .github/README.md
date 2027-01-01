@@ -10,7 +10,7 @@ A desktop browser with WebGL 2 is recommended. This repository holds the publish
 
 ## Licence and permission
 
-Copyright (c) 2026 Yalin Yang and Yanan Wu. All rights reserved, see [LICENSE](../LICENSE). The repository is public to read, it is not open source.
+Copyright (c) 2026 Yanan Wu and Yalin Yang. All rights reserved, see [LICENSE](../LICENSE). The repository is public to read, it is not open source.
 
 To use any of the code, models or parameters, first [open an issue](https://github.com/gisyaliny/uca_3d_campus/issues) that says who you are, which parts you need and what for, and wait for written permission. No answer means no permission. Material by others keeps its own terms.
 
@@ -20,12 +20,12 @@ Material by others keeps its own terms. This list, [LICENSE](../LICENSE), [web/d
 
 **Made by**
 
-- [Yalin Yang](https://github.com/gisyaliny): campus reconstruction, spatial data, modelling and software
 - [Yanan Wu](https://gisynw.github.io/), UCA Geography: fieldwork class and teaching content
+- [Yalin Yang](https://github.com/gisyaliny): campus reconstruction, spatial data, modelling and software
 
 **Used with the author's permission**
 
-- Xiao Huang, [Emory Virtual Campus](https://github.com/alanhuang116/emory-virtual-campus): movement recordings and character animation, riding, vehicles and their paint, asphalt, autumn leaf colours, picture grading, compass, icons, fallen leaves, lawn and sunlight
+- Xiao Huang, [Emory Virtual Campus](https://github.com/alanhuang116/emory-virtual-campus): movement recordings and character animation, riding, vehicles and their paint, asphalt, autumn leaf colours, picture grading, compass, device speed test, icons, fallen leaves, lawn and sunlight
 
 **Models, materials and software**
 

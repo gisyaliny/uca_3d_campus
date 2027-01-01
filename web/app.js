@@ -74,7 +74,6 @@
       if(id){tip.textContent=(state.byID.get(id)?.name || id)+(campusSigns.typed(id)?' · '+campusSigns.signs[campusSigns.sign({id})].en:'');tip.style.left=Math.max(3,Math.min(x+12,scene.w-tip.offsetWidth-6))+'px';tip.style.top=Math.max(3,Math.min(y+14,scene.h-tip.offsetHeight-5))+'px';}
     },
     camera(cam,length,pixels) {
-      campusRuntime?.locate();
       const north=Math.atan2(Math.sin(cam.angle),Math.cos(cam.angle)*Math.cos(cam.tilt));
       $('north-arrow').style.transform='rotate('+(north*180/Math.PI)+'deg)';
       navNorth=north;navWheel?.north(north);

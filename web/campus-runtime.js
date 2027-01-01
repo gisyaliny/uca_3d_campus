@@ -1,5 +1,5 @@
-// Each view shares Atlas selection. The isolated walking renderer keeps its
-// controls isolated. With memory to spare both 3D views stay loaded and the
+// Atlas and Skyline share the selected building. Stride is on its own: it goes
+// where the visitor walks, and only its button on a building's record sends it there. With memory to spare both 3D views stay loaded and the
 // hidden one sleeps; otherwise the one left behind is released.
 window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
   const root=document.querySelector('.maparea');
@@ -7,12 +7,10 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
   const host=document.createElement('div');
   host.id='campus-engine';
   host.innerHTML='<section id="campus-orbit" aria-label="Orbit"><div class="orbit-controls"><button data-home>Full campus</button><button data-north>North up</button><button aria-label="Zoom in" data-zoom="0.7">+</button><button aria-label="Zoom out" data-zoom="1.4">−</button></div><div id="orbit-tag" hidden></div><div class="orbit-hint">Drag to orbit &nbsp; · &nbsp; Right drag to pan &nbsp; · &nbsp; Scroll to zoom</div></section><div id="campus-progress" hidden><img class="load-logo" alt="University of Central Arkansas Geography" src="'+(window.CAMPUS_DATA?'web/':'')+'assets/uca-brand/geography.png"><div class="load-copy"><p>CONWAY, ARKANSAS</p><h2></h2><div><span role="status"></span><b></b></div><progress max="100" aria-label="Loading"></progress><small></small></div></div>';
-  const marker=document.createElement('span');
-  marker.id='field-location';marker.title='Walking position';marker.hidden=true;
-  root.append(host,marker);
+  root.append(host);
   const stage=host.firstElementChild, status=host.lastElementChild, tag=stage.querySelector('#orbit-tag');
   const secret=crypto.getRandomValues(new Uint32Array(4)).join('-');
-  let orbit,loading,frame,ready=false,mode,pose,go=state.selected,external=false;
+  let orbit,loading,frame,ready=false,mode,pose,go=new URLSearchParams(location.search).get('mode')==='walk'?state.selected:null;
   let person,locale,selecting=false,picker,setup,pendingIdentity=true
   try{
     person=JSON.parse(localStorage.getItem('virtue.player.v1')||'null')
@@ -74,7 +72,7 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
     if(readout.textContent!==label)readout.textContent=label
   }
   async function stream(name,received){
-    const reply=await fetch(assets+name+'?v=1007')
+    const reply=await fetch(assets+name+'?v=1008')
     if(!reply.ok)throw new Error('Missing '+name)
     const reader=reply.body.getReader(),parts=[]
     for(;;){
@@ -90,7 +88,7 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
         const script=document.createElement('script')
         script.onload=()=>ok()
         script.onerror=()=>{scripts.delete(name);script.remove();no(new Error('Missing '+name))}
-        script.src=url||assets+name+(window.CAMPUS_DATA?'':'?v=1007')
+        script.src=url||assets+name+(window.CAMPUS_DATA?'':'?v=1008')
         document.head.append(script)
       }).finally(()=>url&&URL.revokeObjectURL(url))))
     }
@@ -140,26 +138,18 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
     retry.onclick=()=>change(mode,true)
     status.querySelector('.load-copy').append(retry)
   }
-  function locate(){
-    marker.hidden=!pose||mode!=='map';
-    if(marker.hidden)return;
-    const p=scene.local([-92.457631+pose.e/91150,35.0779143+pose.n/110950]);
-    const [x,y]=scene.project(p,scene.layers.has('terrain')?scene.groundAt(...p):0);
-    marker.style.left=x+'px';marker.style.top=y+'px';
-  }
   function updateUrl(){
     const url=new URL(location.href);
     url.searchParams.set('mode',mode);
-    if(state.selected)url.searchParams.set('building',state.selected);
+    const at=mode==='walk'?go||pose?.id||state.selected:state.selected;
+    if(at)url.searchParams.set('building',at);
     else url.searchParams.delete('building');
     url.searchParams.delete('site');
     try{history.replaceState(null,'',url)}catch{}
   }
   function select(id){
-    if(!external){go=id;pose=null}
-    updateUrl();locate();
-    if(mode==='orbit')orbit?.focus(id,pose);
-    if(mode==='walk'&&!external)sync();
+    updateUrl();
+    if(mode==='orbit')orbit?.focus(id);
   }
   function sync(){
     if(!ready)return;
@@ -175,13 +165,9 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
     if(data.type==='load-error'){mode==='walk'?failed(data.type):closeWalk();return}
     if(data.type==='ready'){clearTimeout(watchdog);ready=true;sync();return}
     if(data.type==='sleep'||mode!=='walk'||!Number.isFinite(data.e)||!Number.isFinite(data.n))return;
-    const xy=scene.local([-92.457631+data.e/91150,35.0779143+data.n/110950]);
-    pose={...data,z:scene.groundAt(...xy)+1.65};
-    if(data.id!==state.selected&&state.byID.has(data.id)){
-      external=true;
-      try{selectBuilding(data.id,true)}finally{external=false}
-    }
-    if(data.type==='map')change('map');
+    const moved=data.id!==pose?.id;
+    pose=data;
+    if(moved)updateUrl();
   });
   async function change(next,retry=false){
     if(!['map','orbit','walk'].includes(next))next='map';
@@ -195,7 +181,7 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
       else link.removeAttribute('aria-current');
     }
     host.hidden=mode==='map';stage.hidden=mode!=='orbit';
-    status.hidden=true;locate();
+    status.hidden=true;
     if(mode!=='orbit'&&!keep){
       orbitRequest?.abort()
       orbit?.dispose();orbit=null
@@ -212,16 +198,16 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
       if(ticket!==generation||frame)return
       frame=document.createElement('iframe')
       frame.title='Campus walk';frame.allow='fullscreen; autoplay'
-      const query=new URLSearchParams({atlas:secret,ground:'1',lang:locale,building:state.selected||'UCA-A253BAF3'})
+      const query=new URLSearchParams({atlas:secret,ground:'1',lang:locale,building:go||pose?.id||'UCA-A253BAF3'})
       const params=new URLSearchParams(location.search)
       const quality=low?'low':params.get('quality')
       if(['low','medium','high','ultra'].includes(quality))query.set('quality',quality)
       if(params.has('qa'))query.set('qa','1')
-      if(state.selected==='UCA-B3872485'&&params.get('terrace')==='1'){
+      if(go==='UCA-B3872485'&&params.get('terrace')==='1'){
         query.set('terrace','1')
         query.set('hour','12')
       }
-      if(!go&&pose?.free&&pose.id===state.selected){
+      if(!go&&pose?.free){
         const {e,n,id,yaw,pitch,third,riding,hour,season,weather}=pose
         query.set('scene',JSON.stringify({p:[e,n],house:id,yaw,pitch,third,riding,hour,season,weather}))
       }
@@ -236,7 +222,7 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
       return
     }
     if(!keep)closeWalk()
-    if(orbit){orbit.focus(state.selected,pose);return}
+    if(orbit){orbit.focus(state.selected);return}
     const zh=locale==='zh',names=['viewer.js','orbit.js','live.js','skin.js']
     status.querySelector('button')?.remove();status.classList.remove('failed')
     status.querySelector('h2').textContent='Skyline';status.hidden=false
@@ -269,7 +255,7 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
       orbit=result
       // Unpacked and on the graphics card: let go of the download. A rebuild takes it from the browser cache.
       if(!window.CAMPUS_DATA)for(const name of names.slice(1))scripts.delete(name)
-      if(mode==='orbit'){orbit.focus(state.selected,pose);status.hidden=true}
+      if(mode==='orbit'){orbit.focus(state.selected);status.hidden=true}
     }catch(error){
       if(mode==='orbit'&&!signal.aborted){
         console.error(error);failed(/webgl|context/i.test(String(error))?'gpu-lost':'load-error')
@@ -280,11 +266,11 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
     const link=event.target.closest('a[data-campus-mode]');
     if(!link||link.dataset.campusMode==='studio')return;
     event.preventDefault();
-    if(link.closest('#details')&&state.selected)select(state.selected);
+    if(link.dataset.campusMode==='walk'&&link.closest('#details')&&state.selected){go=state.selected;pose=null;if(mode==='walk'){updateUrl();sync()}}
     change(link.dataset.campusMode);
   },true);
   stage.querySelector('[data-home]').onclick=()=>{clearSelection();orbit?.focus(null)};
   stage.querySelector('[data-north]').onclick=()=>orbit?.north();
   for(const b of stage.querySelectorAll('[data-zoom]'))b.onclick=()=>orbit?.zoom(+b.dataset.zoom);
-  return {change,select,locate,welcome};
+  return {change,select,welcome};
 };

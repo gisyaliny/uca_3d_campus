@@ -10,24 +10,24 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="walk.css">
   <link rel="stylesheet" href="building-photos.css">
-  <link rel="stylesheet" href="brand.css?v=1007">
+  <link rel="stylesheet" href="brand.css?v=1008">
   <link rel="stylesheet" href="atlas-layout.css">
   <link rel="stylesheet" href="walk-explore.css">
   <link rel="stylesheet" href="map-references.css">
-  <link rel="stylesheet" href="atlas-shell.css?v=1007">
+  <link rel="stylesheet" href="atlas-shell.css?v=1008">
   <script src="building-photos.js" defer></script>
   <script src="atlas-aerial.js" defer></script>
   <script src="walk.js" defer></script>
-  <script src="runtime/signs.js?v=1007" defer></script>
-  <script src="scene.js?v=1007" defer></script>
+  <script src="runtime/signs.js?v=1008" defer></script>
+  <script src="scene.js?v=1008" defer></script>
   <script src="walk-network.js" defer></script><script src="walk-explore.js" defer></script><script src="walk-navigation.js" defer></script>
   <script src="nav-wheel.js" defer></script>
-  <link rel="stylesheet" href="campus-runtime.css?v=1007">
-  <link rel="stylesheet" href="virtue.css?v=1007">
-  <script src="campus-runtime.js?v=1007" defer></script>
-  <script src="app.js?v=1007" defer></script>
+  <link rel="stylesheet" href="campus-runtime.css?v=1008">
+  <link rel="stylesheet" href="virtue.css?v=1008">
+  <script src="campus-runtime.js?v=1008" defer></script>
+  <script src="app.js?v=1008" defer></script>
   <script src="map-references.js" defer></script>
-  <script src="atlas-shell.js?v=1007" defer></script>
+  <script src="atlas-shell.js?v=1008" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -88,14 +88,14 @@
       <div class="hover-label" id="hover-label" hidden></div>
     </section>
   </main>
-  <footer><span class="unofficial">Not an official University of Central Arkansas website</span><span id="coverage" aria-live="polite">Campus study area</span><span class="source-credits"><a class="attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></span><span class="map-help">Drag to pan <b>·</b> Shift-drag to orbit <b>·</b> Scroll to zoom</span><button id="help-open">Map controls</button><span class="authors"><a href="https://github.com/gisyaliny" target="_blank" rel="noopener noreferrer">Yalin Yang</a><a href="https://gisynw.github.io/" target="_blank" rel="noopener noreferrer">Yanan Wu</a></span></footer>
+  <footer><span class="unofficial">Not an official University of Central Arkansas website</span><span id="coverage" aria-live="polite">Campus study area</span><span class="source-credits"><a class="attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></span><span class="map-help">Drag to pan <b>·</b> Shift-drag to orbit <b>·</b> Scroll to zoom</span><button id="help-open">Map controls</button><span class="authors"><a href="https://gisynw.github.io/" target="_blank" rel="noopener noreferrer">Yanan Wu</a><a href="https://github.com/gisyaliny" target="_blank" rel="noopener noreferrer">Yalin Yang</a></span></footer>
   <dialog id="info-dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><button class="icon-button" id="dialog-close" aria-label="Close dialog"><svg><use href="#i-close"/></svg></button></div><div id="dialog-body"></div></dialog>
   <dialog id="photo-dialog" aria-label="Building photo models"><button id="photo-close" autofocus>← Return to campus atlas</button><iframe id="photo-frame" title="Interactive building photo model"></iframe></dialog>
 
   <dialog id="welcome-dialog" class="shell-dialog" aria-labelledby="welcome-title">
     <div class="shell-head"><span class="shell-logo" aria-hidden="true"></span><h2 id="welcome-title">Before you explore</h2></div>
     <div class="shell-body">
-      <p>Campus Atlas is a research and teaching project by <a href="https://github.com/gisyaliny" target="_blank" rel="noopener noreferrer">Yalin Yang</a> and <a href="https://gisynw.github.io/" target="_blank" rel="noopener noreferrer">Yanan Wu</a>. <strong>It is not an official University of Central Arkansas website</strong> and does not speak for the university.</p>
+      <p>Campus Atlas is a research and teaching project by <a href="https://gisynw.github.io/" target="_blank" rel="noopener noreferrer">Yanan Wu</a> and <a href="https://github.com/gisyaliny" target="_blank" rel="noopener noreferrer">Yalin Yang</a>. <strong>It is not an official University of Central Arkansas website</strong> and does not speak for the university.</p>
       <ul>
         <li>Building names, uses, footprints and heights come from public GIS records and LiDAR estimates. They may be incomplete or out of date.</li>
         <li>3D exteriors are interpretations; some dimensions are estimated from photographs.</li>
@@ -120,7 +120,7 @@
     <div class="shell-head"><span class="shell-logo" aria-hidden="true"></span><h2 id="about-title">About UCA Virtue</h2><button type="button" class="icon-button" id="about-close" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
     <div class="shell-body">
       <p>A building-level 3D atlas of the UCA main campus in Conway, Arkansas, made for GIS teaching and faculty demonstrations.</p>
-      <div class="author-cards"><a href="https://github.com/gisyaliny" target="_blank" rel="noopener noreferrer"><strong>Yalin Yang</strong><span>Personal homepage ↗</span></a><a href="https://gisynw.github.io/" target="_blank" rel="noopener noreferrer"><strong>Yanan Wu</strong><span>Personal homepage ↗</span></a></div>
+      <div class="author-cards"><a href="https://gisynw.github.io/" target="_blank" rel="noopener noreferrer"><strong>Yanan Wu</strong><span>Personal homepage ↗</span></a><a href="https://github.com/gisyaliny" target="_blank" rel="noopener noreferrer"><strong>Yalin Yang</strong><span>Personal homepage ↗</span></a></div>
       <h3>Disclaimer</h3>
       <ul>
         <li>This is a research and teaching project. It is not an official University of Central Arkansas website and does not represent the university.</li>

@@ -46,7 +46,7 @@
     { targets: ['#details:not([hidden])', '#results'], title: 'Open a building record',
       text: 'Click a row here or a roof on the map. The record shows the estimated height, footprint area, photographs and data sources, and the building’s model edges glow purple.', shot: 'details' },
     { targets: ['.campus-modes'], title: 'Atlas, Skyline and Stride',
-      text: 'Atlas shows the map. Skyline orbits the selected building. Stride places your character at the entrance. All three keep the same selected building.', shot: 'orbit' },
+      text: 'Atlas shows the map. Skyline orbits the selected building. Stride is the campus on foot, with its own place and its own map. “Stride · Walk here” on a building record takes you to that door.', shot: 'orbit' },
     { targets: ['#walk-open:not([hidden])', '#walk-map-open'], title: 'Guided campus walk',
       text: 'Follow the 236 m route from Old Main to the Student Center, with dated site photographs and an elevation profile at each stop.', shot: 'walk' },
     { targets: ['.layers-wrap'], title: 'Layers',
