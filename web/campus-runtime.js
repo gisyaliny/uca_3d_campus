@@ -64,7 +64,7 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
   profile.onclick=()=>welcome()
   const scripts=new Map()
   // The four Skyline files, in bytes (written by virtua/tools/release100/pages.py).
-  const sizes={"viewer.js": 11708004, "orbit.js": 12945087, "live.js": 23476218, "skin.js": 17501370}
+  const sizes={"viewer.js": 11777739, "orbit.js": 12945087, "live.js": 23286622, "skin.js": 17501370}
   // Same readout as the Stride gate: what is happening, percent, megabytes.
   const readout=status.querySelector('[role=status]'),figure=status.querySelector('b'),meter=status.querySelector('progress'),detail=status.querySelector('small')
   function progress(n,label){
@@ -72,7 +72,7 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
     if(readout.textContent!==label)readout.textContent=label
   }
   async function stream(name,received){
-    const reply=await fetch(assets+name+'?v=1010')
+    const reply=await fetch(assets+name+'?v=1011')
     if(!reply.ok)throw new Error('Missing '+name)
     const reader=reply.body.getReader(),parts=[]
     for(;;){
@@ -88,7 +88,7 @@ window.mountCampus=({state,scene,selectBuilding,clearSelection})=>{
         const script=document.createElement('script')
         script.onload=()=>ok()
         script.onerror=()=>{scripts.delete(name);script.remove();no(new Error('Missing '+name))}
-        script.src=url||assets+name+(window.CAMPUS_DATA?'':'?v=1010')
+        script.src=url||assets+name+(window.CAMPUS_DATA?'':'?v=1011')
         document.head.append(script)
       }).finally(()=>url&&URL.revokeObjectURL(url))))
     }
